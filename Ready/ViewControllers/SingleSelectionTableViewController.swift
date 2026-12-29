@@ -90,7 +90,7 @@ class SingleSelectionTableViewController: UITableViewController {
         if indexPath.row == selectedRow {
             cell.accessoryType = .checkmark
         }
-        cell.textLabel?.text = "\(items[indexPath.row])"
+        cell.textLabel?.text = NSLocalizedString("\(items[indexPath.row])", comment: "")
         return cell
     }
     

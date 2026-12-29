@@ -84,7 +84,7 @@ extension SingularAdapterStatusViewController: UITableViewDelegate, UITableViewD
         let cell = tableView.dequeueReusableCell(withIdentifier: "Disk", for: indexPath)
 
         let value = MachineConfigOld.SingularAdapterMode.allCases[indexPath.row]
-        cell.textLabel?.text = value.description
+        cell.textLabel?.text = NSLocalizedString(value.description, comment: "")
         cell.accessoryType = selectedValue == value ? .checkmark : .none
         
         return cell

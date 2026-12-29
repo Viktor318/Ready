@@ -52,7 +52,7 @@ extension EnumChooserViewController: UITableViewDataSource, UITableViewDelegate 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: reuseIdentifier, for: indexPath)
 
-        cell.textLabel?.text = "\(choices[indexPath.row])"
+        cell.textLabel?.text = NSLocalizedString("\(choices[indexPath.row])", comment: "")
         cell.accessoryType = indexPath.row == selectedRow ? .checkmark : .none
         
         return cell

@@ -71,6 +71,11 @@ public class Defaults {
         case EnableJiffyDos
         case GroupGames
         case GroupFavorites
+        case KeyClick
+        case KeyClickOnClickingMachines
+        case KeyClickRelease
+        case KeyClickSound
+        case KeyClickVolume
         case ShowUncategorized
         case SpectrumAccellerateTape
         case SortCriterium
@@ -195,6 +200,35 @@ public class Defaults {
         }
     }
     
+    // click sound of the on-screen keyboard
+    public var keyClick: Bool {
+        get { return boolValue(for: .KeyClick) }
+        set { set(value: newValue, for: .KeyClick) }
+    }
+    
+    // also on machines whose own ROM clicks
+    public var keyClickOnClickingMachines: Bool {
+        get { return boolValue(for: .KeyClickOnClickingMachines) }
+        set { set(value: newValue, for: .KeyClickOnClickingMachines) }
+    }
+    
+    // second click when the key is let go
+    public var keyClickRelease: Bool {
+        get { return boolValue(for: .KeyClickRelease) }
+        set { set(value: newValue, for: .KeyClickRelease) }
+    }
+    
+    public var keyClickSound: String {
+        get { return stringValue(for: .KeyClickSound) ?? "strong" }
+        set { set(value: newValue, for: .KeyClickSound) }
+    }
+    
+    // in percent
+    public var keyClickVolume: Int {
+        get { return intValue(for: .KeyClickVolume) ?? 20 }
+        set { set(value: newValue, for: .KeyClickVolume) }
+    }
+    
     public var showUncategorized: Bool {
         get {
             return boolValue(for: .ShowUncategorized)
@@ -272,6 +306,10 @@ public class Defaults {
             return true
         case .GroupGames:
             return false
+        case .KeyClick:
+            return true
+        case .KeyClickRelease:
+            return true
         case .ShowUncategorized:
             return true
         case .SpectrumAccellerateTape:

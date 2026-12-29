@@ -60,7 +60,7 @@ public struct DummyMachinePart: MachinePart {
         self.identifier = identifier
         name = basePart.name
         if annotateName {
-            name = "\(name) (Automatic)"
+            name = String(format: NSLocalizedString("%@ (Automatic)", comment: ""), NSLocalizedString(name, comment: ""))
         }
         self.fullName = fullName
         icon = basePart.icon

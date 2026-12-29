@@ -124,10 +124,10 @@ public struct RamExpansionUnit {
         self.size = size
 
         if size > 1024 && size % 1024 == 0 {
-            variantName = "\(size / 1024) megabytes"
+            variantName = String(format: NSLocalizedString("%d megabytes", comment: ""), size / 1024)
         }
         else {
-            variantName = "\(size) kilobytes"
+            variantName = String(format: NSLocalizedString("%d kilobytes", comment: ""), size)
         }
         self.connector = connector
     }

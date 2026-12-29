@@ -419,25 +419,25 @@ struct GameViewItemMedia {
         func title(plural: Bool) -> String? {
             switch self {
             case .cartridge:
-                return plural ? "Cartridges" : "Cartridge"
+                return plural ? NSLocalizedString("Cartridges", comment: "") : NSLocalizedString("Cartridge", comment: "")
                 
             case .disks:
-                return plural ? "Disks" : "Disk"
+                return plural ? NSLocalizedString("Disks", comment: "") : NSLocalizedString("Disk", comment: "")
                 
             case .ideDisks:
-                return plural ? "IDE Disks" : "IDE Disk"
+                return plural ? NSLocalizedString("IDE Disks", comment: "") : NSLocalizedString("IDE Disk", comment: "")
                 
             case .mixed:
                 return nil
                 
             case .programFile:
-                return plural ? "Progarm Files" : "Program File"
+                return plural ? NSLocalizedString("Program Files", comment: "") : NSLocalizedString("Program File", comment: "")
                 
             case .ramExpansionUnit:
-                return plural ? "RAM Expansion Images" : "RAM Expansion Image"
+                return plural ? NSLocalizedString("RAM Expansion Images", comment: "") : NSLocalizedString("RAM Expansion Image", comment: "")
                 
             case .tapes:
-                return plural ? "Tapes" : "Tape"
+                return plural ? NSLocalizedString("Tapes", comment: "") : NSLocalizedString("Tape", comment: "")
             }
         }
     }

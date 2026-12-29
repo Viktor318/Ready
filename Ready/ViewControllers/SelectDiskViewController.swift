@@ -61,14 +61,14 @@ class SelectDiskViewController: UIViewController {
         iconView.image = drive?.icon
         
         if let unit = unit {
-            unitLabel.text = "Drive \(unit):"
+            unitLabel.text = String(format: NSLocalizedString("Drive %d:", comment: ""), unit)
         }
         else {
             unitLabel.text = nil
         }
         titleLabel.text = drive?.fullName
         if let variantName = drive?.variantName {
-            subtitleLabel.text = "(\(variantName))"
+            subtitleLabel.text = "(\(NSLocalizedString(variantName, comment: "")))"
         }
         else {
             subtitleLabel.text = nil

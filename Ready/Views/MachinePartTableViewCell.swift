@@ -40,7 +40,7 @@ class MachinePartTableViewCell: UITableViewCell {
     
     func configure(from part: MachinePart) {
         iconView.image = part.icon
-        titleLabel.text = part.fullName
-        subtitleLabel.text = part.variantName
+        titleLabel.text = NSLocalizedString(part.fullName, comment: "")
+        subtitleLabel.text = part.variantName.map({ NSLocalizedString($0, comment: "") })
     }
 }

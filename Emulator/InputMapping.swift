@@ -50,13 +50,13 @@ public struct InputPort: Hashable {
 
     public init(port: Int, isUserPort: Bool, subPort: Int? = nil, controller: Controller, priority: Bool = false) {
         if isUserPort {
-            name = "Userport \(port)"
-            fullName = "Userport Joystick \(port)"
+            name = String(format: NSLocalizedString("User Port %d", comment: ""), port)
+            fullName = String(format: NSLocalizedString("User Port Joystick %d", comment: ""), port)
             vicePort = port + 2
         }
         else {
-            name = "Controller \(port)"
-            fullName = "Controller Port \(port)"
+            name = String(format: NSLocalizedString("Controller %d", comment: ""), port)
+            fullName = String(format: NSLocalizedString("Controller Port %d", comment: ""), port)
             vicePort = port
         }
         self.subPort = subPort

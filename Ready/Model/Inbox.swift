@@ -170,7 +170,7 @@ extension Inbox: GameViewItem {
     }
     
     var title: String {
-        return "Inbox"
+        return NSLocalizedString("Inbox", comment: "")
     }
     
     var media: GameViewItemMedia {

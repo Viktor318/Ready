@@ -87,7 +87,7 @@ extension LicensesViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "Basic", for: indexPath)
 
-        cell.textLabel?.text = component(for: indexPath)
+        cell.textLabel?.text = NSLocalizedString(component(for: indexPath), comment: "")
         
         return cell
     }

@@ -226,11 +226,11 @@ extension MachinePartView {
         
         if let part = part {
             image = part.icon
-            label = "\(fullPrefix)\(part.name)"
+            label = fullPrefix + NSLocalizedString(part.name, comment: "")
         }
         else {
             image = nil
-            label = "\(fullPrefix)none"
+            label = fullPrefix + NSLocalizedString("none", comment: "")
         }
     }
 }

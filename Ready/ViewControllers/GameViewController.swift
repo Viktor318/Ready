@@ -147,10 +147,12 @@ class GameViewController: UIViewController, UITextFieldDelegate, ShareableImageV
         mediaTableView?.register(MediaTableHeaderView.self, forHeaderFooterViewReuseIdentifier: "Header")
         let backgroundView = PlaceholderView(frame: CGRect(x: 0, y: 0, width: 0, height: 0))
         backgroundView.color = UIColor(named: "EmptyCollection") ?? UIColor.darkGray
-        backgroundView.text = "Use + or drag files here\nto add cartridges,\n disks, or tapes."
+        backgroundView.text = NSLocalizedString("Use + or drag files here\nto add cartridges,\n disks, or tapes.", comment: "")
         mediaTableView?.backgroundView = backgroundView
         
         diskDirectoryTableViewDelegate.tableView = diskDirectoryTableView
+        
+        categoryButton?.placeholder = NSLocalizedString("none", comment: "")
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -231,16 +233,16 @@ class GameViewController: UIViewController, UITextFieldDelegate, ShareableImageV
     @IBAction func createLibraryEntry(_ sender: Any) {
         guard let context = (UIApplication.shared.delegate as? AppDelegate)?.persistentContainer.viewContext else { return }
         guard let mediaItems = mediaTableView?.indexPathsForSelectedRows?.map({ media.item(for: $0) }) else { return }
-        let alertController = UIAlertController(title: "Create New Title", message: nil, preferredStyle: .alert)
+        let alertController = UIAlertController(title: NSLocalizedString("Create New Title", comment: ""), message: nil, preferredStyle: .alert)
         alertController.addTextField(configurationHandler: { textField in
-            textField.placeholder = "Name"
+            textField.placeholder = NSLocalizedString("Name", comment: "")
             textField.autocapitalizationType = .words
             textField.autocorrectionType = .default
             textField.font = UIFont.systemFont(ofSize: 17)
         })
         guard let textField = alertController.textFields?[0] else { return }
-        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
-        alertController.addAction(UIAlertAction(title: "OK", style: .default, handler: { _ in
+        alertController.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: { _ in
             guard let name = textField.text?.trimmingCharacters(in: .whitespaces), !name.isEmpty else { return }
             do {
                 _ = Game(name: name, insertInto: context, mediaItems: mediaItems, move: true)
@@ -540,7 +542,7 @@ extension GameViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         return UISwipeActionsConfiguration(actions: [
-            UIContextualAction(style: .destructive, title: "Delete", handler: { action, view, completionHandler in
+            UIContextualAction(style: .destructive, title: NSLocalizedString("Delete", comment: ""), handler: { action, view, completionHandler in
                 guard let gameViewItem = self.gameViewItem else {
                     completionHandler(false)
                     return

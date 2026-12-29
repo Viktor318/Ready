@@ -34,7 +34,9 @@ import Emulator
 
 class GeneralSettingsViewController: UIViewController {
     enum ReuseIdentifier: String {
+        case Choice
         case Enum
+        case Slider
         case Switch
      }
     
@@ -46,11 +48,26 @@ class GeneralSettingsViewController: UIViewController {
     
     struct Section {
         var title: String?
+        var footer: String?
         var rows: [Row]
     }
     
-    let sections = [
-        Section(title: nil, rows: [
+    private let keyClickSection = 1
+
+    var sections: [Section] {
+        return [generalSection, Section(title: "Key Click", footer: "Only for the on-screen keyboard. The ZX Spectrum and the Atari click by themselves, so they have no extra sound unless you turn it on.", rows: Defaults.standard.keyClick ? keyClickRows : [keyClickRows[0]])]
+    }
+    
+    private let keyClickRows = [
+        Row(name: "Sound When a Key Is Pressed", reuseIdentifier: .Switch, defaultsKey: .KeyClick),
+        Row(name: "Sound", reuseIdentifier: .Choice, defaultsKey: .KeyClickSound),
+        Row(name: "Volume", reuseIdentifier: .Slider, defaultsKey: .KeyClickVolume),
+        Row(name: "Sound When a Key Is Released", reuseIdentifier: .Switch, defaultsKey: .KeyClickRelease),
+        Row(name: "Also on ZX Spectrum and Atari", reuseIdentifier: .Switch, defaultsKey: .KeyClickOnClickingMachines)
+    ]
+    
+    private let generalSection =
+        Section(title: nil, footer: nil, rows: [
             Row(name: "Border Mode", reuseIdentifier: .Enum, defaultsKey: nil),
             Row(name: "Video Scaling", reuseIdentifier: .Enum, defaultsKey: .VideoFilter),
             Row(name: "Emulate Drive Sounds", reuseIdentifier: .Switch, defaultsKey: .EmulateDriveSounds),
@@ -58,7 +75,6 @@ class GeneralSettingsViewController: UIViewController {
             Row(name: "Accellerate Tape Loading on ZX Spectrum", reuseIdentifier: .Switch, defaultsKey: .SpectrumAccellerateTape),
             Row(name: "Use Caps Lock as Commodore Key", reuseIdentifier: .Switch, defaultsKey: .CapsLockAsCommodore)
         ])
-    ]
     
     struct BorderMode: Equatable, CustomStringConvertible {
         var name: String { return value.label }
@@ -103,25 +119,81 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
     
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         // nil results in no visual separation of the groups
-        return sections[section].title
+        return sections[section].title.map({ NSLocalizedString($0, comment: "") })
+    }
+    
+    func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
+        return sections[section].footer.map({ NSLocalizedString($0, comment: "") })
+    }
+    
+    // The storyboard sets fixed heights, too small for the text.
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return sections[section].title == nil ? 18 : UITableView.automaticDimension
+    }
+    
+    func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+        return sections[section].footer == nil ? 18 : UITableView.automaticDimension
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let row = rowFor(indexPath: indexPath)
+        let name = NSLocalizedString(row.name, comment: "")
+        
+        switch row.reuseIdentifier {
+        case .Choice:
+            let cell = tableView.dequeueReusableCell(withIdentifier: ChoiceTableViewCell.identifier) as? ChoiceTableViewCell ?? ChoiceTableViewCell(style: .default, reuseIdentifier: ChoiceTableViewCell.identifier)
+            let sounds = KeyClick.Sound.allCases
+            cell.configure(title: name, choices: sounds.map({ $0.label }), selected: sounds.firstIndex(of: KeyClick.sound) ?? 0)
+            cell.changeHandler = { index in
+                KeyClick.sound = sounds[index]
+                KeyClick.shared.sample()
+            }
+            return cell
+            
+        case .Slider:
+            let cell = tableView.dequeueReusableCell(withIdentifier: SliderTableViewCell.identifier) as? SliderTableViewCell ?? SliderTableViewCell(style: .default, reuseIdentifier: SliderTableViewCell.identifier)
+            cell.configure(title: name, value: Defaults.standard.keyClickVolume)
+            cell.changeHandler = { value in
+                Defaults.standard.keyClickVolume = value
+            }
+            cell.finishedHandler = {
+                KeyClick.shared.sample()
+            }
+            return cell
+            
+        default:
+            break
+        }
+
         let cell = tableView.dequeueReusableCell(withIdentifier: row.reuseIdentifier.rawValue, for: indexPath)
         
         switch row.reuseIdentifier {
+        case .Choice, .Slider:
+            break
+            
         case .Enum:
-            cell.textLabel?.text = rowFor(indexPath: indexPath).name
-            cell.detailTextLabel?.text = currentChoiceFor(row: row)
+            cell.textLabel?.text = name
+            cell.detailTextLabel?.text = currentChoiceFor(row: row).map({ NSLocalizedString($0, comment: "") })
 
         case .Switch:
             guard let cell = cell as? SwitchTableViewCell else { break }
-            cell.titleLabel?.text = rowFor(indexPath: indexPath).name
+            cell.titleLabel?.text = name
             guard let key = row.defaultsKey else { break }
             cell.switcher?.isOn = Defaults.standard.boolValue(for: key)
-            cell.changeHandler = { value in
+            cell.changeHandler = { [weak self] value in
                 Defaults.standard.set(value: value, for: key)
+                if key == .KeyClick, let self = self {
+                    let rows = (1 ..< self.keyClickRows.count).map({ IndexPath(row: $0, section: self.keyClickSection) })
+                    if value {
+                        tableView.insertRows(at: rows, with: .fade)
+                    }
+                    else {
+                        tableView.deleteRows(at: rows, with: .fade)
+                    }
+                }
+                if value && (key == .KeyClick || key == .KeyClickRelease) {
+                    KeyClick.shared.sample()
+                }
             }
         }
         return cell
@@ -134,7 +206,7 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
         case .Enum:
             return indexPath
             
-        case .Switch:
+        case .Choice, .Slider, .Switch:
             return nil
         }
     }
@@ -146,7 +218,7 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
         case .Enum:
             switch row.defaultsKey {
             case nil:
-                presentEnumChooser(title: "Border Mode", choices: borderModes, selectedRow: currentChoiceIndexFor(row: row)) { _, choice in
+                presentEnumChooser(title: NSLocalizedString("Border Mode", comment: ""), choices: borderModes, selectedRow: currentChoiceIndexFor(row: row)) { _, choice in
                     guard let choice = choice as? BorderMode else { return }
                     self.machineSpecification.borderMode = choice.value
                     do {
@@ -157,7 +229,7 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
                 }
                 
             case .VideoFilter?:
-                presentEnumChooser(title: "Video Filter", choices: videoFilters, selectedRow: currentChoiceIndexFor(row: row)) { _, choice in
+                presentEnumChooser(title: NSLocalizedString("Video Scaling", comment: ""), choices: videoFilters, selectedRow: currentChoiceIndexFor(row: row)) { _, choice in
                     guard let choice = choice as? String else { return }
                     Defaults.standard.videoFilter = choice
                     tableView.reloadRows(at: [indexPath], with: .automatic)
@@ -168,7 +240,7 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
             }
             tableView.deselectRow(at: indexPath, animated: true)
 
-        case .Switch:
+        case .Choice, .Slider, .Switch:
             break
         }
     }

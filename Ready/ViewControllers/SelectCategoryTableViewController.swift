@@ -71,11 +71,11 @@ class SelectCategoryTableViewController: UITableViewController {
         
         switch indexPath.row {
         case 0:
-            cell.textLabel?.text = "Create New Category"
+            cell.textLabel?.text = NSLocalizedString("Create New Category", comment: "")
             break
 
         case 1:
-            cell.textLabel?.text = "None"
+            cell.textLabel?.text = NSLocalizedString("None", comment: "")
             if selectedCategory == nil {
                 cell.accessoryType = .checkmark
             }
@@ -129,7 +129,7 @@ class SelectCategoryTableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         return UISwipeActionsConfiguration(actions: [
-            UIContextualAction(style: .destructive, title: "Delete", handler: { action, view, completionHandler in
+            UIContextualAction(style: .destructive, title: NSLocalizedString("Delete", comment: ""), handler: { action, view, completionHandler in
                 guard let context = (UIApplication.shared.delegate as? AppDelegate)?.persistentContainer.viewContext else {
                     completionHandler(false)
                     return
@@ -147,16 +147,16 @@ class SelectCategoryTableViewController: UITableViewController {
     
     private func presentCreateNewCategory() {
         guard let context = (UIApplication.shared.delegate as? AppDelegate)?.persistentContainer.viewContext else { return }
-        let alertController = UIAlertController(title: "Create New Category", message: nil, preferredStyle: .alert)
+        let alertController = UIAlertController(title: NSLocalizedString("Create New Category", comment: ""), message: nil, preferredStyle: .alert)
         alertController.addTextField(configurationHandler: { textField in
-            textField.placeholder = "Category"
+            textField.placeholder = NSLocalizedString("Category", comment: "")
             textField.autocapitalizationType = .words
             textField.autocorrectionType = .default
             textField.font = UIFont.systemFont(ofSize: 17)
         })
         guard let textField = alertController.textFields?[0] else { return }
-        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
-        alertController.addAction(UIAlertAction(title: "OK", style: .default, handler: { _ in
+        alertController.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: { _ in
             guard let name = textField.text?.trimmingCharacters(in: .whitespaces), !name.isEmpty else { return }
             let category = CategoryEntity(name: name, insertInto: context)
             self.selectionCallback?(category)

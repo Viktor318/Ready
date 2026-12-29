@@ -62,7 +62,7 @@ extension InputMappingTableViewCell {
     func configure(fromPort port: InputPort?) {
         if let port = port {
             portTitleLabel.text = port.name
-            portSubtitleLabel.text = port.controller.name
+            portSubtitleLabel.text = NSLocalizedString(port.controller.name, comment: "")
             portIcon.image = port.icon
         }
         else {
@@ -74,8 +74,8 @@ extension InputMappingTableViewCell {
     
     func configure(fromDevice device: InputDevice?) {
         if let device = device {
-            deviceTitleLabel.text = device.name
-            deviceSubtitleLabel.text = "\(device.currentMode)"
+            deviceTitleLabel.text = NSLocalizedString(device.name, comment: "")
+            deviceSubtitleLabel.text = NSLocalizedString("\(device.currentMode)", comment: "")
             deviceIcon.image = device.icon
         }
         else {

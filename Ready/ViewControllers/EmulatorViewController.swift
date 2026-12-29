@@ -116,6 +116,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     private var controllers = [GCController : MfiInputDevice]()
     
     private var keyPressTranslator: KeyPressTranslator?
+    private var keyClickEnabled = false
         
     override func viewSafeAreaInsetsDidChange() {
         safeInsetHeight.constant = view.safeAreaInsets.bottom
@@ -140,6 +141,11 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             machine.directoryURL = gameViewItem.directoryURL
             
             if let mediaItem = selectedMedia {
+                if gameViewItem.type == .inbox {
+                    // These files don't belong together: starting one must not run another.
+                    // Other disks can stay, they are only offered for swapping.
+                    machine.mediaItems.removeAll(where: { !(mediaItem is DiskImage && $0 is DiskImage) })
+                }
                 if let index = machine.mediaItems.firstIndex(where: { $0.url == mediaItem.url }) {
                     machine.mediaItems.remove(at: index)
                 }
@@ -182,6 +188,10 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         statusBarView.backgroundColor = computer.caseColor
         keyboardView.backgroundColor = computer.caseColor
         keyboardView.keyboard = computer.keyboard
+        keyClickEnabled = KeyClick.isEnabled(for: computer.model.type)
+        if keyClickEnabled {
+            KeyClick.shared.prepare()
+        }
         safeInsetView.backgroundColor = computer.caseColor
         
         if view.frame.width > view.frame.height || computer.keyboard == nil {
@@ -320,11 +330,11 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     override var keyCommands: [UIKeyCommand]? {
         if (_keyboardCommands.count == 0) {
             _keyboardCommands = [
-                UIKeyCommand(title: "Reset", action: #selector(resetMachine(_:)), input: "r", modifierFlags: .command, discoverabilityTitle: "Reset")
+                UIKeyCommand(title: NSLocalizedString("Reset", comment: ""), action: #selector(resetMachine(_:)), input: "r", modifierFlags: .command, discoverabilityTitle: NSLocalizedString("Reset", comment: ""))
             ]
             
             if machine.hasFreeze {
-                _keyboardCommands.append(UIKeyCommand(title: "Freeze", action: #selector(freezeMachine(_:)), input: "z", modifierFlags: .command, discoverabilityTitle: "Freeze"))
+                _keyboardCommands.append(UIKeyCommand(title: NSLocalizedString("Freeze", comment: ""), action: #selector(freezeMachine(_:)), input: "z", modifierFlags: .command, discoverabilityTitle: NSLocalizedString("Freeze", comment: "")))
             }
         }
         return _keyboardCommands
@@ -463,10 +473,16 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     // MARK: - KeyboardViewDelegate
     
     func pressed(key: Key) {
+        if keyClickEnabled {
+            KeyClick.shared.press(isSpace: key == .Char(" "))
+        }
         emulator?.press(key: key)
     }
     
     func released(key: Key) {
+        if keyClickEnabled {
+            KeyClick.shared.release(isSpace: key == .Char(" "))
+        }
         emulator?.release(key: key)
     }
     

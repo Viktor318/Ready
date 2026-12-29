@@ -65,9 +65,9 @@ class SortTableViewController: UITableViewController {
         var headerTitle: String? {
             switch self {
             case .categories:
-                return "Show Categories"
+                return NSLocalizedString("Show Categories", comment: "")
             case .criterium:
-                return "Sort By"
+                return NSLocalizedString("Sort By", comment: "")
             case .grouping:
                 return nil
             }
@@ -163,16 +163,16 @@ class SortTableViewController: UITableViewController {
             if let extraRow = CategoriesExtraRow(rawValue: indexPath.row) {
                 switch extraRow {
                 case .none:
-                    cell.textLabel?.text = "None"
+                    cell.textLabel?.text = NSLocalizedString("None", comment: "")
                     cell.accessoryType = Defaults.standard.showUncategorized ? .checkmark : .none
                 
                 case .showHideAll:
                     cell.textLabel?.textColor = cell.tintColor
                     if areAllCategoriesVisible() {
-                        cell.textLabel?.text = "Hide All Categories"
+                        cell.textLabel?.text = NSLocalizedString("Hide All Categories", comment: "")
                     }
                     else {
-                        cell.textLabel?.text = "Show All Categories"
+                        cell.textLabel?.text = NSLocalizedString("Show All Categories", comment: "")
                     }
                 }
             }
@@ -185,13 +185,13 @@ class SortTableViewController: UITableViewController {
         case .criterium:
             let criterium = sortCriteria[indexPath.row]
             let sortCriterium = mode == .all ? Defaults.standard.sortCriterium : Defaults.standard.sortCriteriumFavorites
-            cell.textLabel?.text = criterium.name
+            cell.textLabel?.text = NSLocalizedString(criterium.name, comment: "")
             cell.accessoryType = criterium.value == sortCriterium ? .checkmark : .none
             
         case .grouping:
             guard let sell = cell as? SwitchTableViewCell else { return cell }
             
-            sell.textLabel?.text = "Group Games"
+            sell.textLabel?.text = NSLocalizedString("Group Games", comment: "")
             sell.switcher?.isOn = mode == .all ? Defaults.standard.groupGames : Defaults.standard.groupFavorites
         }
         

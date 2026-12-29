@@ -78,7 +78,7 @@ extension Tools: GameViewItem {
     }
     
     var title: String {
-        return "Tools"
+        return NSLocalizedString("Tools", comment: "")
     }
     
     var media: GameViewItemMedia {

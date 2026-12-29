@@ -180,7 +180,7 @@ public protocol MediaViewDropDelegate: AnyObject {
             }
         }
         else {
-            titleLabel.text = "None"
+            titleLabel.text = NSLocalizedString("None", comment: "")
             titleLabel.textColor = UIColor.gray
         }
     }

@@ -84,10 +84,10 @@ class GameCollectionViewController: UIViewController, UICollectionViewDataSource
         backgroundView.color = UIColor(named: "EmptyCollection") ?? UIColor.darkGray
         switch mode {
         case .all, .favorites:
-            backgroundView.text = "Use + or the Inbox\nto create entries\nfor your games and demos."
+            backgroundView.text = NSLocalizedString("Use + or the Inbox\nto create entries\nfor your games and demos.", comment: "")
         case .deleted:
             backgroundView.frameWidth = 0
-            backgroundView.text = "No recently deleted games."
+            backgroundView.text = NSLocalizedString("No recently deleted games.", comment: "")
         }
         collectionView.backgroundView = backgroundView
     }
@@ -107,11 +107,11 @@ class GameCollectionViewController: UIViewController, UICollectionViewDataSource
     
     override var keyCommands: [UIKeyCommand]? {
         var commands = [
-            UIKeyCommand(title: "Search", action: #selector(showSearch(_:)), input: "f", modifierFlags: .command, discoverabilityTitle: "Search")
+            UIKeyCommand(title: NSLocalizedString("Search", comment: ""), action: #selector(showSearch(_:)), input: "f", modifierFlags: .command, discoverabilityTitle: NSLocalizedString("Search", comment: ""))
         ]
         
         if mode != .deleted {
-            commands.append(UIKeyCommand(title: "Add New Title", action: #selector(addGame(_:)), input: "n", modifierFlags: .command, discoverabilityTitle: "Add New Title"))
+            commands.append(UIKeyCommand(title: NSLocalizedString("Add New Title", comment: ""), action: #selector(addGame(_:)), input: "n", modifierFlags: .command, discoverabilityTitle: NSLocalizedString("Add New Title", comment: "")))
         }
         
         return commands
@@ -146,16 +146,16 @@ class GameCollectionViewController: UIViewController, UICollectionViewDataSource
     
     @IBAction func addGame(_ sender: Any) {
         guard let context = (UIApplication.shared.delegate as? AppDelegate)?.persistentContainer.viewContext else { return }
-        let alertController = UIAlertController(title: "Add New Title", message: nil, preferredStyle: .alert)
+        let alertController = UIAlertController(title: NSLocalizedString("Add New Title", comment: ""), message: nil, preferredStyle: .alert)
         alertController.addTextField(configurationHandler: { textField in
-            textField.placeholder = "Name"
+            textField.placeholder = NSLocalizedString("Name", comment: "")
             textField.autocapitalizationType = .words
             textField.autocorrectionType = .default
             textField.font = UIFont.systemFont(ofSize: 17)
         })
         guard let textField = alertController.textFields?[0] else { return }
-        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
-        alertController.addAction(UIAlertAction(title: "OK", style: .default, handler: { _ in
+        alertController.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: { _ in
             guard let name = textField.text?.trimmingCharacters(in: .whitespaces), !name.isEmpty else { return }
             do {
                 let game = Game(name: name, insertInto: context)
@@ -219,7 +219,7 @@ class GameCollectionViewController: UIViewController, UICollectionViewDataSource
             if mode == .deleted {
                 if let deletedDate = game.deletedDate {
                     let age = min(Int(deletedDate.timeIntervalSinceNow / (24 * 60 * 60)) * -1, 30)
-                    detail.append("\(30 - age) days left") // TODO: don't hardcode
+                    detail.append(String(format: NSLocalizedString("%d days left", comment: ""), 30 - age)) // TODO: don't hardcode
                 }
             }
             else {

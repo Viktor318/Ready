@@ -109,7 +109,7 @@ extension SettingsViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "Basic", for: indexPath)
         
-        cell.textLabel?.text = rowFor(indexPath: indexPath).name
+        cell.textLabel?.text = NSLocalizedString(rowFor(indexPath: indexPath).name, comment: "")
         
         return cell
     }

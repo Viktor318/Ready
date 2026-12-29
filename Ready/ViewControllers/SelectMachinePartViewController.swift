@@ -81,7 +81,7 @@ extension SelectMachinePartViewController: UITableViewDelegate, UITableViewDataS
     }
     
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        return machineParts.sections[section].title
+        return machineParts.sections[section].title.map({ NSLocalizedString($0, comment: "") })
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {

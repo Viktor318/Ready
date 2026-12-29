@@ -70,7 +70,7 @@ extension CartridgeImage: MediaItem {
         default:
             if romSize % 1024 == 0 {
                 let size = romSize / 1024
-                return "\(size) kilobyte"
+                return String(format: NSLocalizedString("%d kilobytes", comment: ""), size)
             }
         }
         return nil
@@ -310,7 +310,7 @@ extension Ramlink : MediaItem {
     }
     
     public var displaySubtitle: String? {
-        return "RAMLink (\(size / (1024 * 1024)) megabyte)"
+        return "RAMLink (" + String(format: NSLocalizedString("%d megabytes", comment: ""), size / (1024 * 1024)) + ")"
     }
     
     public var subtitleIsPETASCII: Bool {

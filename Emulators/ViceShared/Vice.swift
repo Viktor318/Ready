@@ -393,7 +393,7 @@ extension Vice: ViceThreadDelegate {
                 lastDriveInfo[i] = currentDriveInfo[i]
                 DispatchQueue.main.async { [weak self] in
                     guard let self = self else { return }
-                    delegate.updateDriveStatus(unit: i + 8, track: self.lastDriveInfo[i].track, led1Intensity: self.lastDriveInfo[i].led1Intensity, led2Intensity: self.lastDriveInfo[1].led2Intensity)
+                    delegate.updateDriveStatus(unit: i + 8, track: self.lastDriveInfo[i].track, led1Intensity: self.lastDriveInfo[i].led1Intensity, led2Intensity: self.lastDriveInfo[i].led2Intensity)
                 }
             }
         }

@@ -54,6 +54,8 @@ class KeyboardView: UIView {
             keyboardImage = nil
             pressedImage = nil
             toggleKeys.removeAll()
+            pressedKeys.removeAll()
+            keyTouches.removeAll()
             touchRegions.removeAll()
             lockedRegions.removeAll()
             toggleImages.removeAll()

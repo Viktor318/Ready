@@ -246,7 +246,8 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         
         let biosURL = Defaults.biosURL
 
-        if !toolsMode && machine.mediaItems.contains(where: { $0.connector == .tapeCommodore }) && Defaults.standard.enableJiffyDOS {
+        // JiffyDOS can't use the datasette.
+        if !toolsMode && !machine.mediaItems.contains(where: { $0.connector == .tapeCommodore }) && Defaults.standard.enableJiffyDOS {
             if let romC64 = Defaults.standard.biosJiffyDosC64 {
                 if machine.specification.computer.model.type == .c64 {
                     machine.resources[.KernalName] = .String(biosURL.appendingPathComponent(romC64).path)
@@ -323,6 +324,15 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     }
     
     override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        
+        // viewWillAppear() connects them again
+        NotificationCenter.default.removeObserver(self, name: .GCControllerDidConnect, object: nil)
+        NotificationCenter.default.removeObserver(self, name: .GCControllerDidDisconnect, object: nil)
+        for controller in Array(controllers.keys) {
+            disconnect(controller: controller)
+        }
+        
         emulator?.quit()
         print("releasing emulator")
         emulator = nil
@@ -613,6 +623,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     }
     
     func connect(controller: GCController) {
+        guard controllers[controller] == nil else { return }
         let inputDevice = MfiInputDevice(controller: controller)
         controllers[controller] = inputDevice
         machine.connect(inputDevice: inputDevice)

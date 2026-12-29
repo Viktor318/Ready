@@ -123,7 +123,11 @@ class GameViewController: UIViewController, UITextFieldDelegate, ShareableImageV
     
     private var machine = MachineOld()
     var screenshots = [UIImage]()
-    var media = GameViewItemMedia(sections: [])
+    var media = GameViewItemMedia(sections: []) {
+        didSet {
+            updateToolsButton()
+        }
+    }
     
     private var observer: ManagedObjectObserver?
     
@@ -402,12 +406,7 @@ class GameViewController: UIViewController, UITextFieldDelegate, ShareableImageV
             }
             categoryButton?.title = game.category?.name
             
-            if game.disks?.count ?? 0 > 0 || game.tapeFile != nil || game.programFile != nil {
-                toolsButton?.isHidden = false
-            }
-            else {
-                toolsButton?.isHidden = true
-            }
+            updateToolsButton()
         }
         else {
             generalView?.isHidden = true
@@ -428,6 +427,12 @@ class GameViewController: UIViewController, UITextFieldDelegate, ShareableImageV
             media = item.media
             mediaTableView?.reloadData()
         }
+    }
+    
+    // The tools are for working with these media.
+    private func updateToolsButton() {
+        guard let game = gameViewItem as? Game else { return }
+        toolsButton?.isHidden = !game.mediaItems.contains(where: { $0 is DiskImage || $0.connector == .programCommodore || $0.connector == .tapeCommodore })
     }
     
     func updateMedia(tableViewUpdates: TableViewUpdates) {

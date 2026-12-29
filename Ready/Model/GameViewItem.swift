@@ -550,7 +550,7 @@ protocol GameViewItem {
 
 extension GameViewItem {
     func addScreenshot(url: URL) {
-        _ = addFile(name: "screenshot", pathExtension: "png", url: url)
+        _ = addFile(name: "screenshot", pathExtension: "png", url: url, copy: false)
     }
 
     func loadScreenshots(completion: @escaping (_: [UIImage]) -> Void) {

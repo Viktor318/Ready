@@ -249,7 +249,7 @@ static size_t visible_border(size_t full_border, size_t width, size_t border_max
         
         if (_showBorder == borderChanged) {
             /* reset transition countdown */
-            _transitionCountdown = borderChanged ? BORDER_MODE_HIDE : BORDER_SHOW_FRAMES;
+            _transitionCountdown = borderChanged ? BORDER_HIDE_FRAMES : BORDER_SHOW_FRAMES;
         }
         else {
             _transitionCountdown -= 1;
@@ -327,13 +327,18 @@ static size_t visible_border(size_t full_border, size_t width, size_t border_max
     int border_color = BORDER_COLOR_UNKNOWN;
     
     const uint32_t *data = [_data bytes];
+    size_t row_size = _size.width * (_doubleLines ? 2 : 1);
     
     for (size_t y = 0; y < _size.height; y++) {
         for (size_t x = 0; x < _size.width; x++) {
             if (x == _screenPosition.origin.x && y >= _screenPosition.origin.y && y < _screenPosition.origin.y + _screenPosition.size.height) {
                 x = _screenPosition.origin.x + _screenPosition.size.width;
+                if (x >= _size.width) {
+                    break;
+                }
             }
-            int color = data[x + y * _size.width];
+            /* without alpha, so that it can't be confused with the special values */
+            int color = data[x + y * row_size] >> 8;
             if (border_color == BORDER_COLOR_UNKNOWN) {
                 border_color = color;
             }

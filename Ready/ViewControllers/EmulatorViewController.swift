@@ -492,6 +492,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         ])
         buttons.spacing = 6
         buttons.isLayoutMarginsRelativeArrangement = true
+        buttons.insetsLayoutMarginsFromSafeArea = false
         buttons.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8)
         buttons.backgroundColor = UIColor(white: 0.24, alpha: 0.65)
         buttons.layer.cornerRadius = 22

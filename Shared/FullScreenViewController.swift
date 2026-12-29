@@ -46,6 +46,7 @@ class FullScreenViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
+        setTabsHidden(true, animated: animated)
         if isBarHidden {
             navigationController?.setNavigationBarHidden(true, animated: animated)
         }
@@ -56,9 +57,17 @@ class FullScreenViewController: UIViewController {
         }
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        // the transition can bring them back
+        setTabsHidden(true, animated: false)
+    }
+    
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
 
+        setTabsHidden(false, animated: animated)
         if isBarHidden {
             // the other screens need it
             navigationController?.setNavigationBarHidden(false, animated: animated)
@@ -67,6 +76,14 @@ class FullScreenViewController: UIViewController {
             navigationController?.hidesBarsOnTap = value
         }
         navigationController?.barHideOnTapGestureRecognizer.removeTarget(self, action: #selector(FullScreenViewController.tapped))
+    }
+
+    // Since iPadOS 18, the tabs are at the top, where they cover the picture and leave no room for
+    // the buttons in the navigation bar. There, hidesBottomBarWhenPushed doesn't hide them.
+    private func setTabsHidden(_ hidden: Bool, animated: Bool) {
+        if #available(iOS 18.0, *), let tabBarController = tabBarController, tabBarController.isTabBarHidden != hidden {
+            tabBarController.setTabBarHidden(hidden, animated: animated)
+        }
     }
 
     func setBarHidden(_ hidden: Bool, animated: Bool) {

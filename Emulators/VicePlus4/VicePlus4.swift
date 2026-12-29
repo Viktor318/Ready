@@ -68,7 +68,7 @@ let viceVariant = ViceVariant(keyboardMatrix: [
         [.CursorLeft, .Char("*"), .Char(";"), .CursorRight, .Escape, .Char("="), .Char("+"), .Char("/")],
         [.Char("1"), .ClearHome, .Control, .Char("2"), .Char(" "), .Commodore, .Char("q"), .RunStop]
     ], aliases: [
-        .Shift: [.ShiftLock]
+        .Shift: [.ShiftLeft, .ShiftLock, .ShiftRight]
     ], viceModel: [
         .c16Pal: 0,
         .c16Ntsc: 1,

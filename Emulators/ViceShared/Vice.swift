@@ -127,6 +127,8 @@ extension JoystickButtons {
     
     private var keyboard = [[Int]](repeating: [Int](repeating: 0, count: 8), count: 8)
     
+    private var pressedMatrixKeys = Set<Key>()
+    
     private var autostartPrgName: [UInt8]?
     
     public override func start() {
@@ -306,11 +308,16 @@ extension JoystickButtons {
                 }
                 
             default:
-                if let row = viceVariant.keyboardMatrix.row[key], let column = viceVariant.keyboardMatrix.column[key] {
+                let matrix = viceVariant.keyboardMatrix
+                if let row = matrix.row[key], let column = matrix.column[key] {
                     if pressed {
+                        pressedMatrixKeys.insert(key)
                         viceThread?.pressKey(row: Int32(row), column: Int32(column))
                     }
                     else {
+                        pressedMatrixKeys.remove(key)
+                        // SHIFT LOCK holds the same contact as SHIFT, which must stay closed until both are released.
+                        guard !pressedMatrixKeys.contains(where: { matrix.row[$0] == row && matrix.column[$0] == column }) else { break }
                         viceThread?.releaseKey(row: Int32(row), column: Int32(column))
                     }
                 }

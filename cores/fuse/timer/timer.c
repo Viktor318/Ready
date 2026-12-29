@@ -148,12 +148,26 @@ extern sfifo_t sound_fifo;
 static void
 timer_frame_callback_sound( libspectrum_dword last_tstates )
 {
+  static int stalled = 0;
+  int waited = 0;
+
   for(;;) {
 
     /* Sleep while fifo is full */
     if( sfifo_space( &sound_fifo ) < sound_framesiz ) {
+
+      /* If nobody takes the sound, throw it away: the machine must not stop.
+         Until the output works again, wait only as long as the sound in the
+         fifo would last. */
+      if( ++waited > ( stalled ? 4 : 50 ) ) {
+        stalled = 1;
+        sfifo_flush( &sound_fifo );
+        break;
+      }
+
       timer_sleep( TEN_MS );
     } else {
+      if( waited ) stalled = 0;
       break;
     }
 

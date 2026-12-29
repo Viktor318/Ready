@@ -134,6 +134,7 @@ void sound_lowlevel_end(void) {
 /* Copy data to fifo */
 void sound_lowlevel_frame(libspectrum_signed_word *data, int len) {
     int i = 0;
+    int waited = 0;
 
 #ifdef DEBUG_FUSE_AUDIO
     bool silence = true;
@@ -155,6 +156,11 @@ void sound_lowlevel_frame(libspectrum_signed_word *data, int len) {
             break;
         }
         else if (i == 0) {
+            /* see timer_frame_callback_sound() */
+            if (++waited > 50) {
+                waited = 0;
+                sfifo_flush(&sound_fifo);
+            }
             usleep(10000);
         }
         bytes += i;

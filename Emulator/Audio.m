@@ -31,25 +31,61 @@
 
 #include "Audio.h"
 
+#include <stdatomic.h>
+
+// Once a second it is checked that the system still fetches sound. After this many
+// checks in a row without a sign of life, the output is started again.
+#define MAX_SILENT_CHECKS 2
+
 static bool debuglog = true;
 
-void printOSStatus(char *name, OSStatus status) {
+static void printOSStatus(const char *name, OSStatus status) {
     if(debuglog) {
         NSError *error = [NSError errorWithDomain:NSOSStatusErrorDomain code:status userInfo:nil];
         NSLog(@"%s:%@", name, error);
     }
 }
 
+// Audio is set up on the main thread, but can be released on any thread.
+static void onMainThread(void (NS_NOESCAPE ^block)(void)) {
+    if ([NSThread isMainThread]) {
+        block();
+    }
+    else {
+        dispatch_sync(dispatch_get_main_queue(), block);
+    }
+}
+
+@interface Audio () {
+    audio_render_callback_t _renderCallback;
+    void *_userData;
+    atomic_uint _renderCount;
+    unsigned int _checkedCount;
+    int _silentChecks;
+    dispatch_source_t _watchdog;
+}
+@end
+
 @implementation Audio
+
+static OSStatus render(void *userData, AudioUnitRenderActionFlags *actionFlags, const AudioTimeStamp *audioTimeStamp, UInt32 busNumber, UInt32 numFrames, AudioBufferList *buffers) {
+    __unsafe_unretained Audio *this = (__bridge Audio *)userData;
+    
+    atomic_fetch_add_explicit(&this->_renderCount, 1, memory_order_relaxed);
+    return this->_renderCallback(this->_userData, actionFlags, audioTimeStamp, busNumber, numFrames, buffers);
+}
 
 - (instancetype)initSampleRate: (Float64)sampleRate channels: (UInt32)channels samplesPerBuffer: (UInt32)samplesPerBuffer callback: (audio_render_callback_t)renderCallback userData: (void *)userData {
     // init audio session
     __block BOOL ok = YES;
     
-    dispatch_sync(dispatch_get_main_queue(), ^{
+    _renderCallback = renderCallback;
+    _userData = userData;
+    
+    onMainThread(^{
         BOOL success;
         NSError *error;
-        _audioUnit = (AudioUnit*)malloc(sizeof(AudioUnit));
+        _audioUnit = (AudioUnit*)calloc(1, sizeof(AudioUnit));
         success = [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayback error:&error];
         if(!success) {
             if(debuglog) {
@@ -103,8 +139,8 @@ void printOSStatus(char *name, OSStatus status) {
             return;
         }
         AURenderCallbackStruct callbackStruct;
-        callbackStruct.inputProc = renderCallback; // render function
-        callbackStruct.inputProcRefCon = userData;
+        callbackStruct.inputProc = render; // calls renderCallback
+        callbackStruct.inputProcRefCon = (__bridge void *)self;
         status = AudioUnitSetProperty(*_audioUnit, kAudioUnitProperty_SetRenderCallback,
                                       kAudioUnitScope_Input, 0, &callbackStruct,
                                       sizeof(AURenderCallbackStruct));
@@ -127,90 +163,123 @@ void printOSStatus(char *name, OSStatus status) {
 }
 
 - (BOOL)start {
-    if (_playing) {
-        return YES;
-    }
-    
     __block BOOL ok = YES;
     
-    dispatch_sync(dispatch_get_main_queue(), ^{
-        NSError *error;
-    
+    onMainThread(^{
+        if (_playing) {
+            return;
+        }
         printf("audioStart\n");
-    
-        OSStatus status = noErr;
-        status = AudioUnitInitialize(*_audioUnit);
-        if(status != noErr) {
-            printOSStatus("AudioUnitInitialize", status);
-            ok = NO;
-        }
-        status = AudioOutputUnitStart(*_audioUnit);
-        if(status != noErr) {
-            printOSStatus("AudioOutputUnitStart", status);
-            ok = NO;
-        }
         
-        if (ok) {
-            ok = [[AVAudioSession sharedInstance] setActive:YES error:&error];
-        }
-        if(!ok) {
-            if(debuglog) {
-                NSLog(@"setActive %@", error);
-            }
-        }
+        ok = [self startUnit];
+        // even if it failed: the watchdog tries again
+        _playing = YES;
+        [self startWatchdog];
     });
     
-    if (ok) {
-        _playing = YES;
-    }
     return ok;
 }
 
-- (BOOL)stop {
+- (BOOL)startUnit {
+    NSError *error;
+    OSStatus status;
+    
+    // The session has to be active before the unit is started.
+    if (![[AVAudioSession sharedInstance] setActive:YES error:&error]) {
+        if(debuglog) {
+            NSLog(@"setActive %@", error);
+        }
+    }
+    status = AudioUnitInitialize(*_audioUnit);
+    if(status != noErr) {
+        printOSStatus("AudioUnitInitialize", status);
+        return NO;
+    }
+    status = AudioOutputUnitStart(*_audioUnit);
+    if(status != noErr) {
+        printOSStatus("AudioOutputUnitStart", status);
+        return NO;
+    }
+    return YES;
+}
+
+- (void)stopUnit {
+    OSStatus status = AudioOutputUnitStop(*_audioUnit);
+    if(status != noErr) {
+        printOSStatus("AudioOutputUnitStop", status);
+    }
+    status = AudioUnitUninitialize(*_audioUnit);
+    if(status != noErr) {
+        printOSStatus("AudioUnitUninitialize", status);
+    }
+}
+
+// The emulators wait until there is room for more sound. If the output doesn't run
+// (it failed to start, or a call or an alarm stopped it), they would wait forever.
+- (void)startWatchdog {
+    __weak Audio *weakSelf = self;
+    
+    _checkedCount = atomic_load(&_renderCount);
+    _silentChecks = 0;
+    _watchdog = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+    dispatch_source_set_timer(_watchdog, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), NSEC_PER_SEC, NSEC_PER_SEC / 10);
+    dispatch_source_set_event_handler(_watchdog, ^{
+        [weakSelf check];
+    });
+    dispatch_resume(_watchdog);
+}
+
+- (void)check {
     if (!_playing) {
-        return YES;
+        return;
     }
     
-    __block BOOL ok = YES;
+    unsigned int count = atomic_load(&_renderCount);
     
-    dispatch_sync(dispatch_get_main_queue(), ^{
-        NSError *error;
-        
+    if (count != _checkedCount) {
+        _checkedCount = count;
+        _silentChecks = 0;
+        return;
+    }
+    
+    _silentChecks += 1;
+    if (_silentChecks >= MAX_SILENT_CHECKS) {
+        printf("audio output stalled, restarting\n");
+        _silentChecks = 0;
+        [self stopUnit];
+        [self startUnit];
+    }
+}
+
+// The session stays active: ending it would also stop the key click, and it fails
+// while something else in the app still plays.
+- (BOOL)stop {
+    onMainThread(^{
+        if (!_playing) {
+            return;
+        }
         printf("audioStop\n");
         
-        OSStatus status = noErr;
-        status = AudioOutputUnitStop(*_audioUnit);
-        if(status != noErr) {
-            printOSStatus("AudioOutputUnitStop", status);
-            ok = NO;
+        _playing = NO;
+        if (_watchdog != nil) {
+            dispatch_source_cancel(_watchdog);
+            _watchdog = nil;
         }
-        status = AudioUnitUninitialize(*_audioUnit);
-        if(status != noErr) {
-            printOSStatus("AudioUnitUninitialize", status);
-            ok = NO;
-        }
-        
-        if (ok) {
-            ok = [[AVAudioSession sharedInstance] setActive:NO error:&error];
-        }
-        if(!ok) {
-            if(debuglog) {
-                NSLog(@"setActive %@", error);
-            }
-        }
+        [self stopUnit];
     });
     
-    if (ok) {
-        _playing = NO;
-    }
-    
-    return ok;
+    return YES;
 }
 
 - (void)dealloc {
     [self stop];
     printf("audioClose\n");
-    free(_audioUnit);
+    if (_audioUnit != NULL) {
+        if (*_audioUnit != NULL) {
+            AudioComponentInstanceDispose(*_audioUnit);
+        }
+        free(_audioUnit);
+    }
 }
 
 @end

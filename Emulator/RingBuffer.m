@@ -40,7 +40,7 @@
     _end = _buffer + size;
     _read_position = _buffer;
     _write_position = _buffer;
-    _isEmpty = false;
+    _isEmpty = YES;
     return self;
 }
 

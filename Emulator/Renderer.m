@@ -58,6 +58,23 @@ static size_t num_animation = sizeof(border_animation) / sizeof(border_animation
 
 static int get_border_color(const RendererImage *image, const uint32_t *palette);
 
+/* Next step of the animation from the current border width to target. It is slow at both ends. */
+static size_t next_border_width(size_t width, size_t target, size_t border_max) {
+    size_t remaining = width < target ? target - width : width - target;
+    size_t from_end = MY_MIN(width, border_max - width);
+    size_t step = border_animation[MY_MIN(MY_MIN(remaining, from_end), num_animation - 1)];
+    
+    if (remaining == 0) {
+        return width;
+    }
+    return width < target ? width + step : width - step;
+}
+
+/* The part of a border (on one side) that is visible at this step of the animation. */
+static size_t visible_border(size_t full_border, size_t width, size_t border_max) {
+    return border_max == 0 ? 0 : full_border * width / border_max;
+}
+
 
 @implementation Renderer
 
@@ -79,7 +96,7 @@ static int get_border_color(const RendererImage *image, const uint32_t *palette)
     _data = [[NSMutableData alloc] initWithLength:dataLength];
     _lastBorderMode = _borderMode;
     _lastBorderColor = BORDER_COLOR_UNKNOWN;
-    if (_borderMode == BORDER_MODE_SHOW) {
+    if (_borderMode == BORDER_MODE_SHOW || _borderMode == BORDER_MODE_NARROW) {
         _showBorder = true;
         _transitionCountdown = BORDER_HIDE_FRAMES;
     }
@@ -215,6 +232,7 @@ static int get_border_color(const RendererImage *image, const uint32_t *palette)
             _showBorder = false;
             break;
             
+        case BORDER_MODE_NARROW:
         case BORDER_MODE_SHOW:
             _showBorder = true;
             break;
@@ -258,33 +276,18 @@ static int get_border_color(const RendererImage *image, const uint32_t *palette)
         border_max = full_bottom_border;
     }
     
-    if (_borderWidth == BORDER_WIDTH_MAX) {
-        if (_showBorder) {
-            _borderWidth = border_max;
-        }
-        else {
-            _borderWidth = 0;
-        }
-    }
+    size_t target = !_showBorder ? 0 : _borderMode == BORDER_MODE_NARROW ? border_max / 2 : border_max;
     
-    size_t diff = MY_MIN(_borderWidth, border_max - _borderWidth);
-    size_t step = border_animation[MY_MIN(diff, num_animation - 1)];
-    
-    if (_showBorder) {
-        if (_borderWidth < border_max) {
-            _borderWidth += step;
-        }
+    if (_borderWidth > border_max) {
+        // first frame
+        _borderWidth = target;
     }
-    else {
-        if (_borderWidth > 0) {
-            _borderWidth -= step;
-        }
-    }
+    _borderWidth = next_border_width(_borderWidth, target, border_max);
     
-    size_t left_border = MY_MIN(full_left_border, _borderWidth);
-    size_t right_border = MY_MIN(full_right_border, _borderWidth);
-    size_t top_border = MY_MIN(full_top_border, _borderWidth);
-    size_t bottom_border = MY_MIN(full_bottom_border, _borderWidth);
+    size_t left_border = visible_border(full_left_border, _borderWidth, border_max);
+    size_t right_border = visible_border(full_right_border, _borderWidth, border_max);
+    size_t top_border = visible_border(full_top_border, _borderWidth, border_max);
+    size_t bottom_border = visible_border(full_bottom_border, _borderWidth, border_max);
     
     RendererRect rect;
     rect.origin.x = full_left_border - left_border;

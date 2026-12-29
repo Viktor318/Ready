@@ -55,10 +55,11 @@
 "Full Screen" = "Teljes képernyő";
 "Leave Full Screen" = "Kilépés a teljes képernyőből";
 "Keyboard" = "Billentyűzet";
+"Settings" = "Beállítások";
 "Freeze" = "Fagyasztás";
 "Drive %d:" = "%d. meghajtó:";
-"Hide" = "Elrejtés";
-"Show" = "Megjelenítés";
+"Narrow" = "Keskeny";
+"Normal" = "Normál";
 "Disable" = "Kikapcsolva";
 "40 Columns" = "40 oszlop";
 "80 Columns" = "80 oszlop";

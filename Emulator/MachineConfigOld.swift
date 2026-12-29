@@ -35,6 +35,7 @@ public struct MachineConfigOld: ExpressibleByDictionaryLiteral {
     public enum BorderMode: String, CaseIterable, CustomStringConvertible {
         case auto
         case hide
+        case narrow
         case show
         
         public var label: String {
@@ -42,9 +43,11 @@ public struct MachineConfigOld: ExpressibleByDictionaryLiteral {
             case .auto:
                 return "Automatic"
             case .hide:
-                return "Hide"
+                return "None"
+            case .narrow:
+                return "Narrow"
             case .show:
-                return "Show"
+                return "Normal"
             }
         }
         
@@ -67,6 +70,8 @@ public struct MachineConfigOld: ExpressibleByDictionaryLiteral {
                 return 0
             case .hide:
                 return 2
+            case .narrow:
+                return 3
             case .show:
                 return 1
             }

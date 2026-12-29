@@ -85,11 +85,7 @@ class GeneralSettingsViewController: UIViewController {
         }
     }
     
-    let borderModes = [
-        BorderMode(value: .auto),
-        BorderMode(value: .show),
-        BorderMode(value: .hide)
-    ]
+    let borderModes = MachineConfigOld.BorderMode.allCases.map({ BorderMode(value: $0) })
     
     let videoFilters = [
         "None",

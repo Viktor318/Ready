@@ -116,7 +116,13 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     private var controllers = [GCController : MfiInputDevice]()
     
     private var keyPressTranslator: KeyPressTranslator?
-    private var keyClickEnabled = false
+    private var computerType: Computer.ComputerType?
+    
+    // The settings can change while the machine runs.
+    private var keyClickEnabled: Bool {
+        guard let computerType = computerType else { return false }
+        return KeyClick.isEnabled(for: computerType)
+    }
         
     override func viewSafeAreaInsetsDidChange() {
         safeInsetHeight.constant = view.safeAreaInsets.bottom
@@ -126,6 +132,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         driveStatus = [ drive8Status, drive9Status, drive10Status, drive11Status ]
         controllerView.topOffset = controllerViewTopConstraint.constant
         addFullScreenButtons()
+        addSettingsButton()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -189,7 +196,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         statusBarView.backgroundColor = computer.caseColor
         keyboardView.backgroundColor = computer.caseColor
         keyboardView.keyboard = computer.keyboard
-        keyClickEnabled = KeyClick.isEnabled(for: computer.model.type)
+        computerType = computer.model.type
         if keyClickEnabled {
             KeyClick.shared.prepare()
         }
@@ -471,6 +478,27 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             KeyClick.shared.release(isSpace: key == .Char(" "))
         }
         emulator?.release(key: key)
+    }
+    
+    // MARK: - Settings
+    
+    private func addSettingsButton() {
+        let button = UIBarButtonItem(image: UIImage(systemName: "gearshape"), style: .plain, target: self, action: #selector(showSettings(_:)))
+        button.title = NSLocalizedString("Settings", comment: "")
+        button.accessibilityLabel = button.title
+        
+        // to the left of the button for the machine
+        var buttons = navigationItem.rightBarButtonItems ?? []
+        let index = buttons.firstIndex(where: { $0 == mouseJoystickButton }).map({ $0 + 1 }) ?? buttons.endIndex
+        buttons.insert(button, at: index)
+        navigationItem.rightBarButtonItems = buttons
+    }
+    
+    // A form sheet doesn't cover this screen completely, so the machine keeps running.
+    @objc func showSettings(_ sender: Any) {
+        guard let settings = storyboard?.instantiateViewController(withIdentifier: "Settings Navigation") else { return }
+        settings.modalPresentationStyle = .formSheet
+        present(settings, animated: true)
     }
     
     // MARK: - Full Screen and Status Bar Handling

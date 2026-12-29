@@ -35,6 +35,7 @@ typedef enum {
     BORDER_MODE_AUTO = 0,
     BORDER_MODE_SHOW = 1,
     BORDER_MODE_HIDE = 2,
+    BORDER_MODE_NARROW = 3, /* half of the border */
 } RendererBorderMode;
 
 typedef struct {

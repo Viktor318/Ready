@@ -119,7 +119,7 @@
         <!--Navigation Controller-->
         <scene sceneID="wmU-vm-JvE">
             <objects>
-                <navigationController id="WFw-Bn-iNx" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="Settings Navigation" id="WFw-Bn-iNx" sceneMemberID="viewController">
                     <value key="contentSizeForViewInPopover" type="size" width="571" height="970"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="NxR-JL-qsj">
                         <rect key="frame" x="0.0" y="0.0" width="571" height="56"/>

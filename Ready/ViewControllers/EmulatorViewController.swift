@@ -280,7 +280,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             imageView2.layer.magnificationFilter = .nearest
         }
     
-        if machine.hasFreeze {
+        if !machine.hasFreeze {
             navigationItem.rightBarButtonItems?.removeAll(where: { $0 == freezeButton })
         }
         if computer.keyboard == nil {

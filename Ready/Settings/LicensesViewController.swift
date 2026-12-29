@@ -52,6 +52,7 @@ class LicensesViewController: UIViewController {
         Section(title: "Keyboard Images", rows: [
             "Japanese C64",
             "PET",
+            "TeX Gyre Heros",
             "Ultimax",
             "VIC-1001",
             "X16",

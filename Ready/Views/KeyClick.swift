@@ -69,6 +69,9 @@ class KeyClick {
         switch type {
         case .atari8Bit, .spectrum:
             return Defaults.standard.keyClickOnClickingMachines
+        case .zx81:
+            // a membrane keyboard, which makes no sound
+            return false
         default:
             return true
         }

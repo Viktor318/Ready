@@ -44,4 +44,8 @@ class GameViewNavigationController: UINavigationController {
         }
         gameViewController.updateItem(animated: false)
     }
+
+    // UINavigationController doesn't ask the visible screen by itself.
+    override var childForHomeIndicatorAutoHidden: UIViewController? { return topViewController }
+    override var childForScreenEdgesDeferringSystemGestures: UIViewController? { return topViewController }
 }

@@ -35,7 +35,9 @@ class FullScreenViewController: UIViewController {
     
     private var savedHidesBarsOnTap: Bool?
     var isBarHidden = false
-
+    
+    // Whether a tap anywhere hides or shows the bar. If not, call setBarHidden().
+    var togglesBarOnTap: Bool { return true }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -44,18 +46,33 @@ class FullScreenViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
+        if isBarHidden {
+            navigationController?.setNavigationBarHidden(true, animated: animated)
+        }
         savedHidesBarsOnTap = navigationController?.hidesBarsOnTap
-        navigationController?.hidesBarsOnTap = true
-        navigationController?.barHideOnTapGestureRecognizer.addTarget(self, action: #selector(FullScreenViewController.tapped))
+        navigationController?.hidesBarsOnTap = togglesBarOnTap
+        if togglesBarOnTap {
+            navigationController?.barHideOnTapGestureRecognizer.addTarget(self, action: #selector(FullScreenViewController.tapped))
+        }
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
 
+        if isBarHidden {
+            // the other screens need it
+            navigationController?.setNavigationBarHidden(false, animated: animated)
+        }
         if let value = savedHidesBarsOnTap {
             navigationController?.hidesBarsOnTap = value
         }
         navigationController?.barHideOnTapGestureRecognizer.removeTarget(self, action: #selector(FullScreenViewController.tapped))
+    }
+
+    func setBarHidden(_ hidden: Bool, animated: Bool) {
+        guard hidden != isBarHidden else { return }
+        navigationController?.setNavigationBarHidden(hidden, animated: animated)
+        tapped()
     }
 
     @objc func tapped() {

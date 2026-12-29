@@ -39,4 +39,8 @@ class GameCollectionNavigationViewController: UINavigationController {
         guard let rootController = viewControllers[0] as? GameCollectionViewController else { return }
         rootController.mode = GameCollectionViewController.Mode(rawValue: mode) ?? .all
     }
+
+    // UINavigationController doesn't ask the visible screen by itself.
+    override var childForHomeIndicatorAutoHidden: UIViewController? { return topViewController }
+    override var childForScreenEdgesDeferringSystemGestures: UIViewController? { return topViewController }
 }

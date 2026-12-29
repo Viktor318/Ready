@@ -125,6 +125,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     override func viewDidLoad() {
         driveStatus = [ drive8Status, drive9Status, drive10Status, drive11Status ]
         controllerView.topOffset = controllerViewTopConstraint.constant
+        addFullScreenButtons()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -234,12 +235,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             tapeStatus.isHidden = true
         }
     
-        if !haveStatusBar {
-            statusBarView.isHidden = true
-            if keyboardView.isHidden {
-                safeInsetView.isHidden = true
-            }
-        }
+        updateBottomViews()
         
         let biosURL = Defaults.biosURL
 
@@ -289,6 +285,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         }
         if computer.keyboard == nil {
             navigationItem.rightBarButtonItems?.removeAll(where: { $0 == keyboardButton })
+            fullScreenButtons?.arrangedSubviews.first?.isHidden = true
         }
         if machine.vice?.screens.count == 1 {
             navigationItem.rightBarButtonItems?.removeAll(where: { $0 == displayScreensButton })
@@ -344,17 +341,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     @IBAction func toggleKeyboard(_ sender: Any) {
         UIView.animate(withDuration: 0.3) {
             self.keyboardView.isHidden = !self.keyboardView.isHidden
-            if self.keyboardView.isHidden {
-                if self.haveStatusBar && self.autoHideStatusBar && self.statusBarIsIdle {
-                    self.statusBarView.isHidden = true
-                }
-                if !self.haveStatusBar || self.statusBarView.isHidden {
-                    self.safeInsetView.isHidden = true
-                }
-            }
-            else {
-                self.safeInsetView.isHidden = false
-            }
+            self.updateBottomViews()
             self.stackView.layoutIfNeeded()
         }
     }
@@ -486,106 +473,114 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         emulator?.release(key: key)
     }
     
-    // MARK: - Status Bar Handling
+    // MARK: - Full Screen and Status Bar Handling
     
-    var haveStatusBar: Bool {
-        return !tapeStatus.isHidden || driveStatus.contains(where: { !$0.isHidden })
+    // With the picture as joystick or light pen, a tap must not hide the bar.
+    override var togglesBarOnTap: Bool { return false }
+    
+    private var fullScreenButtons: UIStackView?
+    
+    private func addFullScreenButtons() {
+        let button = UIBarButtonItem(image: UIImage(systemName: "arrow.up.left.and.arrow.down.right"), style: .plain, target: self, action: #selector(enterFullScreen(_:)))
+        button.title = NSLocalizedString("Full Screen", comment: "")
+        button.accessibilityLabel = button.title
+        navigationItem.rightBarButtonItems?.insert(button, at: 0)
+
+        let buttons = UIStackView(arrangedSubviews: [
+            fullScreenButton(imageName: "keyboard", label: NSLocalizedString("Keyboard", comment: ""), action: #selector(toggleKeyboard(_:))),
+            fullScreenButton(imageName: "arrow.down.right.and.arrow.up.left", label: NSLocalizedString("Leave Full Screen", comment: ""), action: #selector(leaveFullScreen(_:)))
+        ])
+        buttons.spacing = 6
+        buttons.isLayoutMarginsRelativeArrangement = true
+        buttons.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8)
+        buttons.backgroundColor = UIColor(white: 0.24, alpha: 0.65)
+        buttons.layer.cornerRadius = 22
+        buttons.isHidden = true
+        buttons.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(buttons)
+        NSLayoutConstraint.activate([
+            buttons.topAnchor.constraint(equalTo: view.topAnchor, constant: 8),
+            buttons.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -10)
+        ])
+        fullScreenButtons = buttons
     }
     
-    var statusBarIsIdle: Bool {
-        return activeStatusBarItems.isEmpty
+    private func fullScreenButton(imageName: String, label: String, action: Selector) -> UIButton {
+        let button = UIButton(type: .system)
+        button.setImage(UIImage(systemName: imageName, withConfiguration: UIImage.SymbolConfiguration(pointSize: 20)), for: .normal)
+        button.tintColor = .white
+        button.accessibilityLabel = label
+        button.addTarget(self, action: action, for: .touchUpInside)
+        NSLayoutConstraint.activate([
+            button.widthAnchor.constraint(equalToConstant: 44),
+            button.heightAnchor.constraint(equalToConstant: 44)
+        ])
+        return button
     }
     
-    private var activeStatusBarItems = Set<UIView>()
+    @objc func enterFullScreen(_ sender: Any) {
+        setBarHidden(true, animated: true)
+    }
+    
+    @objc func leaveFullScreen(_ sender: Any) {
+        setBarHidden(false, animated: true)
+    }
     
     override func statusBarShown() {
         fullscreenTopConstraint.isActive = false
         saveTopConstraint.isActive = true
-        DebugLog.shared.log("show navigation bar")
-        updateStatusBarAutoHide()
+        fullScreenChanged()
     }
     
     override func statusBarHidden() {
         saveTopConstraint.isActive = false
         fullscreenTopConstraint.isActive = true
-        DebugLog.shared.log("hide navigation bar")
-        updateStatusBarAutoHide()
+        fullScreenChanged()
     }
     
-    var autoHideStatusBar: Bool {
-        return keyboardView.isHidden && isBarHidden
+    private func fullScreenChanged() {
+        fullScreenButtons?.isHidden = !isBarHidden
+        UIView.animate(withDuration: TimeInterval(UINavigationController.hideShowBarDuration)) {
+            self.updateBottomViews()
+            self.setNeedsStatusBarAppearanceUpdate()
+            self.view.layoutIfNeeded()
+        }
     }
     
-    func updateStatusBarAutoHide() {
-        guard haveStatusBar else { return }
+    var haveStatusBar: Bool {
+        return !tapeStatus.isHidden || driveStatus.contains(where: { !$0.isHidden })
+    }
+    
+    // The views below the picture depend on each other, so this sets all but the keyboard.
+    private func updateBottomViews() {
+        let hideStatusBar = !haveStatusBar || isBarHidden
+        let hideSafeInset = keyboardView.isHidden ? hideStatusBar : keyboardReachesBottom
         
-        if autoHideStatusBar {
-            DebugLog.shared.log("status bar autohides")
-            if statusBarIsIdle {
-                DebugLog.shared.log("status bar is idle, hide")
-                hideStatusBar()
-            }
+        // Setting it to the same value again inside an animation confuses UIStackView.
+        if statusBarView.isHidden != hideStatusBar {
+            statusBarView.isHidden = hideStatusBar
         }
-        else {
-            DebugLog.shared.log("status bar doesn't autohide, show")
-            showStatusBar()
+        if safeInsetView.isHidden != hideSafeInset {
+            safeInsetView.isHidden = hideSafeInset
         }
+        setNeedsUpdateOfHomeIndicatorAutoHidden()
+        setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
     }
     
-    var autoHideStatusBarTimer: Timer?
-    
-    func startStatusBarTimer() {
-        guard haveStatusBar && autoHideStatusBar else { return }
-        let timer = Timer(fire: Date().addingTimeInterval(3.0), interval: 0.0, repeats: false) { _ in
-            self.autoHideStatusBarTimer = nil
-            self.hideStatusBar()
-        }
-        autoHideStatusBarTimer = timer
-        RunLoop.main.add(timer, forMode: .default)
+    private var keyboardReachesBottom: Bool {
+        return keyboardView.keyboard?.reachesBottomOfScreen ?? false
     }
     
-    func cancelStatusBarTimer() {
-        guard let timer = autoHideStatusBarTimer else { return }
-        timer.invalidate()
-        autoHideStatusBarTimer = nil
+    override var prefersStatusBarHidden: Bool { return isBarHidden }
+    
+    // The first swipe over the lowest row of keys must not open the Dock.
+    // This has no effect while the home indicator hides itself.
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge {
+        return isViewLoaded && !keyboardView.isHidden && keyboardReachesBottom ? .bottom : []
     }
     
-    func hideStatusBar() {
-        UIView.animate(withDuration: TimeInterval(UINavigationController.hideShowBarDuration)) {
-            self.statusBarView.isHidden = true
-            if self.keyboardView.isHidden {
-                self.safeInsetView.isHidden = true
-            }
-            self.stackView.layoutIfNeeded()
-        }
-    }
-    
-    func showStatusBar() {
-        autoHideStatusBarTimer?.invalidate()
-        UIView.animate(withDuration: TimeInterval(UINavigationController.hideShowBarDuration)) {
-            self.statusBarView.isHidden = false
-            self.safeInsetView.isHidden = false
-            self.stackView.layoutIfNeeded()
-        }
-    }
-    
-    func statusBar(item: UIView, isActive: Bool) {
-        DebugLog.shared.log("status bar item \(item) is " + (isActive ? "active" : "idle"))
-        if isActive {
-            if statusBarIsIdle && autoHideStatusBar {
-                DebugLog.shared.log("status bar was hidden, show")
-                cancelStatusBarTimer()
-                showStatusBar()
-            }
-            activeStatusBarItems.insert(item)
-        }
-        else {
-            activeStatusBarItems.remove(item)
-            if statusBarIsIdle && autoHideStatusBar {
-                DebugLog.shared.log("status bar autohides and is idle, hide")
-                startStatusBarTimer()
-            }
-        }
+    override var prefersHomeIndicatorAutoHidden: Bool {
+        return preferredScreenEdgesDeferringSystemGestures.isEmpty
     }
     
     func connect(controller: GCController) {
@@ -610,8 +605,6 @@ extension EmulatorViewController: EmulatorDelegate {
         statusView.trackView.currentTrack = track
         statusView.ledViews[0].intensity = led1Intensity
         statusView.ledViews[1].intensity = led2Intensity
-
-        statusBar(item: statusView, isActive: led1Intensity != 0 || led2Intensity != 0)
     }
     
     func updateTapeStatus(controlStatus: DatasetteControlStatus, isMotorOn: Bool, counter: Double) {
@@ -636,8 +629,6 @@ extension EmulatorViewController: EmulatorDelegate {
         }
         tapeStatus.controlView?.image = UIImage(named: imageName)
         tapeStatus.isMotorOn = isMotorOn
-
-        statusBar(item: tapeStatus, isActive: isMotorOn)
     }
 }
 

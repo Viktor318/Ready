@@ -48,4 +48,8 @@ class TabBarViewController: UITabBarController {
             selectedIndex = newValue.rawValue
         }
     }
+
+    // UITabBarController doesn't ask the visible screen by itself.
+    override var childForHomeIndicatorAutoHidden: UIViewController? { return selectedViewController }
+    override var childForScreenEdgesDeferringSystemGestures: UIViewController? { return selectedViewController }
 }

@@ -52,6 +52,9 @@
 "%d kilobytes" = "%d kilobájt";
 "%d megabytes" = "%d megabájt";
 "Reset" = "Újraindítás";
+"Full Screen" = "Teljes képernyő";
+"Leave Full Screen" = "Kilépés a teljes képernyőből";
+"Keyboard" = "Billentyűzet";
 "Freeze" = "Fagyasztás";
 "Drive %d:" = "%d. meghajtó:";
 "Hide" = "Elrejtés";

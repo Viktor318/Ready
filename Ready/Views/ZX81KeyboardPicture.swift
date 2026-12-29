@@ -40,7 +40,7 @@ final class ZX81KeyboardPicture {
     let body: CGRect
   }
   private var places: [Place] = []
-  private let size = CGSize(width: 2732, height: 860)
+  private let size = CGSize(width: 2732, height: 963)
 
   /* The sizes are for a keyboard of the height Keyboard.zx81Height */
   private let scale: CGFloat
@@ -84,27 +84,28 @@ final class ZX81KeyboardPicture {
       UIFont.systemFont(ofSize: size * scale)
   }
 
-  private func width(of text: String, _ font: UIFont) -> CGFloat {
-    (text as NSString).size(withAttributes: [.font: font]).width
-  }
 
   /* x: the left edge, the middle or the right edge, as align says; y: the
-     base line; room: made narrower if it is wider than this */
+     base line; space: more of it between the letters, before scaling; room:
+     made narrower if it is wider than this */
   private func write(_ text: String, _ x: CGFloat, _ y: CGFloat,
                      _ font: UIFont, _ color: UIColor,
-                     align: NSTextAlignment = .center,
+                     align: NSTextAlignment = .center, space: CGFloat = 0,
                      room: CGFloat? = nil) {
     guard !text.isEmpty,
           let context = UIGraphicsGetCurrentContext() else { return }
-    let whole = width(of: text, font)
+    let attributes: [NSAttributedString.Key: Any] = [
+      .font: font, .foregroundColor: color, .kern: space * scale]
+    /* It is after the last letter, too */
+    let whole = (text as NSString).size(withAttributes: attributes).width -
+      space * scale
     var part: CGFloat = 1
     if let room = room, whole > room { part = room / whole }
     let left = align == .left ? 0 : align == .right ? 1 : CGFloat(0.5)
     context.saveGState()
     context.translateBy(x: x - whole * part * left, y: y - font.ascender)
     context.scaleBy(x: part, y: 1)
-    (text as NSString).draw(at: .zero, withAttributes: [
-      .font: font, .foregroundColor: color])
+    (text as NSString).draw(at: .zero, withAttributes: attributes)
     context.restoreGState()
   }
 
@@ -149,19 +150,19 @@ final class ZX81KeyboardPicture {
     ground.setFill()
     UIRectFill(CGRect(origin: .zero, size: size))
 
-    let labels = font(.regular, 15.6)
+    let labels = font(.regular, 16.8)
 
     for place in places {
       let key = place.key, body = place.body
       face.setFill()
       UIBezierPath(roundedRect: body, cornerRadius: 7 * scale).fill()
 
-      let left = body.minX + 6 * scale
+      let left = body.minX + 8.5 * scale
       write(key.above, left, body.minY - 4.5 * scale, labels, label,
-            align: .left)
-      write(key.below, left, body.maxY + 14.6 * scale,
+            align: .left, space: 1.1)
+      write(key.below, left, body.maxY + 17.2 * scale,
             key.below == "π" ? piFont(as: labels) : labels, label,
-            align: .left)
+            align: .left, space: 1.1)
 
       let middle = body.midX, top = body.minY
       switch key.key {
@@ -226,11 +227,11 @@ final class ZX81KeyboardPicture {
     case "":
       break
     case "GRAPHICS", "FUNCTION", "RUBOUT":
-      write(text, body.midX, top + 19 * s, font(.medium, 17), red,
-            room: body.width * 0.79)
+      write(text, body.midX, top + 17 * s, font(.medium, 17), red,
+            space: 0.6, room: body.width * 0.8)
     case "⇦", "⇨", "⇧", "⇩":
-      drawArrow(text, in: CGRect(x: right - 39 * s, y: top + 5.5 * s,
-                                 width: 39 * s, height: 20.5 * s))
+      drawArrow(text, in: CGRect(x: right - 46 * s, y: top + 4.5 * s,
+                                 width: 45 * s, height: 23 * s))
     case "*":
       drawStar(x, top + 14 * s)
     case "**":
@@ -262,24 +263,25 @@ final class ZX81KeyboardPicture {
       line([(x - 3.5 * s, top + 28 * s), (x + 3.5 * s, top + 6 * s)], red,
            thin)
     case "\"":
-      drawQuote(x + 5 * s, top)
+      drawQuote(x + 6.5 * s, top)
     case "\"\"":
-      drawQuote(x - 10 * s, top)
-      drawQuote(x + 8 * s, top)
+      drawQuote(x - 12 * s, top)
+      drawQuote(x + 9 * s, top)
     case ":":
       bar(x, top + 9.2 * s, 3.4, 3.4, red)
       bar(x, top + 24.7 * s, 3.4, 3.4, red)
     case ";":
-      bar(x, top + 9.2 * s, 3.4, 3.4, red)
-      write(",", x, top + 26.4 * s, font(.regular, 27), red)
+      bar(x, top + 7.5 * s, 3.4, 3.4, red)
+      write(",", x, top + 22.5 * s, font(.regular, 27), red)
     case ",":
       write(text, x, top + 15 * s, font(.regular, 27), red)
-    case "$", "(", ")", "?", "£":
-      write(text, x, top + 26 * s, font(text == "£" ? .medium : .regular, 27),
-            red)
+    case "£":
+      write(text, x + 3.3 * s, top + 25 * s, font(.medium, 27), red)
+    case "$", "(", ")", "?":
+      write(text, x, top + 25.5 * s, font(.regular, 27), red)
     default:				// a word
-      write(text, right, top + 19 * s, font(.medium, 17), red, align: .right,
-            room: body.width * 0.8)
+      write(text, right + 1.3 * s, top + 17 * s, font(.medium, 17), red,
+            align: .right, space: 0.6, room: body.width * 0.8)
     }
   }
 
@@ -300,8 +302,8 @@ final class ZX81KeyboardPicture {
   private func drawStar(_ x: CGFloat, _ y: CGFloat) {
     for ray in 0..<5 {
       let angle = CGFloat.pi / 2 + CGFloat(ray) * CGFloat.pi * 0.4
-      line([(x, y), (x + 5.6 * scale * cos(angle),
-                     y - 5.6 * scale * sin(angle))], red, 1.9)
+      line([(x, y), (x + 4.5 * scale * cos(angle),
+                     y - 4.5 * scale * sin(angle))], red, 1.8)
     }
   }
 
@@ -326,10 +328,10 @@ final class ZX81KeyboardPicture {
 
   private func drawGraphic(_ quarters: [Int], in body: CGRect) {
     /* On whole points, or a line can be seen between the quarters */
-    let half = (12 * scale).rounded()
+    let half = (13.5 * scale).rounded()
     let box = CGRect(
-      x: (body.minX + body.width * 0.875).rounded() - 2 * half,
-      y: (body.maxY - 9 * scale).rounded() - 2 * half,
+      x: (body.minX + body.width * 0.865).rounded() - 2 * half,
+      y: (body.maxY - 10 * scale).rounded() - 2 * half,
       width: 2 * half, height: 2 * half)
     paper.setFill()
     UIRectFill(box)

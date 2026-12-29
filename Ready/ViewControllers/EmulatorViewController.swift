@@ -126,7 +126,17 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     }
         
     override func viewSafeAreaInsetsDidChange() {
-        safeInsetHeight.constant = view.safeAreaInsets.bottom
+        updateSafeInsetHeight()
+        updateKeyboardSize()
+    }
+    
+    // Nothing of the machine is where the home indicator is. Without one there is no need for more space, either.
+    private func updateSafeInsetHeight() {
+        let inset = view.safeAreaInsets.bottom
+        let space = keyboardView.isHidden || inset <= 0 ? 0 : keyboardView.keyboard?.spaceBelow ?? 0
+        if safeInsetHeight.constant != inset + space {
+            safeInsetHeight.constant = inset + space
+        }
     }
     
     override func viewDidLoad() {
@@ -606,7 +616,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     // The views below the picture depend on each other, so this sets all but the keyboard.
     private func updateBottomViews() {
         let hideStatusBar = !haveStatusBar || isBarHidden
-        let hideSafeInset = keyboardView.isHidden ? hideStatusBar : keyboardReachesBottom
+        let hideSafeInset = keyboardView.isHidden && hideStatusBar
         
         // Setting it to the same value again inside an animation confuses UIStackView.
         if statusBarView.isHidden != hideStatusBar {
@@ -615,6 +625,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         if safeInsetView.isHidden != hideSafeInset {
             safeInsetView.isHidden = hideSafeInset
         }
+        updateSafeInsetHeight()
         updateKeyboardSize()
         setNeedsUpdateOfHomeIndicatorAutoHidden()
         setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
@@ -664,16 +675,12 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         keyboardView.fixedHeight = KeyboardSize.current.height(aspectRatio: aspectRatio, window: view.bounds.size, room: room, picture: picture, displayScale: traitCollection.displayScale)
     }
     
-    private var keyboardReachesBottom: Bool {
-        return keyboardView.keyboard?.reachesBottomOfScreen ?? false
-    }
-    
     override var prefersStatusBarHidden: Bool { return isBarHidden }
     
     // The first swipe over the lowest row of keys must not open the Dock.
     // This has no effect while the home indicator hides itself.
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge {
-        return isViewLoaded && !keyboardView.isHidden && keyboardReachesBottom ? .bottom : []
+        return isViewLoaded && !keyboardView.isHidden && keyboardView.keyboard?.hasKeysAlongBottom ?? false ? .bottom : []
     }
     
     override var prefersHomeIndicatorAutoHidden: Bool {

@@ -64,4 +64,7 @@ extern X16Thread * _Nullable x16Thread;
 
 int x16_emulator_main(int argc, char **argv);
 
+/* from glue.h */
+void machine_reset(void);
+
 #endif /* HAD_X16_THREAD_H */

@@ -237,6 +237,9 @@ extension keyboard_key_name: Hashable { }
         case .quit:
             fuse_exiting = 1;
             
+        case .reset:
+            _ = machine_reset(0)
+            
         default:
             break
         }

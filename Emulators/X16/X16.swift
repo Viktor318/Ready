@@ -58,8 +58,7 @@ import X16C
             return false;
             
         case .reset:
-            // TODO
-            break
+            machine_reset()
             
         default:
             break

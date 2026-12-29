@@ -60,4 +60,7 @@
 
 extern FuseThread * _Nullable fuseThread;
 
+/* from machine.h, which can't be part of the module */
+int machine_reset(int hard_reset);
+
 #endif /* HAD_FUSE_THREAD_H */

@@ -75,7 +75,7 @@ func makeFileName(_ name: String) -> String {
 
 func uniqueName(directory: URL, name: String?, pathExtension: String, options: UniqueNameOptions = []) throws -> URL {
     let fileManager = FileManager.default
-    let basename = (name as NSString?)?.deletingPathExtension ?? "unknown"
+    let basename = makeFileName((name as NSString?)?.deletingPathExtension ?? "unknown")
     let suffix = pathExtension.isEmpty ? "" : ".\(pathExtension)"
     var i = 0
     if options.contains(.create) {
@@ -93,7 +93,11 @@ func uniqueName(directory: URL, name: String?, pathExtension: String, options: U
                         try Data().write(to: fileUrl)
                     }
                 }
-                catch { continue }
+                catch {
+                    // Try the next name only if somebody else took this one.
+                    guard fileManager.fileExists(atPath: fileUrl.path) else { throw error }
+                    continue
+                }
             }
             return fileUrl
         }

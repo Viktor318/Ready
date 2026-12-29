@@ -158,7 +158,7 @@ class GameCollectionViewController: UIViewController, UICollectionViewDataSource
         alertController.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: { _ in
             guard let name = textField.text?.trimmingCharacters(in: .whitespaces), !name.isEmpty else { return }
             do {
-                let game = Game(name: name, insertInto: context)
+                guard let game = Game(name: name, insertInto: context) else { return }
                 try context.save()
                 self.performSegue(withIdentifier: SegueType.openGame.rawValue, sender: game)
             }

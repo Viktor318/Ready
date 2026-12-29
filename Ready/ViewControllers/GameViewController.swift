@@ -433,7 +433,13 @@ class GameViewController: UIViewController, UITextFieldDelegate, ShareableImageV
     func updateMedia(tableViewUpdates: TableViewUpdates) {
         guard let item = gameViewItem else { return }
 
+        let numberOfSections = media.sections.count
         media = item.media
+        
+        guard mediaTableView?.window != nil && media.sections.count == numberOfSections else {
+            mediaTableView?.reloadData()
+            return
+        }
         tableViewUpdates.apply(to: mediaTableView, animation: .automatic)
     }
     

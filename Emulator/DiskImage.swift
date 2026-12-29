@@ -168,7 +168,10 @@ extension DiskImage {
             
             let length = Int(track == 0 ? sector : 255)
             
-            data.append(contentsOf: block[2...length])
+            // The last block can be empty.
+            if length >= 2 {
+                data.append(contentsOf: block[2...length])
+            }
         }
 
         return Data(data)
@@ -680,10 +683,11 @@ public class GxxImage: DiskImage {
         }
         
         let numberOfHalftracks = Int(bytes[9])
+        guard bytes.count >= 0x0c + numberOfHalftracks * 4 else { return nil } // too short for track table
         
         for track in 0..<numberOfHalftracks {
             let i = 0xc + track * 4
-            let offset = Int(bytes[i]) | Int(bytes[i+1]) << 8 | Int(bytes[i+2]) << 16 | Int(bytes[i+3]) << 32
+            let offset = Int(bytes[i]) | Int(bytes[i+1]) << 8 | Int(bytes[i+2]) << 16 | Int(bytes[i+3]) << 24
             trackOffsets.append(offset)
             trackData.append(offset == 0 ? .NoData : .NotRead)
         }
@@ -699,7 +703,7 @@ public class GxxImage: DiskImage {
     public func getBlock(track: UInt8, sector: UInt8) -> Data? {
         let halftrack = (Int(track)-1) * 2
         
-        guard halftrack < trackData.count else { return nil }
+        guard halftrack >= 0 && halftrack < trackData.count else { return nil }
         
         if trackData[halftrack] == TrackData.NotRead {
             trackData[halftrack] = readTrack(halftrack)

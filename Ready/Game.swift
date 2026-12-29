@@ -308,7 +308,6 @@ public class Game: NSManagedObject {
     
     convenience init?(name: String, insertInto context: NSManagedObjectContext) {
         do {
-            // TODO: replace unsafe characters (:, /, &c)
             let directoryURL = try uniqueName(directory: Defaults.libraryURL, name: name, pathExtension: "", options: [.create, .directory])
             self.init(name: name, directory: directoryURL.lastPathComponent, insertInto: context)
         }

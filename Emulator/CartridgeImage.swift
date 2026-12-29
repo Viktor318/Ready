@@ -199,7 +199,7 @@ public struct CartridgeImage {
         
         func matches(rom: Data, loadAddress: Int, offset: Int) -> Bool {
             let endAdress = loadAddress + rom.count - offset
-            if loadAddress > address || endAdress < address {
+            if loadAddress > address || endAdress < address + bytes.count {
                 return false
             }
             

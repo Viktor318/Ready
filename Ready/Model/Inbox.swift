@@ -60,47 +60,36 @@ class Inbox {
         
         guard let changeHandler = changeHandler else { return }
 
+        // The section is always there, even while the inbox is empty.
         var updates = TableViewUpdates()
         
-        switch (oldItems.isEmpty, items.isEmpty) {
-        case (true, true):
-            break
-
-        case (true, false):
-            updates.insert(section: 0)
+        var oldMap = [URL: Int]()
+        for (index, item) in oldItems.enumerated() {
+            guard let url = item.media.url else { continue }
+            oldMap[url] = index
+        }
+        
+        for (index, item) in items.enumerated() {
+            guard let url = item.media.url else { continue }
             
-        case (false, true):
-            updates.delete(section: 0)
-            
-        case (false, false):
-            var oldMap = [URL: Int]()
-            for (index, item) in oldItems.enumerated() {
-                guard let url = item.media.url else { continue }
-                oldMap[url] = index
-            }
-            
-            for (index, item) in items.enumerated() {
-                guard let url = item.media.url else { continue }
-                
-                if let oldIndex = oldMap[url] {
-                    if oldIndex != index {
-                        updates.move(row: IndexPath(row: oldIndex, section: 0), to: IndexPath(row: index, section: 0))
-                    }
-                    else if let oldCartidge = oldItems[oldIndex].media as? CartridgeImage, let newCartridge = items[index].media as? CartridgeImage {
-                        if oldCartidge.eepromUrl != newCartridge.eepromUrl {
-                            updates.reload(row: IndexPath(row: index, section: 0))
-                        }
-                    }
-                    oldMap.removeValue(forKey: url)
+            if let oldIndex = oldMap[url] {
+                if oldIndex != index {
+                    updates.move(row: IndexPath(row: oldIndex, section: 0), to: IndexPath(row: index, section: 0))
                 }
-                else {
-                    updates.insert(row: IndexPath(row: index, section: 0))
+                else if let oldCartidge = oldItems[oldIndex].media as? CartridgeImage, let newCartridge = items[index].media as? CartridgeImage {
+                    if oldCartidge.eepromUrl != newCartridge.eepromUrl {
+                        updates.reload(row: IndexPath(row: index, section: 0))
+                    }
                 }
+                oldMap.removeValue(forKey: url)
             }
-            
-            for index in oldMap.values {
-                updates.delete(row: IndexPath(row: index, section: 0))
+            else {
+                updates.insert(row: IndexPath(row: index, section: 0))
             }
+        }
+        
+        for index in oldMap.values {
+            updates.delete(row: IndexPath(row: index, section: 0))
         }
         
         if !updates.isEmpty {

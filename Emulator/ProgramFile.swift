@@ -51,7 +51,7 @@ public struct ProgramFile {
         }
         self.url = url
 
-        if String(bytes: bytes[0x00 ..< 0x08], encoding: .ascii) == "C64File\0" {
+        if bytes.count >= 0x18 && String(bytes: bytes[0x00 ..< 0x08], encoding: .ascii) == "C64File\0" {
             name = String(bytes: bytes[0x08 ..< 0x017], encoding: .isoLatin1)?.trimmingCharacters(in: CharacterSet(charactersIn: "\0"))
             // TODO: strip trailing space/0xa0?
         }

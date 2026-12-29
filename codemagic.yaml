@@ -1,0 +1,36 @@
+# Ready for the iPad, built on Codemagic.
+# Start it there by hand: there is no trigger, so a push alone uses no minutes.
+# The result is NOT signed; it has to be signed when it is installed.
+#
+# It holds many emulator cores, so the build takes long.
+workflows:
+  ready:
+    name: Ready
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      xcode: "16.4"
+    scripts:
+      - name: Application (not signed)
+        script: |
+          set -e -o pipefail
+          mkdir -p build
+          xcodebuild -project Ready.xcodeproj -scheme Ready -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO \
+            GCC_WARN_INHIBIT_ALL_WARNINGS=YES SWIFT_SUPPRESS_WARNINGS=YES \
+            -quiet build 2>&1 | tee build/xcodebuild.log
+      - name: Package
+        script: |
+          set -e
+          app=build/device/Build/Products/Release-iphoneos/Ready.app
+          test -f "$app/Ready"
+          rm -rf build/ipa
+          mkdir -p build/ipa/Payload
+          cp -R "$app" build/ipa/Payload/
+          ( cd build/ipa && zip -qry ../Ready.ipa Payload )
+          ls -l build/Ready.ipa
+    artifacts:
+      - build/Ready.ipa
+      - build/xcodebuild.log

@@ -46,7 +46,7 @@ struct C64FileType {
             case .cartridge:
                 return ["com.apple.macbinary-archive", "public.x509-certificate"]
             case .disk:
-                return ["at.spiderlab.c64.d1m", "at.spiderlab.c64.d2m", "at.spiderlab.c64.d4m", "at.spiderlab.c64.d64", "at.spiderlab.c64.d81", "at.spiderlab.c64.g64", "org.sidmusic.d64"]
+                return ["at.spiderlab.c64.d1m", "at.spiderlab.c64.d2m", "at.spiderlab.c64.d4m", "at.spiderlab.c64.d64", "at.spiderlab.c64.d71", "at.spiderlab.c64.d81", "at.spiderlab.c64.g64", "at.spiderlab.c64.g71", "org.sidmusic.d64"]
             case .ideDisk:
                 return ["at.spiderlab.c64.cfa", "at.spiderlab.c64.hdd", "at.spiderlab.c64.iso", "at.spiderlab.c64.sdcard"]
             case .ramExpansionUnit:
@@ -116,7 +116,7 @@ struct C64FileType {
     }
     
     static func type(for fileExtension: String) -> MediaType? {
-        return knownExtensions[fileExtension]
+        return knownExtensions[fileExtension.lowercased()]
     }
 
     init?(pathExtension: String) {
@@ -126,13 +126,13 @@ struct C64FileType {
         if let type = C64FileType.knownExtensions[self.pathExtension] {
             self.type = type
             
-            if pathExtension == "bin" {
+            if self.pathExtension == "bin" {
                 typeIdentifier = "com.apple.macbinary-archive"
             }
-            else if pathExtension == "crt" {
+            else if self.pathExtension == "crt" {
                 typeIdentifier = "public.x509-certificate"
             }
-            else if pathExtension == "p01" || pathExtension == "p02" || pathExtension == "p03" {
+            else if ["p01", "p02", "p03"].contains(self.pathExtension) {
                 typeIdentifier = "at.spiderlab.c64.p00"
             }
         }

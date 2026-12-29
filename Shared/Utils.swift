@@ -73,9 +73,18 @@ func makeFileName(_ name: String) -> String {
     return name.components(separatedBy: unsaveCharacters).joined(separator: "_")
 }
 
+// Removes the extension, but not the end of a name like "Elite v1.2".
+func removePathExtension(_ name: String, replacedBy pathExtension: String) -> String {
+    let current = (name as NSString).pathExtension
+    guard !current.isEmpty && !pathExtension.isEmpty else { return name }
+    guard current.lowercased() == pathExtension.lowercased() || C64FileType.type(for: current) != nil else { return name }
+
+    return (name as NSString).deletingPathExtension
+}
+
 func uniqueName(directory: URL, name: String?, pathExtension: String, options: UniqueNameOptions = []) throws -> URL {
     let fileManager = FileManager.default
-    let basename = makeFileName((name as NSString?)?.deletingPathExtension ?? "unknown")
+    let basename = makeFileName(name.map({ removePathExtension($0, replacedBy: pathExtension) }) ?? "unknown")
     let suffix = pathExtension.isEmpty ? "" : ".\(pathExtension)"
     var i = 0
     if options.contains(.create) {

@@ -262,7 +262,7 @@ public class Game: NSManagedObject {
                     let name = file.lastPathComponent
                     
                     switch file.pathExtension.lowercased() {
-                    case "d1m", "d2m", "d4m", "d64", "d81", "g64", "p64", "x64":
+                    case "d1m", "d2m", "d4m", "d64", "d71", "d81", "g64", "g71", "p64", "x64":
                         addToDisks(Disk(fileName: name, insertInto: context))
                         
                     case "crt":
@@ -270,7 +270,7 @@ public class Game: NSManagedObject {
                             cartridgeFile = name
                         }
                         
-                    case "prg":
+                    case "prg", "p00", "p01", "p02", "p03":
                         if programFile == nil {
                             programFile = name
                         }
@@ -298,6 +298,9 @@ public class Game: NSManagedObject {
                                 cartridgeFile = name
                                 cartridgeEEPROM = gmod2EEPROM
                             }
+                        }
+                        else if file.pathExtension.lowercased() == "bin" && cartridgeFile == nil {
+                            cartridgeFile = name
                         }
                     }
                 }
@@ -373,18 +376,10 @@ public class Game: NSManagedObject {
     }
     
     func addFile(name: String?, pathExtension: String, data: Data) -> String? {
-        var fileName: String
-        if let name = name, let index = name.lastIndex(of: ".") {
-            fileName = String(name[name.startIndex..<index])
-        }
-        else {
-            fileName = name ?? "unknown"
-        }
-        
         let fileURL: URL
             
         do {
-            fileURL = try uniqueName(directory: directoryURL, name: fileName, pathExtension: pathExtension)
+            fileURL = try uniqueName(directory: directoryURL, name: name, pathExtension: pathExtension)
             try data.write(to: fileURL)
         }
         catch {

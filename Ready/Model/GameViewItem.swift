@@ -656,18 +656,10 @@ extension GameViewItem {
     }
     
     func addFile(name: String?, pathExtension: String, url: URL, copy: Bool = true) -> URL? {
-        var fileName: String
-        if let name = name, let index = name.lastIndex(of: ".") {
-            fileName = String(name[name.startIndex..<index])
-        }
-        else {
-            fileName = name ?? "unknown"
-        }
-        
         let fileURL: URL
         
         do {
-            fileURL = try uniqueName(directory: directoryURL, name: fileName, pathExtension: pathExtension)
+            fileURL = try uniqueName(directory: directoryURL, name: name, pathExtension: pathExtension)
             if copy {
                 try FileManager.default.copyItem(at: url, to: fileURL)
             }
@@ -682,18 +674,10 @@ extension GameViewItem {
     }
     
     func addFile(name: String?, pathExtension: String, data: Data) -> URL? {
-        var fileName: String
-        if let name = name, let index = name.lastIndex(of: ".") {
-            fileName = String(name[name.startIndex..<index])
-        }
-        else {
-            fileName = name ?? "unknown"
-        }
-        
         let fileURL: URL
         
         do {
-            fileURL = try uniqueName(directory: directoryURL, name: fileName, pathExtension: pathExtension)
+            fileURL = try uniqueName(directory: directoryURL, name: name, pathExtension: pathExtension)
             try data.write(to: fileURL)
         }
         catch {

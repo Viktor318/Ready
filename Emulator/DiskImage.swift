@@ -131,7 +131,7 @@ extension DiskImage {
             name = [UInt8](bytes[0x04 ..< 0x14])
             diskId = [UInt8](bytes[0x16 ..< 0x1b])
             
-        case .floppy5_25SingleDensitySingleSidedCommodore:
+        case .floppy5_25SingleDensitySingleSidedCommodore, .floppy5_25SingleDensityDoubleSidedCommodore:
             name = [UInt8](bytes[0x90..<0xa0])
             diskId = [UInt8](bytes[0xa2..<0xa7])
 
@@ -179,7 +179,7 @@ extension DiskImage {
     
     public func readFreeBlocks() -> Int? {
         switch connector {
-        case .floppy5_25SingleDensitySingleSidedCommodore:
+        case .floppy5_25SingleDensitySingleSidedCommodore, .floppy5_25SingleDensityDoubleSidedCommodore:
             var freeBlocks = 0
         
             guard let bytes = getBlock(track: directoryTrack, sector: 0) else { return nil }
@@ -189,6 +189,13 @@ extension DiskImage {
                     continue
                 }
                 freeBlocks += Int(bytes[track * 4])
+            }
+            
+            if connector == .floppy5_25SingleDensityDoubleSidedCommodore {
+                // second side, without its directory track
+                for track in (36 ... 70) where track != Int(directoryTrack) + 35 {
+                    freeBlocks += Int(bytes[0xdd + track - 36])
+                }
             }
             
             // TODO: 40 tracks BAM (two variants)
@@ -219,7 +226,7 @@ extension DiskImage {
     public var diskId: [UInt8]? {
         guard let bytes = getBlock(track: directoryTrack, sector: 0) else { return nil }
         switch connector {
-        case .floppy5_25SingleDensitySingleSidedCommodore:
+        case .floppy5_25SingleDensitySingleSidedCommodore, .floppy5_25SingleDensityDoubleSidedCommodore:
             return Array(bytes[0xa2 ... 0xa3])
             
         case .floppy3_5DoubleDensityDoubleSidedCommodore:
@@ -528,7 +535,7 @@ public struct DxxImage : DiskImage {
             TrackSizeZone(firstTrack: 53, sectors: 19),
             TrackSizeZone(firstTrack: 60, sectors: 18),
             TrackSizeZone(firstTrack: 66, sectors: 17)
-        ], tracks: [70], directoryTrack: 18, directorySector: 1, connector: .floppy5_25SingleDensitySingleSidedCommodore),
+        ], tracks: [70], directoryTrack: 18, directorySector: 1, connector: .floppy5_25SingleDensityDoubleSidedCommodore),
         
         // 1581
         DiskLayoutTemplate(zones: [

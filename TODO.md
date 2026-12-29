@@ -60,7 +60,6 @@
 
 ## other
 
-- export is losing everything after . in game name
 - warn if media can't be used due to machine configuration
 - controller auto-mapping: input device priority per input type
 - fix dragging files out of Ready

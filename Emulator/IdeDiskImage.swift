@@ -40,7 +40,7 @@ public struct IdeDiskImage {
         case hardDisk
         
         public init?(pathExtension: String) {
-            switch pathExtension {
+            switch pathExtension.lowercased() {
             case "cfa":
                 self = .compactFlash
             case "hdd":

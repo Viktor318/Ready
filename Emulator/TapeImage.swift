@@ -106,9 +106,14 @@ public struct TapImage: TapeImage {
     public var name: String? { return nil }
     public var connector: ConnectorType { return .tapeCommodore }
     
+    private static let signatures = [
+        "C64-TAPE-RAW", // also VIC-20
+        "C16-TAPE-RAW" // C16 and Plus/4
+    ]
+    
     public init?(bytes: Data) {
         guard bytes.count > 14 else { return nil } // too short for header
-        guard String(bytes: bytes[0..<0xc], encoding: .ascii) == "C64-TAPE-RAW" else { return nil }
+        guard let signature = String(bytes: bytes[0..<0xc], encoding: .ascii), TapImage.signatures.contains(signature) else { return nil }
 
         self.bytes = bytes
     }

@@ -226,6 +226,11 @@ public struct Keyboard {
         return imageName.hasPrefix("ZX")
     }
     
+    // Rubber keys and a membrane don't click.
+    public var isSilent: Bool {
+        return ["ZX Spectrum Keyboard", "ZX81 Keyboard"].contains(imageName)
+    }
+    
     public enum PressStyle {
         // a second picture shows all keys pressed
         case picture

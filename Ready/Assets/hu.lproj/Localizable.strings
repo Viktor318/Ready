@@ -101,8 +101,8 @@
 "Soft" = "Lágy";
 "Volume" = "Hangerő";
 "Sound When a Key Is Released" = "Hang a felengedéskor is";
-"Also on ZX Spectrum and Atari" = "Spectrumon és Atarin is";
-"Only for the on-screen keyboard. The ZX Spectrum and the Atari click by themselves, so they have no extra sound unless you turn it on." = "Csak a képernyőn lévő billentyűzeten szól. A Spectrum és az Atari magától is kattan, ezért ott alapból nincs külön hang.";
+"Also on ZX Spectrum+, 128k, +2 and Atari" = "Spectrum+, 128K, +2 és Atari gépen is";
+"Only for the on-screen keyboard. The later ZX Spectrums and the Atari click by themselves, so they have no extra sound unless you turn it on. The ZX81 and the ZX Spectrum with rubber keys are always silent." = "Csak a képernyőn lévő billentyűzeten szól. A későbbi Spectrumok és az Atari maguktól is kattannak, ezért ott alapból nincs külön hang. A ZX81 és a gumibillentyűs ZX Spectrum mindig néma.";
 "Special Thanks" = "Köszönet";
 "3.5\"" = "3,5\"";
 "5.25\"" = "5,25\"";

@@ -64,14 +64,11 @@ class KeyClick {
     private var lastIndex = [Movement: Int]()
     
     // The ROMs of these machines already click through the emulated sound.
-    static func isEnabled(for type: Computer.ComputerType) -> Bool {
-        guard Defaults.standard.keyClick else { return false }
-        switch type {
+    static func isEnabled(for computer: Computer) -> Bool {
+        guard Defaults.standard.keyClick, let keyboard = computer.keyboard, !keyboard.isSilent else { return false }
+        switch computer.model.type {
         case .atari8Bit, .spectrum:
             return Defaults.standard.keyClickOnClickingMachines
-        case .zx81:
-            // a membrane keyboard, which makes no sound
-            return false
         default:
             return true
         }

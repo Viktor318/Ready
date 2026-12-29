@@ -117,12 +117,12 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     private var controllers = [GCController : MfiInputDevice]()
     
     private var keyPressTranslator: KeyPressTranslator?
-    private var computerType: Computer.ComputerType?
+    private var computer: Computer?
     
     // The settings can change while the machine runs.
     private var keyClickEnabled: Bool {
-        guard let computerType = computerType else { return false }
-        return KeyClick.isEnabled(for: computerType)
+        guard let computer = computer else { return false }
+        return KeyClick.isEnabled(for: computer)
     }
         
     override func viewSafeAreaInsetsDidChange() {
@@ -210,7 +210,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         statusBarView.backgroundColor = computer.caseColor
         keyboardView.backgroundColor = computer.caseColor
         keyboardView.keyboard = computer.keyboard
-        computerType = computer.model.type
+        self.computer = computer
         if keyClickEnabled {
             KeyClick.shared.prepare()
         }

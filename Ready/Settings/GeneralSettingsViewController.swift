@@ -55,7 +55,7 @@ class GeneralSettingsViewController: UIViewController {
     private let keyClickSection = 2
 
     var sections: [Section] {
-        return [pictureSection, generalSection, Section(title: "Key Click", footer: "Only for the on-screen keyboard. The ZX Spectrum and the Atari click by themselves, so they have no extra sound unless you turn it on.", rows: Defaults.standard.keyClick ? keyClickRows : [keyClickRows[0]])]
+        return [pictureSection, generalSection, Section(title: "Key Click", footer: "Only for the on-screen keyboard. The later ZX Spectrums and the Atari click by themselves, so they have no extra sound unless you turn it on. The ZX81 and the ZX Spectrum with rubber keys are always silent.", rows: Defaults.standard.keyClick ? keyClickRows : [keyClickRows[0]])]
     }
     
     private let keyClickRows = [
@@ -63,7 +63,7 @@ class GeneralSettingsViewController: UIViewController {
         Row(name: "Sound", reuseIdentifier: .Choice, defaultsKey: .KeyClickSound),
         Row(name: "Volume", reuseIdentifier: .Slider, defaultsKey: .KeyClickVolume),
         Row(name: "Sound When a Key Is Released", reuseIdentifier: .Switch, defaultsKey: .KeyClickRelease),
-        Row(name: "Also on ZX Spectrum and Atari", reuseIdentifier: .Switch, defaultsKey: .KeyClickOnClickingMachines)
+        Row(name: "Also on ZX Spectrum+, 128k, +2 and Atari", reuseIdentifier: .Switch, defaultsKey: .KeyClickOnClickingMachines)
     ]
     
     private let pictureSection =

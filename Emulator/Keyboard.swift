@@ -34,8 +34,19 @@ import UIKit
 public struct Keyboard {
     public enum Region {
         case polygon(_ pologon: Polygon)
-        case rect(_ rect: CGRect)
         case rects(_ rects: [CGRect])
+        
+        public var path: CGPath {
+            let path = CGMutablePath()
+            switch self {
+            case .polygon(let polygon):
+                path.addLines(between: polygon.vertices)
+                path.closeSubpath()
+            case .rects(let rects):
+                path.addRects(rects)
+            }
+            return path
+        }
     }
         
     public struct Polygon {
@@ -162,27 +173,33 @@ public struct Keyboard {
             return nil
         }
         
-        public func getKeyRegions() -> [Key : Region] {
-            var regions = [Key: Region]()
+        // The whole key at this point. Touching cells of the same key are one piece, like an L-shaped ENTER.
+        func region(at point: CGPoint) -> Region? {
+            var candidates = [CGRect]()
+            var cells = [CGRect]()
             
-            for row in rows {
-                for span in row.spans {
-                    for (index, key) in span.keys.enumerated() {
-                        let region = Region.rect(CGRect(x: CGFloat(span.left) + CGFloat(index) * span.width, y: CGFloat(row.top), width: span.width, height: CGFloat(row.bottom - row.top)))
-                        
-                        if let _ = regions[key] {
-                            // TODO: merge
-                        }
-                        else {
-                            regions[key] = region
+            if let key = rows.lazy.compactMap({ $0.hit(point) }).first {
+                for row in rows {
+                    for span in row.spans {
+                        for (index, spanKey) in span.keys.enumerated() where spanKey == key {
+                            let cell = CGRect(x: CGFloat(span.left) + CGFloat(index) * span.width, y: CGFloat(row.top), width: span.width, height: CGFloat(row.bottom - row.top))
+                            // same rounding as in hit()
+                            if cells.isEmpty && cell.insetBy(dx: -1, dy: 0).contains(point) {
+                                cells.append(cell)
+                            }
+                            else {
+                                candidates.append(cell)
+                            }
                         }
                     }
                 }
+                while let index = candidates.firstIndex(where: { candidate in cells.contains(where: { $0.insetBy(dx: -1, dy: -1).intersects(candidate) }) }) {
+                    cells.append(candidates.remove(at: index))
+                }
+                return cells.isEmpty ? nil : .rects(cells)
             }
             
-            // TODO: polygons
-
-            return regions
+            return polygons.first(where: { $0.hit(point) != nil }).map({ .polygon($0) })
         }
     }
 
@@ -196,8 +213,38 @@ public struct Keyboard {
         return layout.hit(point)
     }
     
-    public func getKeyRegions() -> [Key: Region] {
-        return layout.getKeyRegions()
+    public func region(at point: CGPoint) -> Region? {
+        return layout.region(at: point)
+    }
+    
+    public enum PressStyle {
+        // a second picture shows all keys pressed
+        case picture
+        // the key is drawn smaller and darker, on black
+        case sink
+        // flat foil, hardly moves
+        case foil
+        case none
+    }
+    
+    public var pressStyle: PressStyle {
+        if hasPressedImage {
+            return .picture
+        }
+        switch imageName {
+        case "Max Keyboard":
+            return .foil
+        case "ZX Spectrum Keyboard":
+            // the labels around the keys would shrink, too
+            return .none
+        default:
+            return .sink
+        }
+    }
+    
+    // These locking keys come up again, a lamp shows their state.
+    public var toggleImagesAreLamps: Bool {
+        return ["SX64 Keyboard", "X16 Keyboard"].contains(imageName)
     }
     
     private var layout: Layout
@@ -565,7 +612,7 @@ public struct Keyboard {
         self.toggleKeys = [.Display4080, .ShiftLock]
         if !hasPressedImage {
             self.toggleImages = [
-                .Display4080: imageName + " 40-80 Display",
+                .Display4080: imageName + " 40 80 Display",
                 .ShiftLock: imageName + " ShiftLock"
             ]
         }

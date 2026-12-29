@@ -42,7 +42,10 @@ class KeyboardView: UIView {
     var pressedImage: UIImage?
     var toggleKeys = Set<Key>()
     var toggleImages = [Key: UIImage]()
-    var keyRegions = [Key: Keyboard.Region]()
+    
+    // How far a key sinks, as a part of its shorter side, and how much darker it gets.
+    private let sinkDepth: CGFloat = 0.08
+    private let sinkShade: CGFloat = 0.10
 
     var delegate: KeyboardViewDelegate?
 
@@ -51,7 +54,8 @@ class KeyboardView: UIView {
             keyboardImage = nil
             pressedImage = nil
             toggleKeys.removeAll()
-            keyRegions.removeAll()
+            touchRegions.removeAll()
+            lockedRegions.removeAll()
             toggleImages.removeAll()
             
             if let keyboard = keyboard {
@@ -59,10 +63,9 @@ class KeyboardView: UIView {
                 toggleKeys = keyboard.toggleKeys
                 
                 if keyboard.hasPressedImage {
-                    keyRegions = keyboard.getKeyRegions()
                     pressedImage = UIImage(named: keyboard.imageName + " Pressed")
                 }
-                else {
+                else if keyboard.toggleImagesAreLamps || keyboard.pressStyle == .none {
                     for (key, imageName) in keyboard.toggleImages {
                         toggleImages[key] = UIImage(named: imageName)
                     }
@@ -93,6 +96,9 @@ class KeyboardView: UIView {
     private var keyTouches = [UITouch : Key]()
     var pressedKeys = Set<Key>()
     
+    private var touchRegions = [UITouch: Keyboard.Region]()
+    private var lockedRegions = [Key: Keyboard.Region]()
+    
     override func draw(_ rect: CGRect) {
         //super.draw(rect)
         
@@ -103,42 +109,79 @@ class KeyboardView: UIView {
             
             image.draw(in: rect)
             
+            var regions = Array(touchRegions.values)
+            if !(keyboard?.toggleImagesAreLamps ?? false) {
+                regions.append(contentsOf: lockedRegions.values)
+            }
+            for region in regions {
+                draw(pressed: region, image: image, in: rect, scale: scale, context: context)
+            }
+            
+            // last, so that a lamp on a key stays lit while the key is held
             for key in pressedKeys {
                 if let toggleImage = toggleImages[key] {
                     toggleImage.draw(in: rect)
                 }
             }
-            
-            if let pressedImage = pressedImage {
-                var needsDraw = false
-                for key in pressedKeys {
-                    if let region = keyRegions[key] {
-                        switch region {
-                        case .rect(let rect):
-                            let scaledRect = CGRect(x: bounds.origin.x + rect.minX * scale, y: bounds.origin.y + rect.minY * scale, width: rect.width * scale, height: rect.height * scale)
-                            context.addRect(scaledRect)
-                            needsDraw = true
-                            
-                        default:
-                            // TODO
-                            break
-                        }
-                    }
-                }
-
-                if needsDraw {
-                    context.saveGState()
-                    context.clip()
-                    pressedImage.draw(in: rect)
-                    //context.setFillColor(CGColor(red: 1, green: 0, blue: 0, alpha: 0.5))
-                    //context.fill(rect)
-                    context.restoreGState()
-                }
-            }
         }
     }
-
     
+    private func draw(pressed region: Keyboard.Region, image: UIImage, in rect: CGRect, scale: CGFloat, context: CGContext) {
+        var transform = CGAffineTransform(translationX: rect.minX, y: rect.minY).scaledBy(x: scale, y: scale)
+        guard let style = keyboard?.pressStyle, let path = region.path.copy(using: &transform) else { return }
+
+        let depth: CGFloat
+        let groundShade: CGFloat
+        
+        switch style {
+        case .none:
+            return
+            
+        case .picture:
+            context.saveGState()
+            context.addPath(path)
+            context.clip()
+            pressedImage?.draw(in: rect)
+            context.restoreGState()
+            return
+            
+        case .sink:
+            depth = sinkDepth
+            groundShade = 1
+            
+        case .foil:
+            depth = sinkDepth * 0.35
+            groundShade = 0.5
+        }
+        
+        // what is left around the key
+        draw(image: image, in: rect, clippedTo: path, shade: groundShade, context: context)
+        
+        // the key itself, smaller, around the same center
+        let bounds = path.boundingBox
+        let border = min(bounds.width, bounds.height) * depth
+        context.saveGState()
+        context.translateBy(x: bounds.midX, y: bounds.midY)
+        context.scaleBy(x: (bounds.width - border) / bounds.width, y: (bounds.height - border) / bounds.height)
+        context.translateBy(x: -bounds.midX, y: -bounds.midY)
+        draw(image: image, in: rect, clippedTo: path, shade: sinkShade, context: context)
+        context.restoreGState()
+    }
+    
+    // Darkens only the picture, not what shows through it.
+    private func draw(image: UIImage, in rect: CGRect, clippedTo path: CGPath, shade: CGFloat, context: CGContext) {
+        context.saveGState()
+        context.addPath(path)
+        context.clip()
+        context.beginTransparencyLayer(auxiliaryInfo: nil)
+        image.draw(in: rect)
+        context.setBlendMode(.sourceAtop)
+        context.setFillColor(UIColor.black.withAlphaComponent(shade).cgColor)
+        context.fill(path.boundingBox)
+        context.endTransparencyLayer()
+        context.restoreGState()
+    }
+
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         var unhandledTouches = Set<UITouch>()
         
@@ -149,13 +192,17 @@ class KeyboardView: UIView {
             
             if let key = keyboard?.hit(location) {
                 keyTouches[touch] = key
+                let region = keyboard?.region(at: location)
+                touchRegions[touch] = region
                 if toggleKeys.contains(key) {
                     if pressedKeys.contains(key) {
                         pressedKeys.remove(key)
+                        lockedRegions.removeValue(forKey: key)
                         delegate?.released(key: key)
                     }
                     else {
                         pressedKeys.insert(key)
+                        lockedRegions[key] = region
                         delegate?.pressed(key: key)
                     }
                 }
@@ -180,8 +227,8 @@ class KeyboardView: UIView {
 
         for touch in touches {
             if let key = keyTouches[touch] {
-                // TODO: keep keys pressed for toggle keys when havePressed
                 keyTouches.removeValue(forKey: touch)
+                touchRegions.removeValue(forKey: touch)
                 if !toggleKeys.contains(key) {
                     pressedKeys.remove(key)
                     delegate?.released(key: key)

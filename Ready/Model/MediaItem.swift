@@ -129,6 +129,8 @@ extension SpectrumTapImage: MediaItem { }
 
 extension SpectrumTZXImage: MediaItem { }
 
+extension ZX81Image: MediaItem { }
+
 extension ProgramFile: MediaItem {
     public var displayTitle: String? {
         return url?.lastPathComponent

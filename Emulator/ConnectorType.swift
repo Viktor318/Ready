@@ -62,6 +62,7 @@ public enum ConnectorType: Hashable {
     case supernesJoystick
     case tapeCommodore
     case tapeSpectrum
+    case tapeZX81
     case vic20ExpansionPort
     case videoComponent
     case videoRGBi

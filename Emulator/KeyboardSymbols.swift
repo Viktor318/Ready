@@ -639,4 +639,69 @@ public struct KeyboardSymbols {
         .Char("m"): KeySymbols(normal: .char("m"), shifted: .char("M")),
         .Char(" "): KeySymbols(normal: .char(" "), shifted: .key(.keyboardTab))
     ])
+
+    // SHIFT with a letter gives a character or a word on this machine, there are no small letters.
+    static var zx81 = KeyboardSymbols(modifierMap: [
+        .keyboardLeftShift: .Shift,
+        .keyboardRightShift: .Shift
+    ], keyMap: [
+        .Char("1"): KeySymbols(normal: .char("1"), shifted: .key(.keyboardEscape)), // EDIT
+        .Char("2"): KeySymbols(normal: .char("2"), shifted: nil),
+        .Char("3"): KeySymbols(normal: .char("3"), shifted: nil),
+        .Char("4"): KeySymbols(normal: .char("4"), shifted: nil),
+        .Char("5"): KeySymbols(normal: .char("5"), shifted: .key(.keyboardLeftArrow)),
+        .Char("6"): KeySymbols(normal: .char("6"), shifted: .key(.keyboardDownArrow)),
+        .Char("7"): KeySymbols(normal: .char("7"), shifted: .key(.keyboardUpArrow)),
+        .Char("8"): KeySymbols(normal: .char("8"), shifted: .key(.keyboardRightArrow)),
+        .Char("9"): KeySymbols(normal: .char("9"), shifted: .key(.keyboardF9)), // GRAPHICS
+        .Char("0"): KeySymbols(normal: .char("0"), shifted: .key(.keyboardDeleteOrBackspace)), // RUBOUT
+        
+        .Char("q"): KeySymbols(normal: .char("q"), shifted: .char("Q")),
+        .Char("w"): KeySymbols(normal: .char("w"), shifted: .char("W")),
+        .Char("e"): KeySymbols(normal: .char("e"), shifted: .char("E")),
+        .Char("r"): KeySymbols(normal: .char("r"), shifted: .char("R")),
+        .Char("t"): KeySymbols(normal: .char("t"), shifted: .char("T")),
+        .Char("y"): KeySymbols(normal: .char("y"), shifted: .char("Y")),
+        .Char("u"): KeySymbols(normal: .char("u"), shifted: .char("$")),
+        .Char("i"): KeySymbols(normal: .char("i"), shifted: .char("(")),
+        .Char("o"): KeySymbols(normal: .char("o"), shifted: .char(")")),
+        .Char("p"): KeySymbols(normal: .char("p"), shifted: .char("\"")),
+        
+        .Char("a"): KeySymbols(normal: .char("a"), shifted: .char("A")),
+        .Char("s"): KeySymbols(normal: .char("s"), shifted: .char("S")),
+        .Char("d"): KeySymbols(normal: .char("d"), shifted: .char("D")),
+        .Char("f"): KeySymbols(normal: .char("f"), shifted: .char("F")),
+        .Char("g"): KeySymbols(normal: .char("g"), shifted: .char("G")),
+        .Char("h"): KeySymbols(normal: .char("h"), shifted: .char("H")),
+        .Char("j"): KeySymbols(normal: .char("j"), shifted: .char("-")),
+        .Char("k"): KeySymbols(normal: .char("k"), shifted: .char("+")),
+        .Char("l"): KeySymbols(normal: .char("l"), shifted: .char("=")),
+        .Return: KeySymbols(normal: .key(.keyboardReturnOrEnter), shifted: .key(.keyboardTab)), // FUNCTION
+        
+        .Char("z"): KeySymbols(normal: .char("z"), shifted: .char(":")),
+        .Char("x"): KeySymbols(normal: .char("x"), shifted: .char(";")),
+        .Char("c"): KeySymbols(normal: .char("c"), shifted: .char("?")),
+        .Char("v"): KeySymbols(normal: .char("v"), shifted: .char("/")),
+        .Char("b"): KeySymbols(normal: .char("b"), shifted: .char("*")),
+        .Char("n"): KeySymbols(normal: .char("n"), shifted: .char("<")),
+        .Char("m"): KeySymbols(normal: .char("m"), shifted: .char(">")),
+        .Char("."): KeySymbols(normal: .char("."), shifted: .char(",")),
+        .Char(" "): KeySymbols(normal: .char(" "), shifted: .char("£"))
+    ], symbolRemap: [
+        ModifiedSymbol(symbol: .char("U")): ModifiedSymbol(symbol: .char("$")),
+        ModifiedSymbol(symbol: .char("I")): ModifiedSymbol(symbol: .char("(")),
+        ModifiedSymbol(symbol: .char("O")): ModifiedSymbol(symbol: .char(")")),
+        ModifiedSymbol(symbol: .char("P")): ModifiedSymbol(symbol: .char("\"")),
+        ModifiedSymbol(symbol: .char("J")): ModifiedSymbol(symbol: .char("-")),
+        ModifiedSymbol(symbol: .char("K")): ModifiedSymbol(symbol: .char("+")),
+        ModifiedSymbol(symbol: .char("L")): ModifiedSymbol(symbol: .char("=")),
+        ModifiedSymbol(symbol: .char("Z")): ModifiedSymbol(symbol: .char(":")),
+        ModifiedSymbol(symbol: .char("X")): ModifiedSymbol(symbol: .char(";")),
+        ModifiedSymbol(symbol: .char("C")): ModifiedSymbol(symbol: .char("?")),
+        ModifiedSymbol(symbol: .char("V")): ModifiedSymbol(symbol: .char("/")),
+        ModifiedSymbol(symbol: .char("B")): ModifiedSymbol(symbol: .char("*")),
+        ModifiedSymbol(symbol: .char("N")): ModifiedSymbol(symbol: .char("<")),
+        ModifiedSymbol(symbol: .char("M")): ModifiedSymbol(symbol: .char(">")),
+        ModifiedSymbol(symbol: .key(.keypadEnter)): ModifiedSymbol(symbol: .key(.keyboardReturnOrEnter))
+    ])
 }

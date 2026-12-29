@@ -56,7 +56,7 @@ struct C64FileType {
             case .programFile:
                 return ["at.spiderlab.c64.p00", "at.spiderlab.c64.prg", "org.sidmusic.prg"]
             case .tape:
-                return ["at.spiderlab.c64.t64", "at.spiderlab.c64.tap", "at.spiderlab.c64.tzx", "org.sidmusic.tap"]
+                return ["at.spiderlab.c64.81", "at.spiderlab.c64.t64", "at.spiderlab.c64.t81", "at.spiderlab.c64.tap", "at.spiderlab.c64.tzx", "org.sidmusic.tap", "public.pascal-source"]
             }
         }
     }
@@ -66,6 +66,7 @@ struct C64FileType {
     var typeIdentifier: String
     
     static let knownExtensions: [String : MediaType ] = [
+        "81": .tape,
         "bin": .cartridge,
         "cfa": .ideDisk,
         "crt": .cartridge,
@@ -82,6 +83,7 @@ struct C64FileType {
         "g71": .disk,
         "hdd": .ideDisk,
         "iso": .ideDisk,
+        "p": .tape,
         "p00": .programFile,
         "p01": .programFile,
         "p02": .programFile,
@@ -90,6 +92,7 @@ struct C64FileType {
         "reu": .ramExpansionUnit,
         "sdcard": .ideDisk,
         "t64": .tape,
+        "t81": .tape,
         "tap": .tape,
         "tzx": .tape
     ]
@@ -132,6 +135,10 @@ struct C64FileType {
             else if self.pathExtension == "crt" {
                 typeIdentifier = "public.x509-certificate"
             }
+            else if self.pathExtension == "p" {
+                // The system knows this extension as that of Pascal programs.
+                typeIdentifier = "public.pascal-source"
+            }
             else if ["p01", "p02", "p03"].contains(self.pathExtension) {
                 typeIdentifier = "at.spiderlab.c64.p00"
             }
@@ -171,6 +178,10 @@ struct C64FileType {
         else if typeIdentifier == "public.x509-certificate" {
             pathExtension = "crt"
             type = .cartridge
+        }
+        else if typeIdentifier == "public.pascal-source" {
+            pathExtension = "p"
+            type = .tape
         }
         else {
             return nil

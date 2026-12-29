@@ -82,6 +82,24 @@
 		<dict>
 			<key>CFBundleTypeIconFiles</key>
 			<array>
+				<string>TapeDocument.png</string>
+			</array>
+			<key>CFBundleTypeName</key>
+			<string>ZX81 Program</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>at.spiderlab.c64.81</string>
+				<string>at.spiderlab.c64.t81</string>
+				<string>public.pascal-source</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeIconFiles</key>
+			<array>
 				<string>Floppy35Document.png</string>
 			</array>
 			<key>CFBundleTypeName</key>
@@ -762,6 +780,48 @@
 			<dict>
 				<key>public.filename-extension</key>
 				<string>g71</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>ZX81 Program</string>
+			<key>UTTypeIconFiles</key>
+			<array>
+				<string>TapeDocument.png</string>
+			</array>
+			<key>UTTypeIdentifier</key>
+			<string>at.spiderlab.c64.81</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>81</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>ZX81 Tape Image</string>
+			<key>UTTypeIconFiles</key>
+			<array>
+				<string>TapeDocument.png</string>
+			</array>
+			<key>UTTypeIdentifier</key>
+			<string>at.spiderlab.c64.t81</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>t81</string>
+				</array>
 			</dict>
 		</dict>
 		<dict>

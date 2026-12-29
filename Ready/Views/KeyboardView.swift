@@ -61,7 +61,7 @@ class KeyboardView: UIView {
             toggleImages.removeAll()
             
             if let keyboard = keyboard {
-                keyboardImage = UIImage(named: keyboard.imageName)
+                keyboardImage = keyboard.imageName == ZX81KeyboardPicture.name ? ZX81KeyboardPicture.image : UIImage(named: keyboard.imageName)
                 toggleKeys = keyboard.toggleKeys
                 
                 if keyboard.hasPressedImage {

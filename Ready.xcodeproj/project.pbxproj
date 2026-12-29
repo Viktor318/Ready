@@ -1553,6 +1553,43 @@
 		4BFBE48726CD259F0021E85B /* MediaList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BFBE48626CD259F0021E85B /* MediaList.swift */; };
 		4BFBE48926CE489F0021E85B /* MediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BFBE48826CE489F0021E85B /* MediaItem.swift */; };
 		4BFDBBF924B0D7B0005CABEE /* MachineConfigStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BFDBBF824B0D7B0005CABEE /* MachineConfigStore.swift */; };
+		5A00CC2026C64A0000F00003 /* ace.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00002 /* ace.c */; };
+		5A00CC2026C64A0000F00007 /* ide.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00006 /* ide.cpp */; };
+		5A00CC2026C64A0000F0000B /* kbstatus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0000A /* kbstatus.cpp */; };
+		5A00CC2026C64A0000F0000E /* dev8255.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0000D /* dev8255.c */; };
+		5A00CC2026C64A0000F00013 /* sound.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00012 /* sound.c */; };
+		5A00CC2026C64A0000F00017 /* sp0256.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00016 /* sp0256.c */; };
+		5A00CC2026C64A0000F0001A /* tzxadd.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00019 /* tzxadd.cpp */; };
+		5A00CC2026C64A0000F0001C /* tzxevent.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0001B /* tzxevent.cpp */; };
+		5A00CC2026C64A0000F0001E /* tzxEventGeneral.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0001D /* tzxEventGeneral.cpp */; };
+		5A00CC2026C64A0000F00020 /* tzxEventMisc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0001F /* tzxEventMisc.cpp */; };
+		5A00CC2026C64A0000F00022 /* tzxEventTurbo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00021 /* tzxEventTurbo.cpp */; };
+		5A00CC2026C64A0000F00024 /* TZXFILE.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00023 /* TZXFILE.cpp */; };
+		5A00CC2026C64A0000F00027 /* tzxload.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00026 /* tzxload.cpp */; };
+		5A00CC2026C64A0000F0002A /* Utils.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00029 /* Utils.cpp */; };
+		5A00CC2026C64A0000F0002F /* z80.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0002E /* z80.c */; };
+		5A00CC2026C64A0000F00037 /* z80_ops.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00036 /* z80_ops.c */; };
+		5A00CC2026C64A0000F0003A /* rompatch.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00039 /* rompatch.c */; };
+		5A00CC2026C64A0000F0003D /* snap.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0003C /* snap.c */; };
+		5A00CC2026C64A0000F00040 /* zx81.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0003F /* zx81.c */; };
+		5A00CC2026C64A0000F00044 /* zx81config.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00043 /* zx81config.c */; };
+		5A00CC2026C64A0000F0004F /* compat.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0004E /* compat.cpp */; };
+		5A00CC2026C64A0000F00051 /* coreopt.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00050 /* coreopt.c */; };
+		5A00CC2026C64A0000F00054 /* eo.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00053 /* eo.c */; };
+		5A00CC2026C64A0000F00059 /* sha1.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00058 /* sha1.c */; };
+		5A00CC2026C64A0000F0005E /* zx81kbd.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0005D /* zx81kbd.c */; };
+		5A00CC2026C64A0000F00061 /* keybovl.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00060 /* keybovl.c */; };
+		5A00CC2026C64A0000F00065 /* libretro.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00064 /* libretro.cpp */; };
+		5A00CC2026C64A0000F0006B /* version.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0006A /* version.c */; };
+		5A00CC2026C64A0000F0006F /* zx81_ios.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0006E /* zx81_ios.c */; };
+		5A00CC2026C64A0000F00082 /* ZX81.h in Headers */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0007D /* ZX81.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5A00CC2026C64A0000F00084 /* ZX81.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F0007E /* ZX81.swift */; };
+		5A00CC2026C64A0000F00085 /* ZX81Thread.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00080 /* ZX81Thread.m */; };
+		5A00CC2026C64A0000F00087 /* Emulator.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B68F8B12496407700A76E57 /* Emulator.framework */; };
+		5A00CC2026C64A0000F00088 /* libzx81-core.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00073 /* libzx81-core.a */; };
+		5A00CC2026C64A0000F00092 /* ZX81KeyboardPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00091 /* ZX81KeyboardPicture.swift */; };
+		5A00CC2026C64A0000F00095 /* ZX81.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00074 /* ZX81.framework */; };
+		5A00CC2026C64A0000F00096 /* ZX81.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00074 /* ZX81.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1632,6 +1669,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 4BCF7CE024BDA93E00172C24;
 			remoteInfo = "x16-emulator";
+		};
+		5A00CC2026C64A0000F0008F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4B3F973B21D7ACC700C272C4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A00CC2026C64A0000F00078;
+			remoteInfo = "zx81-core";
+		};
+		5A00CC2026C64A0000F00093 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4B3F973B21D7ACC700C272C4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A00CC2026C64A0000F0008E;
+			remoteInfo = ZX81;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -2213,6 +2264,7 @@
 				4B540E9F24A674E100F6925B /* VicePlus4.framework in Embed Frameworks */,
 				4B68FB892498DC0600A76E57 /* ViceVIC20.framework in Embed Frameworks */,
 				4BCF7D0B24BDA9E900172C24 /* X16.framework in Embed Frameworks */,
+				5A00CC2026C64A0000F00096 /* ZX81.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -5537,6 +5589,81 @@
 		4BFBE48626CD259F0021E85B /* MediaList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaList.swift; sourceTree = "<group>"; };
 		4BFBE48826CE489F0021E85B /* MediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaItem.swift; sourceTree = "<group>"; };
 		4BFDBBF824B0D7B0005CABEE /* MachineConfigStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachineConfigStore.swift; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00001 /* COPYING */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00002 /* ace.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ace.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00004 /* ace.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ace.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00006 /* ide.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ide.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00008 /* ide.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ide.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0000A /* kbstatus.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = kbstatus.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0000C /* kbstatus.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kbstatus.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0000D /* dev8255.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = dev8255.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0000F /* dev8255.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dev8255.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00011 /* SerialPort.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SerialPort.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00012 /* sound.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sound.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00014 /* sound.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sound.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00016 /* sp0256.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sp0256.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00018 /* sp0256.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sp0256.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00019 /* tzxadd.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tzxadd.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0001B /* tzxevent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tzxevent.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0001D /* tzxEventGeneral.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tzxEventGeneral.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0001F /* tzxEventMisc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tzxEventMisc.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00021 /* tzxEventTurbo.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tzxEventTurbo.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00023 /* TZXFILE.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TZXFILE.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00025 /* TZXFILE.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TZXFILE.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00026 /* tzxload.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tzxload.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00029 /* Utils.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Utils.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0002B /* Utils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Utils.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0002C /* WavCInterface.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WavCInterface.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0002E /* z80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = z80.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00030 /* z80.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = z80.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00031 /* z80_cb.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = z80_cb.inl; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00032 /* z80_ddfd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = z80_ddfd.inl; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00033 /* z80_ddfdcb.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = z80_ddfdcb.inl; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00034 /* z80_ed.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = z80_ed.inl; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00035 /* z80_macros.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = z80_macros.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00036 /* z80_ops.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = z80_ops.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00039 /* rompatch.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = rompatch.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0003B /* rompatch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rompatch.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0003C /* snap.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = snap.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0003E /* snap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = snap.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0003F /* zx81.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = zx81.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00041 /* zx81.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zx81.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00043 /* zx81config.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = zx81config.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00045 /* zx81config.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zx81config.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00046 /* zxprinter_c.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zxprinter_c.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00049 /* dkchr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dkchr.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0004A /* zx81.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zx81.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0004D /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0004E /* compat.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = compat.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00050 /* coreopt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = coreopt.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00052 /* coreopt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = coreopt.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00053 /* eo.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = eo.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00055 /* eo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = eo.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00056 /* funcs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = funcs.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00057 /* db.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = db.inl; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00058 /* sha1.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sha1.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0005A /* sha1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sha1.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0005C /* zx81img.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zx81img.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0005D /* zx81kbd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = zx81kbd.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00060 /* keybovl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = keybovl.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00062 /* keybovl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = keybovl.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00063 /* keys.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = keys.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00064 /* libretro.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = libretro.cpp; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00066 /* libretro.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = libretro.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00067 /* zx81_16k.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zx81_16k.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00069 /* types.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = types.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0006A /* version.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = version.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0006E /* zx81_ios.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = zx81_ios.c; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00070 /* zx81_ios.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zx81_ios.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00073 /* libzx81-core.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libzx81-core.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A00CC2026C64A0000F00074 /* ZX81.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = ZX81.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A00CC2026C64A0000F0007B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0007C /* module.modulemap */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.module-map"; path = module.modulemap; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0007D /* ZX81.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ZX81.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0007E /* ZX81.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZX81.swift; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F0007F /* ZX81Thread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ZX81Thread.h; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00080 /* ZX81Thread.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ZX81Thread.m; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00091 /* ZX81KeyboardPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZX81KeyboardPicture.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -5555,6 +5682,7 @@
 				4B540EA824A67CE900F6925B /* VicePlus4.framework in Frameworks */,
 				4B68FB882498DC0600A76E57 /* ViceVIC20.framework in Frameworks */,
 				4BCF7D0A24BDA9E900172C24 /* X16.framework in Frameworks */,
+				5A00CC2026C64A0000F00095 /* ZX81.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -6244,6 +6372,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5A00CC2026C64A0000F0007A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A00CC2026C64A0000F00089 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A00CC2026C64A0000F00087 /* Emulator.framework in Frameworks */,
+				5A00CC2026C64A0000F00088 /* libzx81-core.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -6310,6 +6454,7 @@
 				4BB22EC021EBCF0B0075E694 /* GameHeaderCollectionViewCell.swift */,
 				4BF57EFC2260EB6500909B2B /* InputMappingTableViewCell.swift */,
 				5A00CC1026C64A0000F00012 /* ScreenImageView.swift */,
+				5A00CC2026C64A0000F00091 /* ZX81KeyboardPicture.swift */,
 				5A00CC1026C64A0000F00014 /* KeyboardSize.swift */,
 				5A00CC1026C64A0000F00002 /* KeyClick.swift */,
 				4BD5B379222019CE000C77B8 /* JoystickView.swift */,
@@ -6441,6 +6586,8 @@
 				4B9ABEEE24B89A5000678531 /* Atari800.framework */,
 				4BCF7CFD24BDA93E00172C24 /* libx16-emulator.a */,
 				4BCF7D0324BDA9E900172C24 /* X16.framework */,
+				5A00CC2026C64A0000F00074 /* ZX81.framework */,
+				5A00CC2026C64A0000F00073 /* libzx81-core.a */,
 				4BCF84A324BDAF5600172C24 /* libx16-sdl.a */,
 				4B49575D24C46A2C0074A053 /* ViceC128.framework */,
 				4B4957A624C470F70074A053 /* libvice-c128.a */,
@@ -9932,6 +10079,7 @@
 				4BA81FB321E4713700D036DE /* vice */,
 				4BCF7C7624BDA52800172C24 /* x16-emulator */,
 				4BCF7D1B24BDAEC800172C24 /* x16-sdl */,
+				5A00CC2026C64A0000F00072 /* zx81 */,
 			);
 			path = cores;
 			sourceTree = "<group>";
@@ -10677,6 +10825,7 @@
 				4B540E9824A674E100F6925B /* VicePlus4 */,
 				4B68FB822498DC0600A76E57 /* ViceVIC20 */,
 				4BCF7D0424BDA9E900172C24 /* X16 */,
+				5A00CC2026C64A0000F00081 /* ZX81 */,
 			);
 			path = Emulators;
 			sourceTree = "<group>";
@@ -11105,6 +11254,236 @@
 			path = dynapi;
 			sourceTree = "<group>";
 		};
+		5A00CC2026C64A0000F00005 /* Ace */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00002 /* ace.c */,
+				5A00CC2026C64A0000F00004 /* ace.h */,
+			);
+			path = Ace;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00009 /* ide */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00006 /* ide.cpp */,
+				5A00CC2026C64A0000F00008 /* ide.h */,
+			);
+			path = ide;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00010 /* peripherals */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F0000D /* dev8255.c */,
+				5A00CC2026C64A0000F0000F /* dev8255.h */,
+			);
+			path = peripherals;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00015 /* sound */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00012 /* sound.c */,
+				5A00CC2026C64A0000F00014 /* sound.h */,
+			);
+			path = sound;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00028 /* tzx */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00019 /* tzxadd.cpp */,
+				5A00CC2026C64A0000F0001B /* tzxevent.cpp */,
+				5A00CC2026C64A0000F0001D /* tzxEventGeneral.cpp */,
+				5A00CC2026C64A0000F0001F /* tzxEventMisc.cpp */,
+				5A00CC2026C64A0000F00021 /* tzxEventTurbo.cpp */,
+				5A00CC2026C64A0000F00023 /* TZXFILE.cpp */,
+				5A00CC2026C64A0000F00025 /* TZXFILE.h */,
+				5A00CC2026C64A0000F00026 /* tzxload.cpp */,
+			);
+			path = tzx;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F0002D /* wavtape */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F0002C /* WavCInterface.h */,
+			);
+			path = wavtape;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00038 /* z80 */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F0002E /* z80.c */,
+				5A00CC2026C64A0000F00030 /* z80.h */,
+				5A00CC2026C64A0000F00031 /* z80_cb.inl */,
+				5A00CC2026C64A0000F00032 /* z80_ddfd.inl */,
+				5A00CC2026C64A0000F00033 /* z80_ddfdcb.inl */,
+				5A00CC2026C64A0000F00034 /* z80_ed.inl */,
+				5A00CC2026C64A0000F00035 /* z80_macros.h */,
+				5A00CC2026C64A0000F00036 /* z80_ops.c */,
+			);
+			path = z80;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00042 /* zx81 */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00039 /* rompatch.c */,
+				5A00CC2026C64A0000F0003B /* rompatch.h */,
+				5A00CC2026C64A0000F0003C /* snap.c */,
+				5A00CC2026C64A0000F0003E /* snap.h */,
+				5A00CC2026C64A0000F0003F /* zx81.c */,
+				5A00CC2026C64A0000F00041 /* zx81.h */,
+			);
+			path = zx81;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00047 /* zxprinter */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00046 /* zxprinter_c.h */,
+			);
+			path = zxprinter;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00048 /* 81 */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00005 /* Ace */,
+				5A00CC2026C64A0000F00009 /* ide */,
+				5A00CC2026C64A0000F0000A /* kbstatus.cpp */,
+				5A00CC2026C64A0000F0000C /* kbstatus.h */,
+				5A00CC2026C64A0000F00010 /* peripherals */,
+				5A00CC2026C64A0000F00011 /* SerialPort.h */,
+				5A00CC2026C64A0000F00015 /* sound */,
+				5A00CC2026C64A0000F00016 /* sp0256.c */,
+				5A00CC2026C64A0000F00018 /* sp0256.h */,
+				5A00CC2026C64A0000F00028 /* tzx */,
+				5A00CC2026C64A0000F00029 /* Utils.cpp */,
+				5A00CC2026C64A0000F0002B /* Utils.h */,
+				5A00CC2026C64A0000F0002D /* wavtape */,
+				5A00CC2026C64A0000F00038 /* z80 */,
+				5A00CC2026C64A0000F00042 /* zx81 */,
+				5A00CC2026C64A0000F00043 /* zx81config.c */,
+				5A00CC2026C64A0000F00045 /* zx81config.h */,
+				5A00CC2026C64A0000F00047 /* zxprinter */,
+			);
+			path = 81;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F0004B /* ROM */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00049 /* dkchr.h */,
+				5A00CC2026C64A0000F0004A /* zx81.h */,
+			);
+			path = ROM;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F0004C /* bin */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F0004B /* ROM */,
+			);
+			path = bin;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F0005B /* gamedb */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00057 /* db.inl */,
+				5A00CC2026C64A0000F00058 /* sha1.c */,
+				5A00CC2026C64A0000F0005A /* sha1.h */,
+			);
+			path = gamedb;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F0005F /* kbds */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F0005C /* zx81img.h */,
+				5A00CC2026C64A0000F0005D /* zx81kbd.c */,
+			);
+			path = kbds;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00068 /* snaps */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00067 /* zx81_16k.h */,
+			);
+			path = snaps;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F0006C /* src */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F0004E /* compat.cpp */,
+				5A00CC2026C64A0000F00050 /* coreopt.c */,
+				5A00CC2026C64A0000F00052 /* coreopt.h */,
+				5A00CC2026C64A0000F00053 /* eo.c */,
+				5A00CC2026C64A0000F00055 /* eo.h */,
+				5A00CC2026C64A0000F00056 /* funcs.h */,
+				5A00CC2026C64A0000F0005B /* gamedb */,
+				5A00CC2026C64A0000F0005F /* kbds */,
+				5A00CC2026C64A0000F00060 /* keybovl.c */,
+				5A00CC2026C64A0000F00062 /* keybovl.h */,
+				5A00CC2026C64A0000F00063 /* keys.h */,
+				5A00CC2026C64A0000F00064 /* libretro.cpp */,
+				5A00CC2026C64A0000F00066 /* libretro.h */,
+				5A00CC2026C64A0000F00068 /* snaps */,
+				5A00CC2026C64A0000F00069 /* types.h */,
+				5A00CC2026C64A0000F0006A /* version.c */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F0006D /* core */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00048 /* 81 */,
+				5A00CC2026C64A0000F0004C /* bin */,
+				5A00CC2026C64A0000F0004D /* LICENSE */,
+				5A00CC2026C64A0000F0006C /* src */,
+			);
+			path = core;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00071 /* engine */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F0006E /* zx81_ios.c */,
+				5A00CC2026C64A0000F00070 /* zx81_ios.h */,
+			);
+			path = engine;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00072 /* zx81 */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F00001 /* COPYING */,
+				5A00CC2026C64A0000F0006D /* core */,
+				5A00CC2026C64A0000F00071 /* engine */,
+			);
+			path = zx81;
+			sourceTree = "<group>";
+		};
+		5A00CC2026C64A0000F00081 /* ZX81 */ = {
+			isa = PBXGroup;
+			children = (
+				5A00CC2026C64A0000F0007B /* Info.plist */,
+				5A00CC2026C64A0000F0007C /* module.modulemap */,
+				5A00CC2026C64A0000F0007D /* ZX81.h */,
+				5A00CC2026C64A0000F0007E /* ZX81.swift */,
+				5A00CC2026C64A0000F0007F /* ZX81Thread.h */,
+				5A00CC2026C64A0000F00080 /* ZX81Thread.m */,
+			);
+			path = ZX81;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -11195,6 +11574,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5A00CC2026C64A0000F00083 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A00CC2026C64A0000F00082 /* ZX81.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
@@ -11221,6 +11608,7 @@
 				4BA1E9C724B49EDE00D935D3 /* PBXTargetDependency */,
 				4B9ABEF424B89A5000678531 /* PBXTargetDependency */,
 				4BCF7D0924BDA9E900172C24 /* PBXTargetDependency */,
+				5A00CC2026C64A0000F00094 /* PBXTargetDependency */,
 			);
 			name = Ready;
 			productName = C64;
@@ -12446,6 +12834,41 @@
 			productReference = 4BCF84A324BDAF5600172C24 /* libx16-sdl.a */;
 			productType = "com.apple.product-type.library.static";
 		};
+		5A00CC2026C64A0000F00078 /* zx81-core */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A00CC2026C64A0000F00077 /* Build configuration list for PBXNativeTarget "zx81-core" */;
+			buildPhases = (
+				5A00CC2026C64A0000F00079 /* Sources */,
+				5A00CC2026C64A0000F0007A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "zx81-core";
+			productName = "zx81-core";
+			productReference = 5A00CC2026C64A0000F00073 /* libzx81-core.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		5A00CC2026C64A0000F0008E /* ZX81 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A00CC2026C64A0000F0008D /* Build configuration list for PBXNativeTarget "ZX81" */;
+			buildPhases = (
+				5A00CC2026C64A0000F00083 /* Headers */,
+				5A00CC2026C64A0000F00086 /* Sources */,
+				5A00CC2026C64A0000F00089 /* Frameworks */,
+				5A00CC2026C64A0000F0008A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A00CC2026C64A0000F00090 /* PBXTargetDependency */,
+			);
+			name = ZX81;
+			productName = ZX81;
+			productReference = 5A00CC2026C64A0000F00074 /* ZX81.framework */;
+			productType = "com.apple.product-type.framework";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -12506,6 +12929,9 @@
 					4BCF7D0224BDA9E900172C24 = {
 						CreatedOnToolsVersion = 11.5;
 					};
+					5A00CC2026C64A0000F0008E = {
+						CreatedOnToolsVersion = 16.4;
+					};
 				};
 			};
 			buildConfigurationList = 4B3F973E21D7ACC700C272C4 /* Build configuration list for PBXProject "Ready" */;
@@ -12533,6 +12959,7 @@
 				4B540E9624A674E100F6925B /* VicePlus4 */,
 				4B68FB802498DC0600A76E57 /* ViceVIC20 */,
 				4BCF7D0224BDA9E900172C24 /* X16 */,
+				5A00CC2026C64A0000F0008E /* ZX81 */,
 				4B9ABE9324B88A5300678531 /* atari800-emulator */,
 				4B54128224AB367700F6925B /* fuse */,
 				4B5414F024ABABC600F6925B /* fuse-libspectrum */,
@@ -12593,6 +13020,7 @@
 				4B54143C24ABA66F00F6925B /* vice-viciisc */,
 				4B68FD402498ED0300A76E57 /* vice-video */,
 				4BCF7CE024BDA93E00172C24 /* x16-emulator */,
+				5A00CC2026C64A0000F00078 /* zx81-core */,
 				4BCF848724BDAF5600172C24 /* x16-sdl */,
 			);
 		};
@@ -12727,6 +13155,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5A00CC2026C64A0000F0008A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -12737,6 +13172,7 @@
 				4B0E62C92208794B00C3681A /* DriveInfo.swift in Sources */,
 				4BF57EFD2260EB6500909B2B /* InputMappingTableViewCell.swift in Sources */,
 				5A00CC1026C64A0000F00011 /* ScreenImageView.swift in Sources */,
+				5A00CC2026C64A0000F00092 /* ZX81KeyboardPicture.swift in Sources */,
 				5A00CC1026C64A0000F00013 /* KeyboardSize.swift in Sources */,
 				5A00CC1026C64A0000F00001 /* KeyClick.swift in Sources */,
 				5A00CC1026C64A0000F00003 /* KeyClickCells.swift in Sources */,
@@ -14475,6 +14911,51 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5A00CC2026C64A0000F00079 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A00CC2026C64A0000F00003 /* ace.c in Sources */,
+				5A00CC2026C64A0000F00007 /* ide.cpp in Sources */,
+				5A00CC2026C64A0000F0000B /* kbstatus.cpp in Sources */,
+				5A00CC2026C64A0000F0000E /* dev8255.c in Sources */,
+				5A00CC2026C64A0000F00013 /* sound.c in Sources */,
+				5A00CC2026C64A0000F00017 /* sp0256.c in Sources */,
+				5A00CC2026C64A0000F0001A /* tzxadd.cpp in Sources */,
+				5A00CC2026C64A0000F0001C /* tzxevent.cpp in Sources */,
+				5A00CC2026C64A0000F0001E /* tzxEventGeneral.cpp in Sources */,
+				5A00CC2026C64A0000F00020 /* tzxEventMisc.cpp in Sources */,
+				5A00CC2026C64A0000F00022 /* tzxEventTurbo.cpp in Sources */,
+				5A00CC2026C64A0000F00024 /* TZXFILE.cpp in Sources */,
+				5A00CC2026C64A0000F00027 /* tzxload.cpp in Sources */,
+				5A00CC2026C64A0000F0002A /* Utils.cpp in Sources */,
+				5A00CC2026C64A0000F0002F /* z80.c in Sources */,
+				5A00CC2026C64A0000F00037 /* z80_ops.c in Sources */,
+				5A00CC2026C64A0000F0003A /* rompatch.c in Sources */,
+				5A00CC2026C64A0000F0003D /* snap.c in Sources */,
+				5A00CC2026C64A0000F00040 /* zx81.c in Sources */,
+				5A00CC2026C64A0000F00044 /* zx81config.c in Sources */,
+				5A00CC2026C64A0000F0004F /* compat.cpp in Sources */,
+				5A00CC2026C64A0000F00051 /* coreopt.c in Sources */,
+				5A00CC2026C64A0000F00054 /* eo.c in Sources */,
+				5A00CC2026C64A0000F00059 /* sha1.c in Sources */,
+				5A00CC2026C64A0000F0005E /* zx81kbd.c in Sources */,
+				5A00CC2026C64A0000F00061 /* keybovl.c in Sources */,
+				5A00CC2026C64A0000F00065 /* libretro.cpp in Sources */,
+				5A00CC2026C64A0000F0006B /* version.c in Sources */,
+				5A00CC2026C64A0000F0006F /* zx81_ios.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A00CC2026C64A0000F00086 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A00CC2026C64A0000F00084 /* ZX81.swift in Sources */,
+				5A00CC2026C64A0000F00085 /* ZX81Thread.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -14532,6 +15013,16 @@
 			isa = PBXTargetDependency;
 			target = 4BCF7CE024BDA93E00172C24 /* x16-emulator */;
 			targetProxy = 4BCF7D1024BDAA7200172C24 /* PBXContainerItemProxy */;
+		};
+		5A00CC2026C64A0000F00090 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A00CC2026C64A0000F00078 /* zx81-core */;
+			targetProxy = 5A00CC2026C64A0000F0008F /* PBXContainerItemProxy */;
+		};
+		5A00CC2026C64A0000F00094 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A00CC2026C64A0000F0008E /* ZX81 */;
+			targetProxy = 5A00CC2026C64A0000F00093 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -14720,7 +15211,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = at.spiderlab.c64;
 				PRODUCT_NAME = Ready;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_INCLUDE_PATHS = "$(inherited) Emulators/Atari800 Emulators/FuseZX Emulators/ViceShared Emulators/X16";
+				SWIFT_INCLUDE_PATHS = "$(inherited) Emulators/Atari800 Emulators/FuseZX Emulators/ViceShared Emulators/X16 Emulators/ZX81";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 2;
@@ -14755,7 +15246,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = at.spiderlab.c64;
 				PRODUCT_NAME = Ready;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_INCLUDE_PATHS = "$(inherited) Emulators/Atari800 Emulators/FuseZX Emulators/ViceShared Emulators/X16";
+				SWIFT_INCLUDE_PATHS = "$(inherited) Emulators/Atari800 Emulators/FuseZX Emulators/ViceShared Emulators/X16 Emulators/ZX81";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 2;
 			};
@@ -18352,6 +18843,159 @@
 			};
 			name = Release;
 		};
+		5A00CC2026C64A0000F00075 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_ENABLE_MODULES = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = F27CVJNWXK;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = NO;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_PREPROCESSOR_DEFINITIONS = "main=core_main";
+				GCC_STRICT_ALIASING = NO;
+				GCC_WARN_ABOUT_RETURN_TYPE = NO;
+				GCC_WARN_INHIBIT_ALL_WARNINGS = YES;
+				HEADER_SEARCH_PATHS = (
+					cores/zx81/core,
+					cores/zx81/core/src,
+					cores/zx81/core/81/Ace,
+					cores/zx81/core/81/ide,
+					cores/zx81/core/81/peripherals,
+					cores/zx81/core/81/sound,
+					cores/zx81/core/81/wavtape,
+					cores/zx81/core/81/zx81,
+					cores/zx81/core/81/z80,
+					cores/zx81/core/81/zxprinter,
+					cores/zx81/core/81/tzx,
+					cores/zx81/core/81,
+					cores/zx81/engine,
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				OTHER_CFLAGS = "-fcommon";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5A00CC2026C64A0000F00076 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_ENABLE_MODULES = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = F27CVJNWXK;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = NO;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_PREPROCESSOR_DEFINITIONS = "main=core_main";
+				GCC_STRICT_ALIASING = NO;
+				GCC_WARN_ABOUT_RETURN_TYPE = NO;
+				GCC_WARN_INHIBIT_ALL_WARNINGS = YES;
+				HEADER_SEARCH_PATHS = (
+					cores/zx81/core,
+					cores/zx81/core/src,
+					cores/zx81/core/81/Ace,
+					cores/zx81/core/81/ide,
+					cores/zx81/core/81/peripherals,
+					cores/zx81/core/81/sound,
+					cores/zx81/core/81/wavtape,
+					cores/zx81/core/81/zx81,
+					cores/zx81/core/81/z80,
+					cores/zx81/core/81/zxprinter,
+					cores/zx81/core/81/tzx,
+					cores/zx81/core/81,
+					cores/zx81/engine,
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				OTHER_CFLAGS = "-fcommon";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5A00CC2026C64A0000F0008B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = NO;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = F27CVJNWXK;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				HEADER_SEARCH_PATHS = cores/zx81/engine;
+				INFOPLIST_FILE = Emulators/ZX81/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "-lc++";
+				PRODUCT_BUNDLE_IDENTIFIER = at.tpau.ZX81;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+				SWIFT_INCLUDE_PATHS = Emulators/ZX81;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		5A00CC2026C64A0000F0008C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = NO;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = F27CVJNWXK;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				HEADER_SEARCH_PATHS = cores/zx81/engine;
+				INFOPLIST_FILE = Emulators/ZX81/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "-lc++";
+				PRODUCT_BUNDLE_IDENTIFIER = at.tpau.ZX81;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+				SWIFT_INCLUDE_PATHS = Emulators/ZX81;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -19008,6 +19652,24 @@
 			buildConfigurations = (
 				4BCF84A124BDAF5600172C24 /* Debug */,
 				4BCF84A224BDAF5600172C24 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A00CC2026C64A0000F00077 /* Build configuration list for PBXNativeTarget "zx81-core" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A00CC2026C64A0000F00075 /* Debug */,
+				5A00CC2026C64A0000F00076 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A00CC2026C64A0000F0008D /* Build configuration list for PBXNativeTarget "ZX81" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A00CC2026C64A0000F0008B /* Debug */,
+				5A00CC2026C64A0000F0008C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

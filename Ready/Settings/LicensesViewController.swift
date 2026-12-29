@@ -41,11 +41,13 @@ class LicensesViewController: UIViewController {
     let sections = [
         Section(title: "Application and Emulators", rows: [
             "Ready",
+            "81-libretro",
             "Atari800",
             "Fuse",
             "Vice",
             "x16-emulator",
-            "GNU General Public License"
+            "GNU General Public License",
+            "GNU General Public License 3"
         ]),
         Section(title: "Keyboard Images", rows: [
             "Japanese C64",

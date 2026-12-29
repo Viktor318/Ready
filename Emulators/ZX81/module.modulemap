@@ -1,0 +1,5 @@
+module ZX81C [system][extern_c] {
+    header "ZX81Thread.h"
+    header "../../cores/zx81/engine/zx81_ios.h"
+    export *
+}

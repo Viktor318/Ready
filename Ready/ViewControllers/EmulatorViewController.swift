@@ -43,6 +43,7 @@ import ViceC128
 import VicePlus4
 import ViceVIC20
 import X16
+import ZX81
 
 struct DisplayScreensItem: CustomStringConvertible {
     var value: MachineConfigOld.DisplayedScreens
@@ -197,6 +198,8 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             emulator = ViceVIC20.Vice()
         case .x16:
             emulator = X16()
+        case .zx81:
+            emulator = ZX81()
         }
         machine.vice = emulator
         

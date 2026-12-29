@@ -280,7 +280,7 @@ public class Game: NSManagedObject {
                             ramExpansionFile = name
                         }
                         
-                    case "t64", "tap", "tzx":
+                    case "81", "p", "t64", "t81", "tap", "tzx":
                         if tapeFile == nil {
                             tapeFile = name
                         }

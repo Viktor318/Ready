@@ -223,7 +223,7 @@ public struct Keyboard {
     
     // The picture ends right below the keys, so it can go down to the edge of the screen.
     public var reachesBottomOfScreen: Bool {
-        return imageName.hasPrefix("ZX Spectrum")
+        return imageName.hasPrefix("ZX")
     }
     
     public enum PressStyle {
@@ -240,7 +240,7 @@ public struct Keyboard {
             return .picture
         }
         switch imageName {
-        case "Max Keyboard":
+        case "Max Keyboard", "ZX81 Keyboard":
             return .foil
         default:
             return .sink
@@ -665,6 +665,49 @@ public struct Keyboard {
         self.keyboardSymbols = KeyboardSymbols.x16
     }
     
+    // The picture is drawn by the app, in this size. The rows are shifted like on the machine, and the area that can be
+    // touched is larger than the key: it has the labels above and below it, and no gaps to its neighbours.
+    init(zx81WithImageName imageName: String, width: CGFloat, height: CGFloat) {
+        let rows: [(top: Int, start: CGFloat, keyTop: CGFloat, keys: [Key])] = [
+            (0, 0, 5, [.Char("1"), .Char("2"), .Char("3"), .Char("4"), .Char("5"), .Char("6"), .Char("7"), .Char("8"), .Char("9"), .Char("0")]),
+            (79, 0.5, 99, [.Char("q"), .Char("w"), .Char("e"), .Char("r"), .Char("t"), .Char("y"), .Char("u"), .Char("i"), .Char("o"), .Char("p")]),
+            (191, 0.75, 211, [.Char("a"), .Char("s"), .Char("d"), .Char("f"), .Char("g"), .Char("h"), .Char("j"), .Char("k"), .Char("l"), .Return]),
+            (303, 0.25, 323, [.Shift, .Char("z"), .Char("x"), .Char("c"), .Char("v"), .Char("b"), .Char("n"), .Char("m"), .Char("."), .Char(" ")])
+        ]
+        let scale = height / Keyboard.zx81Height
+        let pitch = width / Keyboard.zx81Width
+        let keySize = CGSize(width: Keyboard.zx81KeyHeight * Keyboard.zx81KeyRatio * scale, height: Keyboard.zx81KeyHeight * scale)
+        var layoutRows = [Row]()
+
+        for (index, row) in rows.enumerated() {
+            let bottom = index + 1 < rows.count ? CGFloat(rows[index + 1].top) * scale : height
+            layoutRows.append(Row(top: Int(CGFloat(row.top) * scale), bottom: Int(bottom), spans: [
+                Span(left: Int(row.start * pitch), right: Int((row.start + CGFloat(row.keys.count)) * pitch), keys: row.keys)
+            ]))
+            for (column, key) in row.keys.enumerated() {
+                let middle = (row.start + CGFloat(column) + 0.5) * pitch
+                keyShapes[key] = CGRect(origin: CGPoint(x: middle - keySize.width / 2, y: row.keyTop * scale), size: keySize)
+            }
+        }
+        
+        self.layout = Layout(rows: layoutRows)
+        self.imageName = imageName
+        self.hasPressedImage = false
+        self.keyboardSymbols = KeyboardSymbols.zx81
+    }
+    
+    // The units of the drawing: the height of the picture, that of a key, and how many keys wide the picture is.
+    public static let zx81Height: CGFloat = 421
+    public static let zx81KeyHeight: CGFloat = 72
+    public static let zx81Width: CGFloat = 10.75
+    // The keys of the machine are 4 : 3.
+    public static let zx81KeyRatio: CGFloat = 1.33
+    
+    // Where the key itself is in the picture.
+    public func shape(of key: Key) -> CGRect? {
+        return keyShapes[key]
+    }
+    
     init(zxSpectrumWithImageName imageName: String, hasPressedImage: Bool = false, rows: [Int], left: [Int], right: [Int], capsRight: Int, spaceLeft: Int, keyTops: [Int], keyWidth: Int, keyHeight: Int, wideKeys: [Key: ClosedRange<Int>]) {
         let layout = Layout(rows: [
             Row(top: rows[0], bottom: rows[1], spans: [
@@ -984,6 +1027,8 @@ public struct Keyboard {
                         functionBlock2Left: 574,
                         functionBlock2Right: 917,
                         functionBlock3Left: 951),
+        
+        "ZX81": Keyboard(zx81WithImageName: "ZX81 Keyboard", width: 2732, height: 860),
         
         "ZX Spectrum": Keyboard(zxSpectrumWithImageName: "ZX Spectrum Keyboard",
                                 rows: [0, 259, 456, 653, 860],

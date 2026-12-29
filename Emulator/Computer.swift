@@ -41,6 +41,7 @@ public struct Computer: MachinePart {
         case spectrum
         case vic
         case x16
+        case zx81
         
         var dataDirectory: String {
             switch self {
@@ -54,6 +55,8 @@ public struct Computer: MachinePart {
                 return "vice/VIC20"
             case .x16:
                 return "x16-emulator"
+            case .zx81:
+                return "" // the ROM is part of the core
             }
         }
         
@@ -105,6 +108,12 @@ public struct Computer: MachinePart {
                 
             case .x16:
                 return []
+                
+            case .zx81:
+                return [
+                    .tapeSpectrum, // .tzx is used for both
+                    .tapeZX81
+                ]
             }
         }
         
@@ -184,6 +193,13 @@ public struct Computer: MachinePart {
                     Port(name: "Joystick 1", key: .controlPort1, connectorTypes: [.supernesJoystick], supportsHotSwap: true),
                     Port(name: "Joystick 2", key: .controlPort2, connectorTypes: [.supernesJoystick], supportsHotSwap: true),
                 ] // TODO
+                
+            case .zx81:
+                return [
+                    Port(name: "Screen", key: .screen, connectorTypes: [.videoComponent], supportsHotSwap: true, iconWidth: 2, iconHeight: 2),
+                    Port(name: "Mic/Ear", key: .cassetteDrive, connectorTypes: [.audioJackTape]),
+                    Port(name: "Joystick", key: .controlPort1, connectorTypes: [.atariJoystick], supportsHotSwap: true)
+                ]
             }
         }
     }
@@ -219,6 +235,7 @@ public struct Computer: MachinePart {
         case vic20Pal
         case vic20Ntsc
         case x16
+        case zx81
         case zxSpectrum16k
         case zxSpectrum48k
         case zxSpectrum48kNtsc
@@ -239,6 +256,8 @@ public struct Computer: MachinePart {
                 return .vic
             case .x16:
                 return .x16
+            case .zx81:
+                return .zx81
             case .zxSpectrum16k, .zxSpectrum48k, .zxSpectrum48kNtsc, .zxSpectrum128k, .zxSpectrumPlus2:
                 return .spectrum
             }
@@ -592,6 +611,17 @@ public struct Computer: MachinePart {
                      viceMachineModel: .vic20Ntsc,
                      keyboardName: "C64",
                      caseColorName: "VIC-20 Case")
+        ]),
+        
+        MachinePartSection(title: "Sinclair ZX81", parts: [
+            Computer(identifier: "ZX81",
+                     fullName: "Sinclair ZX81",
+                     variantName: "16k",
+                     iconName: "Sinclair ZX81",
+                     viceMachineModel: .zx81,
+                     keyboardName: "ZX81",
+                     caseColorName: "ZX81 Case",
+                     chargenName: "")
         ]),
         
         MachinePartSection(title: "Sinclair ZX Spectrum", parts: [

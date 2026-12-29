@@ -286,7 +286,7 @@ public class MachineOld {
         // TODO: add cartridge from mediaItems
         // TODO: remove all but first main slot cartridge
 
-        if mediaItems.contains(where: { $0.connector == .tapeCommodore || $0.connector == .tapeSpectrum }) && specification.string(for: .cassetteDrive) == "auto" {
+        if mediaItems.contains(where: { $0.connector == .tapeCommodore || $0.connector == .tapeSpectrum || $0.connector == .tapeZX81 }) && specification.string(for: .cassetteDrive) == "auto" {
             cassetteDrive = CasstteDrive.drives.parts.sorted(by: { $0.priority > $1.priority })[0] as! CasstteDrive
         }
     }
@@ -404,7 +404,7 @@ extension MachineOld {
             break
             
         case .joystick, .lightGun, .lightPen, .mouse:
-            let priorityPort = specification.computer.model.type == .spectrum ? 1 : 2
+            let priorityPort = [.spectrum, .zx81].contains(specification.computer.model.type) ? 1 : 2
             inputPorts.append(InputPort(port: port, isUserPort: isUserPort, controller: controller, priority: port == priorityPort))
         case .paddle:
             if !isUserPort {

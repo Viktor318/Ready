@@ -48,7 +48,8 @@ extension TapeImage {
     
     public static func image(from url: URL) -> TapeImage? {
         guard let bytes = FileManager.default.contents(atPath: url.path) else { return nil }
-        guard var image = image(from: bytes) else { return nil }
+        let isZX81 = ["p", "81", "t81"].contains(url.pathExtension.lowercased())
+        guard var image = isZX81 ? ZX81Image(bytes: bytes) : image(from: bytes) else { return nil }
         image.url = url
         return image
     }
@@ -149,6 +150,28 @@ public struct SpectrumTZXImage: TapeImage {
     public init?(bytes: Data) {
         guard bytes.count > 8 else { return nil } // too short for header
         guard String(bytes: bytes[0..<7], encoding: .ascii) == "ZXTape!" && bytes[7] == 26 else { return nil }
+        
+        self.bytes = bytes
+    }
+}
+
+// .p and .81 are the memory of the ZX81 as SAVE writes it, .t81 has several of them. The first two have no
+// signature, therefore the file name decides if a file is one of these.
+public struct ZX81Image: TapeImage {
+    public var bytes: Data
+    public var url: URL?
+    public var name: String? { return nil }
+    public var connector: ConnectorType { return .tapeZX81 }
+    
+    // from the system variables, which begin at 16393, to the end of 16K
+    private static let programSizes = 116 ... 32768 - 16393
+
+    public init?(bytes: Data) {
+        guard bytes.count >= 4 else { return nil }
+        if String(bytes: bytes[0 ..< 4], encoding: .ascii) != "EO81" {
+            // The first byte is the version of the system variables.
+            guard bytes[0] == 0 && ZX81Image.programSizes.contains(bytes.count) else { return nil }
+        }
         
         self.bytes = bytes
     }

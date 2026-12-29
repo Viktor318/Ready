@@ -55,6 +55,8 @@ class KeyClick {
         case release
         case spacePress = "space-press"
         case spaceRelease = "space-release"
+        case functionPress = "function-press"
+        case functionRelease = "function-release"
     }
 
     private var loadedSound: Sound?
@@ -82,13 +84,37 @@ class KeyClick {
         load(KeyClick.sound)
     }
 
-    func press(isSpace: Bool = false) {
-        play(isSpace ? .spacePress : .press)
+    func press(_ key: Key? = nil) {
+        switch key {
+        case .Char(" ")?:
+            play(.spacePress)
+        case let key? where KeyClick.isFunctionKey(key):
+            play(.functionPress)
+        default:
+            play(.press)
+        }
     }
     
-    func release(isSpace: Bool = false) {
+    func release(_ key: Key? = nil) {
         guard Defaults.standard.keyClickRelease else { return }
-        play(isSpace ? .spaceRelease : .release)
+        switch key {
+        case .Char(" ")?:
+            play(.spaceRelease)
+        case let key? where KeyClick.isFunctionKey(key):
+            play(.functionRelease)
+        default:
+            play(.release)
+        }
+    }
+    
+    // These sound a little softer. HELP is one of the four function keys of the C16 and the Plus/4.
+    private static func isFunctionKey(_ key: Key) -> Bool {
+        switch key {
+        case .F1, .F2, .F3, .F4, .F5, .F6, .F7, .F8, .F9, .F10, .F11, .F12, .Help:
+            return true
+        default:
+            return false
+        }
     }
     
     // One whole key stroke, for the settings.

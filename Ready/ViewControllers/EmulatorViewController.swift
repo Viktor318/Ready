@@ -468,14 +468,14 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     
     func pressed(key: Key) {
         if keyClickEnabled {
-            KeyClick.shared.press(isSpace: key == .Char(" "))
+            KeyClick.shared.press(key)
         }
         emulator?.press(key: key)
     }
     
     func released(key: Key) {
         if keyClickEnabled {
-            KeyClick.shared.release(isSpace: key == .Char(" "))
+            KeyClick.shared.release(key)
         }
         emulator?.release(key: key)
     }

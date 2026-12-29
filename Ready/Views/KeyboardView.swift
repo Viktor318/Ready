@@ -65,7 +65,7 @@ class KeyboardView: UIView {
                 if keyboard.hasPressedImage {
                     pressedImage = UIImage(named: keyboard.imageName + " Pressed")
                 }
-                else if keyboard.toggleImagesAreLamps || keyboard.pressStyle == .none {
+                else if keyboard.toggleImagesAreLamps {
                     for (key, imageName) in keyboard.toggleImages {
                         toggleImages[key] = UIImage(named: imageName)
                     }
@@ -134,9 +134,6 @@ class KeyboardView: UIView {
         let groundShade: CGFloat
         
         switch style {
-        case .none:
-            return
-            
         case .picture:
             context.saveGState()
             context.addPath(path)

@@ -213,8 +213,17 @@ public struct Keyboard {
         return layout.hit(point)
     }
     
+    // What moves when the key at this point is pressed.
     public func region(at point: CGPoint) -> Region? {
+        if let key = layout.hit(point), let shape = keyShapes[key] {
+            return .rects([shape])
+        }
         return layout.region(at: point)
+    }
+    
+    // The picture ends right below the keys, so it can go down to the edge of the screen.
+    public var reachesBottomOfScreen: Bool {
+        return imageName.hasPrefix("ZX Spectrum")
     }
     
     public enum PressStyle {
@@ -224,7 +233,6 @@ public struct Keyboard {
         case sink
         // flat foil, hardly moves
         case foil
-        case none
     }
     
     public var pressStyle: PressStyle {
@@ -234,9 +242,6 @@ public struct Keyboard {
         switch imageName {
         case "Max Keyboard":
             return .foil
-        case "ZX Spectrum Keyboard":
-            // the labels around the keys would shrink, too
-            return .none
         default:
             return .sink
         }
@@ -248,6 +253,9 @@ public struct Keyboard {
     }
     
     private var layout: Layout
+    
+    // The keys themselves, where the area that can be touched also has labels around the key.
+    private var keyShapes = [Key: CGRect]()
     
     private init(amigaWithImageName imageName: String, hasPressedImage: Bool = false, rows: [Int], left: Int, right: Int, tildeRight: Int, tabRight: Int, returnUpperLeft: Int, controlRight: Int, returnLowerLeft: Int, leftShiftRight: Int, rightShiftLeft: Int, leftAltLeft: Int, spaceLeft: Int, spaceRight: Int, rightAltRight: Int, cursorLeft: Int, cursorRight: Int, keypadLeft: Int, keypadRight: Int, keypad0Right: Int, functionRowTop: Int, functionRowBottom: Int, escapeRight: Int, functionBlock1Left: Int, functionBlock1Right: Int, functionBlock2Left: Int, functionBlock2Right: Int) {
         self.imageName = imageName
@@ -657,8 +665,8 @@ public struct Keyboard {
         self.keyboardSymbols = KeyboardSymbols.x16
     }
     
-    init(zxSpectrumWithImageName imageName: String, hasPressedImage: Bool = false, rows: [Int], left: [Int], right: [Int], capsRight: Int, spaceLeft: Int) {
-        self.layout = Layout(rows: [
+    init(zxSpectrumWithImageName imageName: String, hasPressedImage: Bool = false, rows: [Int], left: [Int], right: [Int], capsRight: Int, spaceLeft: Int, keyTops: [Int], keyWidth: Int, keyHeight: Int, wideKeys: [Key: ClosedRange<Int>]) {
+        let layout = Layout(rows: [
             Row(top: rows[0], bottom: rows[1], spans: [
                 Span(left: left[0], right: right[0], keys: [.Char("1"), .Char("2"), .Char("3"), .Char("4"), .Char("5"), .Char("6"), .Char("7"), .Char("8"), .Char("9"), .Char("0")])
             ]),
@@ -674,12 +682,29 @@ public struct Keyboard {
                 Span(left: spaceLeft, right: right[2], keys: [.Char(" ")])
             ])
         ])
+        for (row, top) in zip(layout.rows, keyTops) {
+            for span in row.spans {
+                for (index, key) in span.keys.enumerated() {
+                    if let range = wideKeys[key] {
+                        keyShapes[key] = CGRect(x: range.lowerBound, y: top, width: range.count - 1, height: keyHeight)
+                    }
+                    else {
+                        let middle = CGFloat(span.left) + (CGFloat(index) + 0.5) * span.width
+                        keyShapes[key] = CGRect(x: middle - CGFloat(keyWidth) / 2, y: CGFloat(top), width: CGFloat(keyWidth), height: CGFloat(keyHeight))
+                    }
+                }
+            }
+        }
+        self.layout = layout
         self.imageName = imageName
         self.hasPressedImage = hasPressedImage
         self.keyboardSymbols = KeyboardSymbols.zxSpectrum
     }
     
-    init(zxSpectrumPlusWithImageName imageName: String, hasPressedImage: Bool = false, rows: [Int], left: Int, right: Int, breakLeft: Int, deleteRight: Int, extendedRight: Int, editRight: Int, returnLeft: Int, leftCapsShiftRight: Int, rightCapsShiftLeft: Int, spaceLeft: Int, spaceRight: Int) {
+    init(zxSpectrumPlusWithImageName imageName: String, hasPressedImage: Bool = false, rows: [Int], left: Int, right: Int, breakLeft: Int, deleteRight: Int, extendedRight: Int, editRight: Int, returnLeft: Int, leftCapsShiftRight: Int, rightCapsShiftLeft: Int, spaceLeft: Int, spaceRight: Int, upperReturnLeft: Int? = nil, rightSymbolShiftLeft: Int? = nil) {
+        // without these, the last key is as wide as the ones before it
+        let upperReturnLeft = upperReturnLeft ?? right - (right - deleteRight) / 12
+        let rightSymbolShiftLeft = rightSymbolShiftLeft ?? right - (right - spaceRight) / 4
         self.layout = Layout(rows: [
             Row(top: rows[0], bottom: rows[1], spans: [
                 Span(left: left, right: breakLeft, keys: [.TrueVideo, .InverseVideo, .Char("1"), .Char("2"), .Char("3"), .Char("4"), .Char("5"), .Char("6"), .Char("7"), .Char("8"), .Char("9"), .Char("0")]),
@@ -687,10 +712,11 @@ public struct Keyboard {
             ]),
             Row(top: rows[1], bottom: rows[2], spans: [
                 Span(left: left, right: deleteRight, keys: [.Delete]),
-                Span(left: deleteRight, right: right, keys: [.Graphics, .Char("q"), .Char("w"), .Char("e"), .Char("r"), .Char("t"), .Char("y"), .Char("u"), .Char("i"), .Char("o"), .Char("p"), .Return])
+                Span(left: deleteRight, right: upperReturnLeft, keys: [.Graphics, .Char("q"), .Char("w"), .Char("e"), .Char("r"), .Char("t"), .Char("y"), .Char("u"), .Char("i"), .Char("o"), .Char("p")]),
+                Span(left: upperReturnLeft, right: right, keys: [.Return])
             ]),
             Row(top: rows[2], bottom: rows[3], spans: [
-                Span(left: left, right: deleteRight, keys: [.ExtendedMode]),
+                Span(left: left, right: extendedRight, keys: [.ExtendedMode]),
                 Span(left: extendedRight, right: editRight, keys: [.Edit]),
                 Span(left: editRight, right: returnLeft, keys: [.Char("a"), .Char("s"), .Char("d"), .Char("f"), .Char("g"), .Char("h"), .Char("j"), .Char("k"), .Char("l")]),
                 Span(left: returnLeft, right: right, keys: [.Return])
@@ -703,7 +729,8 @@ public struct Keyboard {
             Row(top: rows[4], bottom: rows[5], spans: [
                 Span(left: left, right: spaceLeft, keys: [.SymbolShift, .Char(";"), .Char("\""), .CursorLeft, .CursorRight]),
                 Span(left: spaceLeft, right: spaceRight, keys: [.Char(" ")]),
-                Span(left: spaceRight, right: right, keys: [.CursorUp, .CursorDown, .Char(","), .SymbolShift])
+                Span(left: spaceRight, right: rightSymbolShiftLeft, keys: [.CursorUp, .CursorDown, .Char(",")]),
+                Span(left: rightSymbolShiftLeft, right: right, keys: [.SymbolShift])
             ])
         ])
         self.imageName = imageName
@@ -959,14 +986,18 @@ public struct Keyboard {
                         functionBlock3Left: 951),
         
         "ZX Spectrum": Keyboard(zxSpectrumWithImageName: "ZX Spectrum Keyboard",
-                                rows: [138, 466, 807, 1146, 1473],
-                                left: [35, 205, 288],
-                                right: [3422, 3588, 3648],
-                                capsRight: 453,
-                                spaceLeft: 3155),
+                                rows: [0, 259, 456, 653, 860],
+                                left: [-26, 103, 169],
+                                right: [2554, 2683, 2749],
+                                capsRight: 291,
+                                spaceLeft: 2374,
+                                keyTops: [99, 296, 493, 690],
+                                keyWidth: 172,
+                                keyHeight: 123,
+                                wideKeys: [.Return: 2535 ... 2715, .Shift: 17 ... 247, .Char(" "): 2419 ... 2715]),
         
         "ZX Spectrum+": Keyboard(zxSpectrumPlusWithImageName: "ZX Spectrum Plus Keyboard",
-                                 rows: [52, 200, 342, 480, 622, 768],
+                                 rows: [6, 154, 296, 434, 576, 722],
                                  left: 54,
                                  right: 1968,
                                  breakLeft: 1755,
@@ -980,18 +1011,20 @@ public struct Keyboard {
                                  spaceRight: 1404),
         
         "ZX Spectrum +2": Keyboard(zxSpectrumPlusWithImageName: "ZX Spectrum +2 Keyboard",
-                                   rows: [53, 162, 275, 390, 505, 624],
-                                   left: 47,
-                                   right: 1583,
-                                   breakLeft: 1390,
-                                   deleteRight: 216,
-                                   extendedRight: 241,
-                                   editRight: 350,
-                                   returnLeft: 1364,
-                                   leftCapsShiftRight: 296,
-                                   rightCapsShiftLeft: 1309,
-                                   spaceLeft: 602,
-                                   spaceRight: 1116)
+                                   rows: [10, 119, 234, 348, 461, 568],
+                                   left: 49,
+                                   right: 1556,
+                                   breakLeft: 1406,
+                                   deleteRight: 218,
+                                   extendedRight: 247,
+                                   editRight: 359,
+                                   returnLeft: 1379,
+                                   leftCapsShiftRight: 303,
+                                   rightCapsShiftLeft: 1324,
+                                   spaceLeft: 611,
+                                   spaceRight: 1126,
+                                   upperReturnLeft: 1464,
+                                   rightSymbolShiftLeft: 1467)
     ]
     
     public static func keyboard(named name: String) -> Keyboard? {

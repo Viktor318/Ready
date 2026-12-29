@@ -1540,6 +1540,7 @@
 		4BF57EFB225CA83D00909B2B /* TabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF57EFA225CA83D00909B2B /* TabBarViewController.swift */; };
 		4BF57EFD2260EB6500909B2B /* InputMappingTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF57EFC2260EB6500909B2B /* InputMappingTableViewCell.swift */; };
 		5A00CC1026C64A0000F00011 /* ScreenImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC1026C64A0000F00012 /* ScreenImageView.swift */; };
+		5A00CC1026C64A0000F00013 /* KeyboardSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC1026C64A0000F00014 /* KeyboardSize.swift */; };
 		5A00CC1026C64A0000F00001 /* KeyClick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC1026C64A0000F00002 /* KeyClick.swift */; };
 		5A00CC1026C64A0000F00003 /* KeyClickCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A00CC1026C64A0000F00004 /* KeyClickCells.swift */; };
 		5A00CC1026C64A0000F00005 /* keyclick in Resources */ = {isa = PBXBuildFile; fileRef = 5A00CC1026C64A0000F00006 /* keyclick */; };
@@ -5522,6 +5523,7 @@
 		4BF57EFA225CA83D00909B2B /* TabBarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarViewController.swift; sourceTree = "<group>"; };
 		4BF57EFC2260EB6500909B2B /* InputMappingTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputMappingTableViewCell.swift; sourceTree = "<group>"; };
 		5A00CC1026C64A0000F00012 /* ScreenImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenImageView.swift; sourceTree = "<group>"; };
+		5A00CC1026C64A0000F00014 /* KeyboardSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardSize.swift; sourceTree = "<group>"; };
 		5A00CC1026C64A0000F00002 /* KeyClick.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyClick.swift; sourceTree = "<group>"; };
 		5A00CC1026C64A0000F00004 /* KeyClickCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyClickCells.swift; sourceTree = "<group>"; };
 		5A00CC1026C64A0000F00006 /* keyclick */ = {isa = PBXFileReference; lastKnownFileType = folder; path = keyclick; sourceTree = "<group>"; };
@@ -6308,6 +6310,7 @@
 				4BB22EC021EBCF0B0075E694 /* GameHeaderCollectionViewCell.swift */,
 				4BF57EFC2260EB6500909B2B /* InputMappingTableViewCell.swift */,
 				5A00CC1026C64A0000F00012 /* ScreenImageView.swift */,
+				5A00CC1026C64A0000F00014 /* KeyboardSize.swift */,
 				5A00CC1026C64A0000F00002 /* KeyClick.swift */,
 				4BD5B379222019CE000C77B8 /* JoystickView.swift */,
 				4BD5B373221FF363000C77B8 /* JoystickGestureRecognizer.swift */,
@@ -12734,6 +12737,7 @@
 				4B0E62C92208794B00C3681A /* DriveInfo.swift in Sources */,
 				4BF57EFD2260EB6500909B2B /* InputMappingTableViewCell.swift in Sources */,
 				5A00CC1026C64A0000F00011 /* ScreenImageView.swift in Sources */,
+				5A00CC1026C64A0000F00013 /* KeyboardSize.swift in Sources */,
 				5A00CC1026C64A0000F00001 /* KeyClick.swift in Sources */,
 				5A00CC1026C64A0000F00003 /* KeyClickCells.swift in Sources */,
 				4BB22C0221E9088E0075E694 /* CollectionViewFetchedResultControllerDelegate.swift in Sources */,

@@ -73,27 +73,60 @@ class KeyboardView: UIView {
                     }
                 }
             }
-            if let constraint = aspectConstraint {
-                removeConstraint(constraint)
-                aspectConstraint = nil
-            }
-            if let image = keyboardImage, image.size.height > 0 {
-                let constraint = NSLayoutConstraint(item: self, attribute: .width, relatedBy: .equal, toItem: self, attribute: .height, multiplier: image.size.width / image.size.height, constant: 0)
-                addConstraint(constraint)
-                aspectConstraint = constraint
+            fixedHeight = nil
+            updateHeightConstraint()
+        }
+    }
+    
+    // Width of the picture divided by its height.
+    var aspectRatio: CGFloat? {
+        guard let image = keyboardImage, image.size.height > 0 else { return nil }
+        return image.size.width / image.size.height
+    }
+    
+    // Lower than at full width, the picture is centered. nil: full width
+    var fixedHeight: CGFloat? {
+        didSet {
+            if fixedHeight != oldValue {
+                updateHeightConstraint()
             }
         }
     }
     
+    private func updateHeightConstraint() {
+        heightConstraint?.isActive = false
+        heightConstraint = nil
+        guard let aspectRatio = aspectRatio else { return }
+
+        if let height = fixedHeight {
+            heightConstraint = heightAnchor.constraint(equalToConstant: height)
+        }
+        else {
+            heightConstraint = widthAnchor.constraint(equalTo: heightAnchor, multiplier: aspectRatio)
+        }
+        // Not required: the stack view reduces hidden views to no height.
+        heightConstraint?.priority = UILayoutPriority(999)
+        heightConstraint?.isActive = true
+    }
+    
+    // Where the picture is drawn.
+    private func pictureFrame(for image: UIImage) -> CGRect {
+        let scale = min(bounds.width / image.size.width, bounds.height / image.size.height)
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        return CGRect(origin: CGPoint(x: bounds.midX - size.width / 2, y: bounds.midY - size.height / 2), size: size)
+    }
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
+        contentMode = .redraw
     }
     
     required init?(coder decoder: NSCoder) {
         super.init(coder: decoder)
+        contentMode = .redraw
     }
     
-    private var aspectConstraint: NSLayoutConstraint?
+    private var heightConstraint: NSLayoutConstraint?
     
     private var keyTouches = [UITouch : Key]()
     var pressedKeys = Set<Key>()
@@ -105,9 +138,8 @@ class KeyboardView: UIView {
         //super.draw(rect)
         
         if let image = keyboardImage, let context = UIGraphicsGetCurrentContext() {
-            let scale = min(bounds.width / image.size.width, bounds.height / image.size.height)
-            let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-            let rect = CGRect(origin: CGPoint(x: bounds.origin.x + (bounds.width - size.width) / 2, y: bounds.origin.y + (bounds.height - size.height) / 2), size: size)
+            let rect = pictureFrame(for: image)
+            let scale = rect.width / image.size.width
             
             image.draw(in: rect)
             
@@ -183,13 +215,16 @@ class KeyboardView: UIView {
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         var unhandledTouches = Set<UITouch>()
+        let picture = keyboardImage.map({ pictureFrame(for: $0) }) ?? .zero
         
         for touch in touches {
             var location = touch.location(in: self)
-            location.x *= (keyboardImage?.size.width ?? 0) / frame.width
-            location.y *= (keyboardImage?.size.height ?? 0) / frame.height
+            let isInside = picture.contains(location)
+            let scale = isInside ? (keyboardImage?.size.width ?? 0) / picture.width : 0
+            location.x = (location.x - picture.minX) * scale
+            location.y = (location.y - picture.minY) * scale
             
-            if let key = keyboard?.hit(location) {
+            if isInside, let key = keyboard?.hit(location) {
                 keyTouches[touch] = key
                 let region = keyboard?.region(at: location)
                 touchRegions[touch] = region

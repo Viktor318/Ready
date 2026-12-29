@@ -70,7 +70,8 @@ class GeneralSettingsViewController: UIViewController {
         Section(title: nil, footer: "With sharp pixels every pixel has the same size, so the letters are even; the picture may be a little smaller than the space for it.", rows: [
             Row(name: "Border Mode", reuseIdentifier: .Enum, defaultsKey: nil),
             Row(name: "Sharp Pixels", reuseIdentifier: .Switch, defaultsKey: .SharpPixels),
-            Row(name: "Video Scaling", reuseIdentifier: .Enum, defaultsKey: .VideoFilter)
+            Row(name: "Video Scaling", reuseIdentifier: .Enum, defaultsKey: .VideoFilter),
+            Row(name: "Keyboard Size in Landscape", reuseIdentifier: .Enum, defaultsKey: .KeyboardSize)
         ])
     
     private let generalSection =
@@ -236,6 +237,13 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
                     tableView.reloadRows(at: [indexPath], with: .automatic)
                 }
                 
+            case .KeyboardSize?:
+                presentEnumChooser(title: NSLocalizedString(row.name, comment: ""), choices: KeyboardSize.allCases, selectedRow: currentChoiceIndexFor(row: row)) { _, choice in
+                    guard let choice = choice as? KeyboardSize else { return }
+                    KeyboardSize.current = choice
+                    tableView.reloadRows(at: [indexPath], with: .automatic)
+                }
+                
             default:
                 break
             }
@@ -259,6 +267,9 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
         case .VideoFilter?:
             let currentValue = Defaults.standard.videoFilter
             return videoFilters.firstIndex(where: { $0 == currentValue }) ?? 0
+            
+        case .KeyboardSize?:
+            return KeyboardSize.allCases.firstIndex(of: KeyboardSize.current) ?? 0
 
         default:
             return 0
@@ -271,6 +282,9 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
             return borderModes[currentChoiceIndexFor(row: row)].name
         case .VideoFilter?:
             return videoFilters[currentChoiceIndexFor(row: row)]
+            
+        case .KeyboardSize?:
+            return KeyboardSize.current.description
 
         default:
             return nil

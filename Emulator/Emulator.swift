@@ -123,6 +123,9 @@ import UIKit
         renderer.viewSize = RendererSize(width: Int(size.width), height: Int(size.height))
     }
     
+    // For each screen, the size in pixels of the machine of what has to fit into the space for it.
+    public private(set) var fitSizes = [Int: CGSize]()
+    
     open func attach(drive: Int, image: DiskImage?) {
         
     }
@@ -193,12 +196,14 @@ extension Emulator: EmulatorThreadDelegate {
                     for (index, imageView) in self.imageViews.enumerated() {
                         imageView?.isHidden = !screenVisible[index].boolValue
                     }
+                    self.delegate?.pictureSizeChanged()
                 }
             }
             else {
                 for (index, imageView) in self.imageViews.enumerated() {
                     imageView?.isHidden = !screenVisible[index].boolValue
                 }
+                self.delegate?.pictureSizeChanged()
             }
         }
     }
@@ -207,8 +212,13 @@ extension Emulator: EmulatorThreadDelegate {
 extension Emulator: RendererDelegate {
     @objc public func renderer(_ renderer: Renderer, update image: UIImage?) {
         guard let index = emulatorThread?.renderers.index(of: renderer), index < imageViews.count else { return }
+        let fitSize = CGSize(width: renderer.fitSize.width, height: renderer.fitSize.height)
         DispatchQueue.main.async {
             self.imageViews[index]?.image = image
+            if self.fitSizes[index] != fitSize {
+                self.fitSizes[index] = fitSize
+                self.delegate?.pictureSizeChanged()
+            }
         }
     }
 }

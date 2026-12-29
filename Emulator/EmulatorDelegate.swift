@@ -47,4 +47,7 @@ public protocol EmulatorDelegate {
     func updateDriveStatus(unit: Int, track: Double, led1Intensity: Double, led2Intensity: Double)
     
     func updateTapeStatus(controlStatus: DatasetteControlStatus, isMotorOn: Bool, counter: Double)
+    
+    // see Emulator.fitSizes
+    func pictureSizeChanged()
 }

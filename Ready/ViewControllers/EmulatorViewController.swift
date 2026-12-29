@@ -141,6 +141,11 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         }
     }
     
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        updateKeyboardSize()
+    }
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
@@ -607,6 +612,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         if safeInsetView.isHidden != hideSafeInset {
             safeInsetView.isHidden = hideSafeInset
         }
+        updateKeyboardSize()
         setNeedsUpdateOfHomeIndicatorAutoHidden()
         setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
     }
@@ -626,6 +632,33 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             view?.isSmooth = !sharpPixels && Defaults.standard.videoFilter != "None"
             view?.reportViewSize()
         }
+        updateKeyboardSize()
+    }
+    
+    private func updateKeyboardSize() {
+        guard let aspectRatio = keyboardView.aspectRatio, view.bounds.width > 0 else { return }
+        
+        var room = view.bounds.height
+        if !isBarHidden {
+            room -= view.safeAreaInsets.top
+        }
+        if !statusBarView.isHidden {
+            room -= statusBarView.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize).height
+        }
+        if !safeInsetView.isHidden {
+            room -= safeInsetHeight.constant
+        }
+        
+        // Two screens share the width evenly.
+        var picture: CGSize?
+        if Defaults.standard.sharpPixels, let fitSizes = emulator?.fitSizes {
+            let sizes = [imageView, imageView2].enumerated().compactMap({ index, view in view?.isHidden ?? true ? nil : fitSizes[index] })
+            if let width = sizes.map({ $0.width }).max(), let height = sizes.map({ $0.height }).max() {
+                picture = CGSize(width: width * CGFloat(sizes.count), height: height)
+            }
+        }
+        
+        keyboardView.fixedHeight = KeyboardSize.current.height(aspectRatio: aspectRatio, window: view.bounds.size, room: room, picture: picture, displayScale: traitCollection.displayScale)
     }
     
     private var keyboardReachesBottom: Bool {
@@ -659,6 +692,10 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
 }
 
 extension EmulatorViewController: EmulatorDelegate {
+    func pictureSizeChanged() {
+        updateKeyboardSize()
+    }
+    
     func updateDriveStatus(unit: Int, track: Double, led1Intensity: Double, led2Intensity: Double) {
         guard haveStatusBar else { return }
         

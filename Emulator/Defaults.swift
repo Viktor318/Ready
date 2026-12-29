@@ -76,6 +76,7 @@ public class Defaults {
         case KeyClickRelease
         case KeyClickSound
         case KeyClickVolume
+        case KeyboardSize
         case SharpPixels
         case ShowUncategorized
         case SpectrumAccellerateTape
@@ -228,6 +229,12 @@ public class Defaults {
     public var keyClickVolume: Int {
         get { return intValue(for: .KeyClickVolume) ?? 20 }
         set { set(value: newValue, for: .KeyClickVolume) }
+    }
+    
+    // size of the on-screen keyboard in landscape, see KeyboardSize
+    public var keyboardSize: String? {
+        get { return stringValue(for: .KeyboardSize) }
+        set { set(value: newValue, for: .KeyboardSize) }
     }
     
     // show the picture of the machine only at whole zooms

@@ -52,10 +52,10 @@ class GeneralSettingsViewController: UIViewController {
         var rows: [Row]
     }
     
-    private let keyClickSection = 1
+    private let keyClickSection = 2
 
     var sections: [Section] {
-        return [generalSection, Section(title: "Key Click", footer: "Only for the on-screen keyboard. The ZX Spectrum and the Atari click by themselves, so they have no extra sound unless you turn it on.", rows: Defaults.standard.keyClick ? keyClickRows : [keyClickRows[0]])]
+        return [pictureSection, generalSection, Section(title: "Key Click", footer: "Only for the on-screen keyboard. The ZX Spectrum and the Atari click by themselves, so they have no extra sound unless you turn it on.", rows: Defaults.standard.keyClick ? keyClickRows : [keyClickRows[0]])]
     }
     
     private let keyClickRows = [
@@ -66,10 +66,15 @@ class GeneralSettingsViewController: UIViewController {
         Row(name: "Also on ZX Spectrum and Atari", reuseIdentifier: .Switch, defaultsKey: .KeyClickOnClickingMachines)
     ]
     
+    private let pictureSection =
+        Section(title: nil, footer: "With sharp pixels every pixel has the same size, so the letters are even; the picture may be a little smaller than the space for it.", rows: [
+            Row(name: "Border Mode", reuseIdentifier: .Enum, defaultsKey: nil),
+            Row(name: "Sharp Pixels", reuseIdentifier: .Switch, defaultsKey: .SharpPixels),
+            Row(name: "Video Scaling", reuseIdentifier: .Enum, defaultsKey: .VideoFilter)
+        ])
+    
     private let generalSection =
         Section(title: nil, footer: nil, rows: [
-            Row(name: "Border Mode", reuseIdentifier: .Enum, defaultsKey: nil),
-            Row(name: "Video Scaling", reuseIdentifier: .Enum, defaultsKey: .VideoFilter),
             Row(name: "Emulate Drive Sounds", reuseIdentifier: .Switch, defaultsKey: .EmulateDriveSounds),
             Row(name: "Enable JiffyDOS", reuseIdentifier: .Switch, defaultsKey: .EnableJiffyDos),
             Row(name: "Accellerate Tape Loading on ZX Spectrum", reuseIdentifier: .Switch, defaultsKey: .SpectrumAccellerateTape),

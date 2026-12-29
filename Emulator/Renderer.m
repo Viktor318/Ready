@@ -75,6 +75,22 @@ static size_t visible_border(size_t full_border, size_t width, size_t border_max
     return border_max == 0 ? 0 : full_border * width / border_max;
 }
 
+/* Reduces both borders evenly until they need no more than space. */
+static void limit_borders(size_t *first, size_t *second, size_t space) {
+    if (*first + *second <= space) {
+        return;
+    }
+    size_t smaller = MY_MIN(MY_MIN(*first, *second), space / 2);
+    if (*first < *second) {
+        *first = smaller;
+        *second = space - smaller;
+    }
+    else {
+        *second = smaller;
+        *first = space - smaller;
+    }
+}
+
 
 @implementation Renderer
 
@@ -278,8 +294,11 @@ static size_t visible_border(size_t full_border, size_t width, size_t border_max
     
     size_t target = !_showBorder ? 0 : _borderMode == BORDER_MODE_NARROW ? border_max / 2 : border_max;
     
-    if (_borderWidth > border_max) {
-        // first frame
+    RendererSize view_size = self.viewSize;
+    bool whole_zoom = view_size.width > 0 && view_size.height > 0;
+    
+    if (_borderWidth > border_max || whole_zoom) {
+        // first frame, or no animation because the sizes in between would need other zooms
         _borderWidth = target;
     }
     _borderWidth = next_border_width(_borderWidth, target, border_max);
@@ -289,6 +308,23 @@ static size_t visible_border(size_t full_border, size_t width, size_t border_max
     size_t top_border = visible_border(full_top_border, _borderWidth, border_max);
     size_t bottom_border = visible_border(full_bottom_border, _borderWidth, border_max);
     
+    size_t line_height = _doubleLines ? 2 : 1;
+    RendererSize screen_size = _screenPosition.size;
+    bool fit_screen = whole_zoom && _borderMode == BORDER_MODE_AUTO && screen_size.width > 0 && screen_size.height > 0;
+    
+    if (fit_screen) {
+        size_t zoom = MY_MIN(view_size.width / screen_size.width, view_size.height / (screen_size.height * line_height));
+        
+        left_border = zoom > 0 ? full_left_border : 0;
+        right_border = zoom > 0 ? full_right_border : 0;
+        top_border = zoom > 0 ? full_top_border : 0;
+        bottom_border = zoom > 0 ? full_bottom_border : 0;
+        if (zoom > 0) {
+            limit_borders(&left_border, &right_border, view_size.width / zoom - screen_size.width);
+            limit_borders(&top_border, &bottom_border, view_size.height / (zoom * line_height) - screen_size.height);
+        }
+    }
+    
     RendererRect rect;
     rect.origin.x = full_left_border - left_border;
     rect.origin.y = full_top_border - top_border;
@@ -296,6 +332,13 @@ static size_t visible_border(size_t full_border, size_t width, size_t border_max
     rect.size.height = top_border + _screenPosition.size.height + bottom_border;
     
     BOOL needsUpdate = _changed || rect.origin.x != _currentOffset.x || rect.origin.y != _currentOffset.y || rect.size.width != _currentSize.width || rect.size.height != _currentSize.height;
+    
+    RendererSize fit_size = fit_screen ? screen_size : rect.size;
+    fit_size.height *= line_height;
+    if (fit_size.width != _fitSize.width || fit_size.height != _fitSize.height) {
+        _fitSize = fit_size;
+        needsUpdate = YES;
+    }
 
     _changed = NO;
     _currentOffset = rect.origin;

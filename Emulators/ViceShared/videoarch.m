@@ -31,6 +31,7 @@
 
 #include "videoarch.h"
 
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -360,6 +361,14 @@ void update_light_pen(int x_in, int y_in, int width, int height, int button_1, i
         const RendererSize current_size = viceThread.renderer.currentSize;
         
         double scale = MY_MIN((double)width / current_size.width, (double)height / current_size.height);
+        const RendererSize view_size = viceThread.renderer.viewSize;
+        if (view_size.width > 0 && scale > 0) {
+            /* only whole zooms, in pixels of the display */
+            double display_scale = (double)view_size.width / width;
+            if (scale * display_scale >= 1) {
+                scale = floor(scale * display_scale + 0.001) / display_scale;
+            }
+        }
         int x_offset = (width - current_size.width * scale) / 2;
         int y_offset = (height - current_size.height * scale) / 2;
         

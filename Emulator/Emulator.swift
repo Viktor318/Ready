@@ -116,6 +116,13 @@ import UIKit
         emulatorThread?.displayedScreens = machine.specification.displayedScreens.cValue
     }
     
+    // The space for the picture in pixels of the display, or nil if it isn't restricted to whole zooms.
+    public func set(viewSize: CGSize?, forScreen index: Int) {
+        guard let renderers = emulatorThread?.renderers, index < renderers.count, let renderer = renderers[index] as? Renderer else { return }
+        let size = viewSize ?? .zero
+        renderer.viewSize = RendererSize(width: Int(size.width), height: Int(size.height))
+    }
+    
     open func attach(drive: Int, image: DiskImage?) {
         
     }

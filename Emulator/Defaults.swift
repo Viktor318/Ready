@@ -76,6 +76,7 @@ public class Defaults {
         case KeyClickRelease
         case KeyClickSound
         case KeyClickVolume
+        case SharpPixels
         case ShowUncategorized
         case SpectrumAccellerateTape
         case SortCriterium
@@ -229,6 +230,12 @@ public class Defaults {
         set { set(value: newValue, for: .KeyClickVolume) }
     }
     
+    // show the picture of the machine only at whole zooms
+    public var sharpPixels: Bool {
+        get { return boolValue(for: .SharpPixels) }
+        set { set(value: newValue, for: .SharpPixels) }
+    }
+    
     public var showUncategorized: Bool {
         get {
             return boolValue(for: .ShowUncategorized)
@@ -309,6 +316,8 @@ public class Defaults {
         case .KeyClick:
             return true
         case .KeyClickRelease:
+            return true
+        case .SharpPixels:
             return true
         case .ShowUncategorized:
             return true

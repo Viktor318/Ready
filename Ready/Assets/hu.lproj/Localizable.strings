@@ -85,6 +85,8 @@
 "Border Mode" = "Keret";
 "Video Scaling" = "Kép nagyítása";
 "Linear" = "Simított";
+"Sharp Pixels" = "Éles képpontok";
+"With sharp pixels every pixel has the same size, so the letters are even; the picture may be a little smaller than the space for it." = "Éles képpontokkal minden képpont egyforma méretű, ezért a betűk egyenletesek. A kép ilyenkor kicsit kisebb lehet a rendelkezésre álló helynél.";
 "Emulate Drive Sounds" = "A lemezmeghajtó hangja";
 "Enable JiffyDOS" = "JiffyDOS használata";
 "Accellerate Tape Loading on ZX Spectrum" = "Gyorsabb kazettabetöltés ZX Spectrumon";

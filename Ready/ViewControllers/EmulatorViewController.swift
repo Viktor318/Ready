@@ -82,8 +82,8 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     }
     
     @IBOutlet weak var stackView: UIStackView!
-    @IBOutlet weak var imageView: UIImageView!
-    @IBOutlet weak var imageView2: UIImageView!
+    @IBOutlet weak var imageView: ScreenImageView!
+    @IBOutlet weak var imageView2: ScreenImageView!
     @IBOutlet weak var keyboardView: KeyboardView!
     @IBOutlet weak var keyboardButton: UIBarButtonItem!
     @IBOutlet weak var freezeButton: UIBarButtonItem!
@@ -133,6 +133,12 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         controllerView.topOffset = controllerViewTopConstraint.constant
         addFullScreenButtons()
         addSettingsButton()
+        
+        for (index, view) in [imageView, imageView2].enumerated() {
+            view?.viewSizeHandler = { [weak self] size in
+                self?.emulator?.set(viewSize: size, forScreen: index)
+            }
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -283,10 +289,8 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         }
         emulator?.delegate = self
        
-        if Defaults.standard.videoFilter == "None" {
-            imageView.layer.magnificationFilter = .nearest
-            imageView2.layer.magnificationFilter = .nearest
-        }
+        updateDisplaySettings()
+        NotificationCenter.default.addObserver(self, selector: #selector(updateDisplaySettings), name: UserDefaults.didChangeNotification, object: nil)
     
         if !machine.hasFreeze {
             navigationItem.rightBarButtonItems?.removeAll(where: { $0 == freezeButton })
@@ -326,7 +330,8 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         
-        // viewWillAppear() connects them again
+        // viewWillAppear() adds and connects them again
+        NotificationCenter.default.removeObserver(self, name: UserDefaults.didChangeNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: .GCControllerDidConnect, object: nil)
         NotificationCenter.default.removeObserver(self, name: .GCControllerDidDisconnect, object: nil)
         for controller in Array(controllers.keys) {
@@ -604,6 +609,23 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         }
         setNeedsUpdateOfHomeIndicatorAutoHidden()
         setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
+    }
+    
+    // The settings can change while the machine runs.
+    @objc private func updateDisplaySettings() {
+        guard Thread.isMainThread else {
+            DispatchQueue.main.async {
+                self.updateDisplaySettings()
+            }
+            return
+        }
+        
+        let sharpPixels = Defaults.standard.sharpPixels
+        for view in [imageView, imageView2] {
+            view?.sharpPixels = sharpPixels
+            view?.isSmooth = !sharpPixels && Defaults.standard.videoFilter != "None"
+            view?.reportViewSize()
+        }
     }
     
     private var keyboardReachesBottom: Bool {

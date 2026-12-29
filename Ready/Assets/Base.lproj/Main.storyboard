@@ -1151,11 +1151,11 @@
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="Ojt-HP-kEm">
                                                 <rect key="frame" x="0.0" y="0.0" width="1024" height="211"/>
                                                 <subviews>
-                                                    <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="byJ-GM-hsG">
+                                                    <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="byJ-GM-hsG" customClass="ScreenImageView" customModule="Ready" customModuleProvider="target">
                                                         <rect key="frame" x="0.0" y="0.0" width="512" height="211"/>
                                                         <gestureRecognizers/>
                                                     </imageView>
-                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="wlF-pc-PE0" userLabel="Image View 2">
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="wlF-pc-PE0" customClass="ScreenImageView" customModule="Ready" customModuleProvider="target" userLabel="Image View 2">
                                                         <rect key="frame" x="512" y="0.0" width="512" height="211"/>
                                                     </imageView>
                                                 </subviews>

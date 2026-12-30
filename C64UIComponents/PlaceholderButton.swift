@@ -63,6 +63,7 @@ import UIKit
         let text = "\(title ?? placeholder ?? "")\(suffix ?? "")"
         setTitle(text == "" ? nil : text, for: [])
         setTitleColor(title != nil ? titleColor : placeholderColor, for: [])
-        titleLabel?.font = (title != nil ? titleFont : placeholderFont)
+        titleLabel?.font = (title != nil ? titleFont : placeholderFont)?.scaledForTextSize
+        titleLabel?.adjustsFontForContentSizeCategory = true
     }
 }

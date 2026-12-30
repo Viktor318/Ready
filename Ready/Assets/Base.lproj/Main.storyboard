@@ -152,18 +152,24 @@
                                             <rect key="frame" x="0.0" y="0.0" width="553.5" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="General" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="GLs-si-CFy">
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="General" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="GLs-si-CFy">
                                                     <rect key="frame" x="16" y="0.0" width="529.5" height="43.5"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                 </prototypes>
                                 <sections/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                </userDefinedRuntimeAttributes>
                                 <connections>
                                     <outlet property="dataSource" destination="ZUO-TJ-yV4" id="7on-oS-epV"/>
                                     <outlet property="delegate" destination="ZUO-TJ-yV4" id="fto-4i-lg9"/>
@@ -227,24 +233,36 @@
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="36"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                        </userDefinedRuntimeAttributes>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A Home Computer Emulator for iPad" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e2J-jt-Zwq">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A Home Computer Emulator for iPad" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="e2J-jt-Zwq">
                                         <rect key="frame" x="99" y="359" width="382.5" height="29"/>
                                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                        </userDefinedRuntimeAttributes>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Version 1.6" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nWU-vj-bJA">
                                         <rect key="frame" x="232" y="404" width="116.5" height="29"/>
                                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                        </userDefinedRuntimeAttributes>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Powered by" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Uaq-AY-VyI">
                                         <rect key="frame" x="227.5" y="483" width="125" height="29"/>
                                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                        </userDefinedRuntimeAttributes>
                                     </label>
                                     <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Vice" translatesAutoresizingMaskIntoConstraints="NO" id="Nvt-ay-CBA">
                                         <rect key="frame" x="200.5" y="528" width="179" height="50"/>
@@ -276,6 +294,7 @@
                                     <constraint firstItem="Uaq-AY-VyI" firstAttribute="top" secondItem="nWU-vj-bJA" secondAttribute="bottom" constant="50" id="2wq-ee-5CX"/>
                                     <constraint firstItem="Uaq-AY-VyI" firstAttribute="centerX" secondItem="WVE-iW-SwV" secondAttribute="centerX" id="4Zr-3a-2Zs"/>
                                     <constraint firstItem="e2J-jt-Zwq" firstAttribute="centerX" secondItem="WVE-iW-SwV" secondAttribute="centerX" id="7Lz-Z1-eCu"/>
+                                    <constraint firstItem="e2J-jt-Zwq" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="WVE-iW-SwV" secondAttribute="leading" constant="8" id="tSz-17-017"/>
                                     <constraint firstItem="har-S2-hYe" firstAttribute="top" secondItem="Nvt-ay-CBA" secondAttribute="bottom" constant="100" id="7wh-al-UXJ"/>
                                     <constraint firstItem="har-S2-hYe" firstAttribute="centerX" secondItem="WVE-iW-SwV" secondAttribute="centerX" id="AZs-sK-GvJ"/>
                                     <constraint firstItem="e5e-ap-NPb" firstAttribute="centerX" secondItem="WVE-iW-SwV" secondAttribute="centerX" id="N4Y-u7-MeJ"/>
@@ -464,27 +483,35 @@
                                                                         <constraint firstAttribute="width" secondItem="dOC-q0-4a0" secondAttribute="height" multiplier="320:200" id="D63-pe-K1K"/>
                                                                     </constraints>
                                                                 </imageView>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qwE-qf-5Mo">
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="2" id="qwE-qf-5Mo">
                                                                     <rect key="frame" x="139" y="208" width="42.5" height="20.5"/>
                                                                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                    </userDefinedRuntimeAttributes>
                                                                 </label>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SJL-Fe-263">
                                                                     <rect key="frame" x="141.5" y="236.5" width="37.5" height="18"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                    </userDefinedRuntimeAttributes>
                                                                 </label>
                                                             </subviews>
                                                             <constraints>
                                                                 <constraint firstItem="SJL-Fe-263" firstAttribute="top" secondItem="qwE-qf-5Mo" secondAttribute="bottom" constant="8" id="5T4-tF-ZTN"/>
                                                                 <constraint firstItem="SJL-Fe-263" firstAttribute="centerX" secondItem="ncc-4a-Fdh" secondAttribute="centerX" id="Fdo-Vo-Y8M"/>
+                                                                <constraint firstItem="SJL-Fe-263" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="ncc-4a-Fdh" secondAttribute="leading" id="tSz-14-014"/>
                                                                 <constraint firstItem="dOC-q0-4a0" firstAttribute="leading" secondItem="ncc-4a-Fdh" secondAttribute="leading" id="Oez-oY-Yu8"/>
                                                                 <constraint firstAttribute="trailing" secondItem="dOC-q0-4a0" secondAttribute="trailing" id="Vlc-Fr-Foy"/>
                                                                 <constraint firstItem="dOC-q0-4a0" firstAttribute="top" secondItem="ncc-4a-Fdh" secondAttribute="top" id="WR8-Pm-MBO"/>
                                                                 <constraint firstItem="qwE-qf-5Mo" firstAttribute="top" secondItem="dOC-q0-4a0" secondAttribute="bottom" constant="8" id="XOl-xN-rEy"/>
                                                                 <constraint firstItem="qwE-qf-5Mo" firstAttribute="centerX" secondItem="ncc-4a-Fdh" secondAttribute="centerX" id="elz-bW-5fD"/>
+                                                                <constraint firstItem="qwE-qf-5Mo" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="ncc-4a-Fdh" secondAttribute="leading" id="tSz-13-013"/>
                                                             </constraints>
                                                         </view>
                                                     </subviews>
@@ -523,6 +550,9 @@
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                             </subviews>
                                             <constraints>
@@ -610,28 +640,34 @@
                                     <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
-                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="RJt-1z-ODp">
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="RJt-1z-ODp">
                                             <rect key="frame" x="16" y="0.0" width="343" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
                                     </subviews>
                                 </tableViewCellContentView>
                             </tableViewCell>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Switch" rowHeight="44" id="0Y7-SE-gpg" customClass="SwitchTableViewCell" customModule="Ready" customModuleProvider="target">
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Switch" id="0Y7-SE-gpg" customClass="SwitchTableViewCell" customModule="Ready" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="99" width="375" height="44"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="0Y7-SE-gpg" id="UBe-Lh-T2N">
                                     <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Group Games" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rr2-4n-KtZ">
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Group Games" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="Rr2-4n-KtZ">
                                             <rect key="frame" x="16" y="11.5" width="294" height="21"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
                                         <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="iGW-kI-n6h">
                                             <rect key="frame" x="310" y="6.5" width="51" height="31"/>
@@ -643,10 +679,11 @@
                                     <constraints>
                                         <constraint firstItem="iGW-kI-n6h" firstAttribute="centerY" secondItem="Rr2-4n-KtZ" secondAttribute="centerY" id="LTN-LR-xN2"/>
                                         <constraint firstItem="Rr2-4n-KtZ" firstAttribute="centerY" secondItem="UBe-Lh-T2N" secondAttribute="centerY" id="PhS-23-d04"/>
+                                        <constraint firstItem="Rr2-4n-KtZ" firstAttribute="top" relation="greaterThanOrEqual" secondItem="UBe-Lh-T2N" secondAttribute="topMargin" id="tSz-08-008"/>
                                         <constraint firstAttribute="trailingMargin" secondItem="iGW-kI-n6h" secondAttribute="trailing" id="VKV-Sj-9Ps"/>
                                         <constraint firstItem="Rr2-4n-KtZ" firstAttribute="leading" secondItem="UBe-Lh-T2N" secondAttribute="leadingMargin" id="WN5-9u-wtx"/>
                                         <constraint firstItem="iGW-kI-n6h" firstAttribute="leading" secondItem="Rr2-4n-KtZ" secondAttribute="trailing" id="tdA-gS-anQ"/>
-                                        <constraint firstItem="iGW-kI-n6h" firstAttribute="top" relation="greaterThanOrEqual" secondItem="UBe-Lh-T2N" secondAttribute="top" constant="6.5" id="xmy-3o-V6z"/>
+                                        <constraint firstItem="iGW-kI-n6h" firstAttribute="top" relation="greaterThanOrEqual" secondItem="UBe-Lh-T2N" secondAttribute="top" constant="6.25" id="xmy-3o-V6z"/>
                                     </constraints>
                                 </tableViewCellContentView>
                                 <connections>
@@ -654,19 +691,22 @@
                                     <outlet property="titleLabel" destination="Rr2-4n-KtZ" id="qNi-yh-1bM"/>
                                 </connections>
                             </tableViewCell>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Button" textLabel="of6-ca-PCt" imageView="u54-4e-LK6" rowHeight="44" style="IBUITableViewCellStyleDefault" id="jSs-Ek-Qlp" customClass="SwitchTableViewCell" customModule="Ready" customModuleProvider="target">
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Button" textLabel="of6-ca-PCt" imageView="u54-4e-LK6" style="IBUITableViewCellStyleDefault" id="jSs-Ek-Qlp" customClass="SwitchTableViewCell" customModule="Ready" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="143" width="375" height="44"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="jSs-Ek-Qlp" id="7np-xq-smo">
                                     <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
-                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="of6-ca-PCt">
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="of6-ca-PCt">
                                             <rect key="frame" x="16" y="0.0" width="343" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
                                         <imageView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="u54-4e-LK6">
                                             <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
@@ -677,6 +717,9 @@
                             </tableViewCell>
                         </prototypes>
                         <sections/>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                        </userDefinedRuntimeAttributes>
                         <connections>
                             <outlet property="dataSource" destination="khW-Og-0FG" id="HWR-Lo-CL4"/>
                             <outlet property="delegate" destination="khW-Og-0FG" id="gWl-WP-vjs"/>
@@ -968,7 +1011,7 @@
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="c1j-Ye-cXG">
                                 <rect key="frame" x="0.0" y="56" width="580" height="584"/>
                                 <subviews>
-                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="55" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="eAz-zC-zt2">
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="eAz-zC-zt2">
                                         <rect key="frame" x="0.0" y="0.0" width="580" height="584"/>
                                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                                         <prototypes>
@@ -986,22 +1029,30 @@
                                                                 <constraint firstAttribute="width" constant="97" id="tzk-CN-vRo"/>
                                                             </constraints>
                                                         </imageView>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KZJ-rC-Naw">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="KZJ-rC-Naw">
                                                             <rect key="frame" x="113" y="8" width="443" height="20.5"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
+                                                            <userDefinedRuntimeAttributes>
+                                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                            </userDefinedRuntimeAttributes>
                                                         </label>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WJ0-eH-1gW">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="WJ0-eH-1gW">
                                                             <rect key="frame" x="113" y="30" width="459" height="17"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
+                                                            <userDefinedRuntimeAttributes>
+                                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                            </userDefinedRuntimeAttributes>
                                                         </label>
                                                     </subviews>
                                                     <constraints>
                                                         <constraint firstItem="KZJ-rC-Naw" firstAttribute="leading" secondItem="DT0-HC-gNh" secondAttribute="trailing" constant="8" id="9Y9-eK-Vzr"/>
                                                         <constraint firstItem="KZJ-rC-Naw" firstAttribute="top" secondItem="1lS-Bb-DhQ" secondAttribute="top" constant="8" id="AXq-Gj-RFi"/>
+                                                        <constraint firstItem="WJ0-eH-1gW" firstAttribute="top" relation="greaterThanOrEqual" secondItem="KZJ-rC-Naw" secondAttribute="bottom" id="tSz-02-002"/>
+                                                        <constraint firstItem="DT0-HC-gNh" firstAttribute="top" relation="greaterThanOrEqual" secondItem="1lS-Bb-DhQ" secondAttribute="top" constant="7.75" id="tSz-01-001"/>
                                                         <constraint firstItem="DT0-HC-gNh" firstAttribute="centerY" secondItem="1lS-Bb-DhQ" secondAttribute="centerY" id="Bf9-DH-G76"/>
                                                         <constraint firstAttribute="trailing" secondItem="WJ0-eH-1gW" secondAttribute="trailing" constant="8" id="Ce8-UB-taJ"/>
                                                         <constraint firstAttribute="trailingMargin" secondItem="KZJ-rC-Naw" secondAttribute="trailing" constant="8" id="PvD-fI-v51"/>
@@ -1018,6 +1069,9 @@
                                                 </connections>
                                             </tableViewCell>
                                         </prototypes>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                        </userDefinedRuntimeAttributes>
                                         <connections>
                                             <outlet property="dataSource" destination="mj7-fK-GX4" id="iqd-Gc-JDh"/>
                                             <outlet property="delegate" destination="mj7-fK-GX4" id="Jlx-EL-H1e"/>
@@ -1075,12 +1129,15 @@
                                     <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
-                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="npI-SO-Isn">
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="npI-SO-Isn">
                                             <rect key="frame" x="16" y="0.0" width="343" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
                                     </subviews>
                                 </tableViewCellContentView>
@@ -1471,7 +1528,7 @@
         <scene sceneID="NmQ-fj-ugp">
             <objects>
                 <tableViewController id="XX9-xP-qA9" customClass="InputMappingTableViewController" customModule="Ready" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="55" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="T1s-6Z-KcE">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="T1s-6Z-KcE">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="680"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -1499,29 +1556,41 @@
                                                 <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="40" id="QJR-J0-agQ"/>
                                             </constraints>
                                         </imageView>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="R7o-o9-d4b">
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="R7o-o9-d4b">
                                             <rect key="frame" x="243.5" y="8" width="107.5" height="21"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5ZH-X9-PPt">
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="5ZH-X9-PPt">
                                             <rect key="frame" x="8" y="8" width="123.5" height="21"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uHv-aW-R5O">
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="uHv-aW-R5O">
                                             <rect key="frame" x="8" y="30" width="123.5" height="17"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PtB-CC-xFu">
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="PtB-CC-xFu">
                                             <rect key="frame" x="243.5" y="30" width="123.5" height="17"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
                                     </subviews>
                                     <constraints>
@@ -1537,6 +1606,10 @@
                                         <constraint firstItem="uls-QX-Etv" firstAttribute="leading" secondItem="uHv-aW-R5O" secondAttribute="trailing" constant="8" id="hVy-pt-s0B"/>
                                         <constraint firstItem="2fk-pB-MhL" firstAttribute="centerY" secondItem="mFt-LI-udR" secondAttribute="centerY" id="i5l-pd-ccj"/>
                                         <constraint firstItem="R7o-o9-d4b" firstAttribute="top" secondItem="mFt-LI-udR" secondAttribute="top" constant="8" id="mfh-af-SXb"/>
+                                        <constraint firstItem="uHv-aW-R5O" firstAttribute="top" relation="greaterThanOrEqual" secondItem="5ZH-X9-PPt" secondAttribute="bottom" id="tSz-06-006"/>
+                                        <constraint firstItem="PtB-CC-xFu" firstAttribute="top" relation="greaterThanOrEqual" secondItem="R7o-o9-d4b" secondAttribute="bottom" id="tSz-05-005"/>
+                                        <constraint firstItem="2fk-pB-MhL" firstAttribute="top" relation="greaterThanOrEqual" secondItem="mFt-LI-udR" secondAttribute="top" constant="7.75" id="tSz-04-004"/>
+                                        <constraint firstItem="uls-QX-Etv" firstAttribute="top" relation="greaterThanOrEqual" secondItem="mFt-LI-udR" secondAttribute="top" constant="7.75" id="tSz-03-003"/>
                                         <constraint firstAttribute="bottom" secondItem="uHv-aW-R5O" secondAttribute="bottom" constant="8" id="nTc-PJ-JMq"/>
                                         <constraint firstItem="R7o-o9-d4b" firstAttribute="leading" secondItem="2fk-pB-MhL" secondAttribute="trailing" constant="8" id="rEl-wt-b1a"/>
                                         <constraint firstItem="5ZH-X9-PPt" firstAttribute="top" secondItem="mFt-LI-udR" secondAttribute="top" constant="8" id="rWM-yo-9sy"/>
@@ -1587,12 +1660,15 @@
                                     <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
-                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="UjC-tf-PBY">
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="UjC-tf-PBY">
                                             <rect key="frame" x="16" y="0.0" width="343" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                            </userDefinedRuntimeAttributes>
                                         </label>
                                     </subviews>
                                 </tableViewCellContentView>
@@ -1671,24 +1747,36 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                </userDefinedRuntimeAttributes>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Drive Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="U6S-dw-UYQ">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Drive Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="U6S-dw-UYQ">
                                 <rect key="frame" x="222" y="45.5" width="133" height="20.5"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                </userDefinedRuntimeAttributes>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Subtitle" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pdT-LO-sLg">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Subtitle" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="pdT-LO-sLg">
                                 <rect key="frame" x="230" y="70" width="125" height="21"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                </userDefinedRuntimeAttributes>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e1D-zE-UG7">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="e1D-zE-UG7">
                                 <rect key="frame" x="20" y="107" width="335" height="20.5"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                </userDefinedRuntimeAttributes>
                             </label>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Kwp-zi-Wni">
                                 <rect key="frame" x="0.0" y="135.5" width="375" height="544.5"/>
@@ -1729,7 +1817,9 @@
                         <constraints>
                             <constraint firstItem="gfd-Uq-7eS" firstAttribute="trailing" secondItem="U6S-dw-UYQ" secondAttribute="trailing" id="1Gx-NM-A7U"/>
                             <constraint firstItem="gfd-Uq-7eS" firstAttribute="leading" secondItem="U6S-dw-UYQ" secondAttribute="leading" id="8lM-wB-fhW"/>
-                            <constraint firstItem="e1D-zE-UG7" firstAttribute="top" secondItem="k9Z-jT-XLO" secondAttribute="bottom" constant="8" id="DJz-RJ-ujo"/>
+                            <constraint firstItem="e1D-zE-UG7" firstAttribute="top" secondItem="k9Z-jT-XLO" secondAttribute="bottom" constant="8" priority="900" id="DJz-RJ-ujo"/>
+                            <constraint firstItem="e1D-zE-UG7" firstAttribute="top" relation="greaterThanOrEqual" secondItem="k9Z-jT-XLO" secondAttribute="bottom" constant="8" id="tSz-16-016"/>
+                            <constraint firstItem="e1D-zE-UG7" firstAttribute="top" relation="greaterThanOrEqual" secondItem="pdT-LO-sLg" secondAttribute="bottom" constant="2" id="tSz-15-015"/>
                             <constraint firstItem="U6S-dw-UYQ" firstAttribute="top" secondItem="gfd-Uq-7eS" secondAttribute="bottom" constant="4" id="F67-Hc-sL4"/>
                             <constraint firstItem="U6S-dw-UYQ" firstAttribute="leading" secondItem="k9Z-jT-XLO" secondAttribute="trailing" constant="8" id="MBK-SY-iKR"/>
                             <constraint firstAttribute="bottom" secondItem="Kwp-zi-Wni" secondAttribute="bottom" id="RPf-pw-TZ5"/>
@@ -1785,6 +1875,9 @@
                                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </label>
                                                             <view opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wRb-av-VoO" userLabel="Padding">
                                                                 <rect key="frame" x="92" y="0.0" width="797" height="128"/>
@@ -1793,6 +1886,9 @@
                                                                 <rect key="frame" x="897" y="0.0" width="50" height="33"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <state key="normal" title="Export"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                                 <connections>
                                                                     <action selector="exportGame:" destination="CGg-Ey-b7L" eventType="touchUpInside" id="JQ4-ct-2Yt"/>
                                                                 </connections>
@@ -1834,39 +1930,60 @@
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </label>
                                                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="JLf-Ul-xqf">
                                                                 <rect key="frame" x="83.5" y="0.0" width="560.5" height="22"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </textField>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Publisher:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hzs-Ck-CN5">
                                                                 <rect key="frame" x="0.0" y="31" width="75.5" height="20.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </label>
                                                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="unknown" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="MbN-Sh-kkn" customClass="SearchTextField" customModule="Ready" customModuleProvider="target">
                                                                 <rect key="frame" x="83.5" y="30" width="560.5" height="22"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </textField>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Year:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TW6-PC-7IQ">
                                                                 <rect key="frame" x="0.0" y="61" width="75.5" height="20.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </label>
                                                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="unknown" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="gyI-WT-nGz">
                                                                 <rect key="frame" x="83.5" y="60" width="560.5" height="22"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </textField>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aNY-ek-1oQ">
                                                                 <rect key="frame" x="0.0" y="91.5" width="75.5" height="20.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </label>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SWR-KU-dfI" customClass="PlaceholderButton" customModule="C64UIComponents">
                                                                 <rect key="frame" x="83.5" y="85" width="560.5" height="33"/>
@@ -1892,6 +2009,9 @@
                                                                 <state key="normal" title="START">
                                                                     <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                 </state>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                                 <connections>
                                                                     <segue destination="BYZ-38-t0r" kind="show" identifier="start" id="fyt-Cy-pp8"/>
                                                                 </connections>
@@ -1902,6 +2022,9 @@
                                                                 <state key="normal" title="TOOLS">
                                                                     <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                 </state>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                                 <connections>
                                                                     <segue destination="BYZ-38-t0r" kind="show" identifier="startTools" id="dHw-0q-8gy"/>
                                                                 </connections>
@@ -2022,6 +2145,9 @@
                                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                        </userDefinedRuntimeAttributes>
                                                     </label>
                                                 </subviews>
                                                 <constraints>
@@ -2045,6 +2171,9 @@
                                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </label>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yG3-tC-08V" userLabel="Padding">
                                                                 <rect key="frame" x="73" y="0.0" width="230" height="45"/>
@@ -2056,6 +2185,9 @@
                                                                 <rect key="frame" x="323" y="1" width="53" height="33"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <state key="normal" title="Cancel"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                                 <connections>
                                                                     <action selector="cancelSelectMedia:" destination="CGg-Ey-b7L" eventType="touchUpInside" id="DI2-Pw-6Y8"/>
                                                                 </connections>
@@ -2064,6 +2196,9 @@
                                                                 <rect key="frame" x="396" y="1" width="48" height="33"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <state key="normal" title="Select"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                                 <connections>
                                                                     <action selector="selectMedia:" destination="CGg-Ey-b7L" eventType="touchUpInside" id="mx1-ob-OcB"/>
                                                                 </connections>
@@ -2080,7 +2215,7 @@
                                                     <view opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TFX-KR-tCD" userLabel="Meia List View">
                                                         <rect key="frame" x="20" y="85" width="482" height="370"/>
                                                         <subviews>
-                                                            <tableView opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="59" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="bLe-bP-L9S">
+                                                            <tableView opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="bLe-bP-L9S">
                                                                 <rect key="frame" x="0.0" y="0.0" width="482" height="370"/>
                                                                 <prototypes>
                                                                     <tableViewCell opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" showsReorderControl="YES" indentationWidth="10" reuseIdentifier="Media" id="zMe-1G-sR0" customClass="MediaTableViewCell" customModule="Ready" customModuleProvider="target">
@@ -2101,6 +2236,7 @@
                                                                             <constraints>
                                                                                 <constraint firstItem="rSo-nS-zEu" firstAttribute="trailing" secondItem="3Kg-vR-803" secondAttribute="trailing" id="IDp-ev-mur"/>
                                                                                 <constraint firstItem="rSo-nS-zEu" firstAttribute="centerY" secondItem="3Kg-vR-803" secondAttribute="centerY" id="OpZ-Ly-rZU"/>
+                                                                                <constraint firstItem="rSo-nS-zEu" firstAttribute="top" relation="greaterThanOrEqual" secondItem="3Kg-vR-803" secondAttribute="top" constant="9.75" id="tSz-09-009"/>
                                                                                 <constraint firstItem="rSo-nS-zEu" firstAttribute="leading" secondItem="3Kg-vR-803" secondAttribute="leading" constant="8" id="eVs-MO-Ak7"/>
                                                                             </constraints>
                                                                         </tableViewCellContentView>
@@ -2109,6 +2245,9 @@
                                                                         </connections>
                                                                     </tableViewCell>
                                                                 </prototypes>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                </userDefinedRuntimeAttributes>
                                                             </tableView>
                                                         </subviews>
                                                         <constraints>
@@ -2131,6 +2270,9 @@
                                                                         <state key="normal" title="START">
                                                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                         </state>
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                        </userDefinedRuntimeAttributes>
                                                                         <connections>
                                                                             <segue destination="BYZ-38-t0r" kind="show" identifier="startSelected" id="Jxe-Gy-dzr"/>
                                                                         </connections>
@@ -2141,6 +2283,9 @@
                                                                         <state key="normal" title="TOOLS">
                                                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                         </state>
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                        </userDefinedRuntimeAttributes>
                                                                         <connections>
                                                                             <segue destination="BYZ-38-t0r" kind="show" identifier="startToolsSelected" id="MvW-qS-yf2"/>
                                                                         </connections>
@@ -2149,6 +2294,9 @@
                                                                         <rect key="frame" x="151" y="0.0" width="165" height="33"/>
                                                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                                         <state key="normal" title="Create Library Entry"/>
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                                        </userDefinedRuntimeAttributes>
                                                                         <connections>
                                                                             <action selector="createLibraryEntry:" destination="CGg-Ey-b7L" eventType="touchUpInside" id="KvY-Px-WpL"/>
                                                                         </connections>
@@ -2300,30 +2448,36 @@
                         <rect key="frame" x="0.0" y="0.0" width="580" height="640"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="44" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="tma-Rb-hk1">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="tma-Rb-hk1">
                                 <rect key="frame" x="0.0" y="56" width="580" height="584"/>
                                 <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="width" priority="600" constant="600" id="L32-CN-uIY"/>
                                 </constraints>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Button" rowHeight="44" id="OcQ-B6-qYm" userLabel="Button Cell" customClass="ButtonTableViewCell" customModule="Ready" customModuleProvider="target">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Button" id="OcQ-B6-qYm" userLabel="Button Cell" customClass="ButtonTableViewCell" customModule="Ready" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="55.5" width="580" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="OcQ-B6-qYm" id="CsF-TY-cVf">
                                             <rect key="frame" x="0.0" y="0.0" width="580" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Border Mode" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bcs-54-5wp">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Border Mode" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" horizontalCompressionResistancePriority="740" id="bcs-54-5wp">
                                                     <rect key="frame" x="16" y="12" width="100" height="20.5"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bnZ-tE-hZa">
                                                     <rect key="frame" x="513" y="5.5" width="51" height="33"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <state key="normal" title="Button"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                     <connections>
                                                         <action selector="buttonTapped:" destination="OcQ-B6-qYm" eventType="touchUpInside" id="aMq-TC-S3Q"/>
                                                     </connections>
@@ -2336,6 +2490,7 @@
                                                 <constraint firstItem="bcs-54-5wp" firstAttribute="leading" secondItem="CsF-TY-cVf" secondAttribute="leadingMargin" id="ss9-Tp-vvG"/>
                                                 <constraint firstItem="bcs-54-5wp" firstAttribute="centerY" secondItem="CsF-TY-cVf" secondAttribute="centerY" id="uGH-nu-1Dh"/>
                                                 <constraint firstItem="bnZ-tE-hZa" firstAttribute="centerY" secondItem="CsF-TY-cVf" secondAttribute="centerY" id="y28-Sb-I2W"/>
+                                                <constraint firstItem="bnZ-tE-hZa" firstAttribute="top" relation="greaterThanOrEqual" secondItem="CsF-TY-cVf" secondAttribute="top" constant="5.25" id="tSz-07-007"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                         <connections>
@@ -2343,18 +2498,21 @@
                                             <outlet property="titleLabel" destination="bcs-54-5wp" id="mCF-cP-qhE"/>
                                         </connections>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Switch" rowHeight="44" id="INU-um-QVN" userLabel="Switch Cell" customClass="SwitchTableViewCell" customModule="Ready" customModuleProvider="target">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Switch" id="INU-um-QVN" userLabel="Switch Cell" customClass="SwitchTableViewCell" customModule="Ready" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="99.5" width="580" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="INU-um-QVN" id="eF0-8k-YUF">
                                             <rect key="frame" x="0.0" y="0.0" width="580" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Linear Video Scaling" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aLi-9s-HSM">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Linear Video Scaling" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="aLi-9s-HSM">
                                                     <rect key="frame" x="16" y="12" width="155" height="20.5"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                                 <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="iVh-CU-Xtq">
                                                     <rect key="frame" x="515" y="6.5" width="51" height="31"/>
@@ -2364,7 +2522,7 @@
                                                 </switch>
                                             </subviews>
                                             <constraints>
-                                                <constraint firstItem="iVh-CU-Xtq" firstAttribute="top" relation="greaterThanOrEqual" secondItem="eF0-8k-YUF" secondAttribute="top" id="fPe-PZ-mLY"/>
+                                                <constraint firstItem="iVh-CU-Xtq" firstAttribute="top" relation="greaterThanOrEqual" secondItem="eF0-8k-YUF" secondAttribute="top" constant="6.25" id="fPe-PZ-mLY"/>
                                                 <constraint firstItem="aLi-9s-HSM" firstAttribute="top" relation="greaterThanOrEqual" secondItem="eF0-8k-YUF" secondAttribute="topMargin" id="i9H-Z5-HCz"/>
                                                 <constraint firstItem="aLi-9s-HSM" firstAttribute="leading" secondItem="eF0-8k-YUF" secondAttribute="leadingMargin" id="iGY-MM-TJa"/>
                                                 <constraint firstItem="iVh-CU-Xtq" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="aLi-9s-HSM" secondAttribute="trailing" constant="20" id="je2-iG-99B"/>
@@ -2378,26 +2536,32 @@
                                             <outlet property="titleLabel" destination="aLi-9s-HSM" id="D5m-a5-bCf"/>
                                         </connections>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="Enum" textLabel="bRQ-bN-Gf2" detailTextLabel="IvP-xJ-F64" rowHeight="44" style="IBUITableViewCellStyleValue1" id="7Xd-SC-Wlc" userLabel="Switch Cell" customClass="SwitchTableViewCell" customModule="Ready" customModuleProvider="target">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="Enum" textLabel="bRQ-bN-Gf2" detailTextLabel="IvP-xJ-F64" style="IBUITableViewCellStyleValue1" id="7Xd-SC-Wlc" userLabel="Switch Cell" customClass="SwitchTableViewCell" customModule="Ready" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="143.5" width="580" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="7Xd-SC-Wlc" id="xk7-Ca-6Lg">
                                             <rect key="frame" x="0.0" y="0.0" width="553.5" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="bRQ-bN-Gf2">
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="bRQ-bN-Gf2">
                                                     <rect key="frame" x="16" y="12" width="33" height="20.5"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Detail" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="IvP-xJ-F64">
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Detail" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="IvP-xJ-F64">
                                                     <rect key="frame" x="501.5" y="12" width="44" height="20.5"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <color key="highlightedColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -2458,20 +2622,24 @@
                                                         <constraint firstAttribute="width" secondItem="Ryz-Tm-vsC" secondAttribute="height" id="iO7-R2-tyX"/>
                                                     </constraints>
                                                 </imageView>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tVm-CV-qcW">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="tVm-CV-qcW">
                                                     <rect key="frame" x="56.5" y="12.5" width="499.5" height="20.5"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                             </subviews>
                                             <constraints>
                                                 <constraint firstItem="tVm-CV-qcW" firstAttribute="centerY" secondItem="3F3-Gq-PIT" secondAttribute="centerY" id="Jtp-3L-yOd"/>
+                                                <constraint firstItem="tVm-CV-qcW" firstAttribute="top" relation="greaterThanOrEqual" secondItem="3F3-Gq-PIT" secondAttribute="top" constant="8" id="tSz-12-012"/>
                                                 <constraint firstAttribute="trailingMargin" secondItem="tVm-CV-qcW" secondAttribute="trailing" constant="8" id="R6K-Y0-eEH"/>
                                                 <constraint firstItem="Ryz-Tm-vsC" firstAttribute="centerY" secondItem="3F3-Gq-PIT" secondAttribute="centerY" id="VKr-fp-CBR"/>
                                                 <constraint firstItem="tVm-CV-qcW" firstAttribute="leading" secondItem="Ryz-Tm-vsC" secondAttribute="trailing" constant="8" id="X7T-bF-klP"/>
                                                 <constraint firstItem="Ryz-Tm-vsC" firstAttribute="leading" secondItem="3F3-Gq-PIT" secondAttribute="leading" constant="8" id="mnc-3S-R56"/>
-                                                <constraint firstItem="Ryz-Tm-vsC" firstAttribute="top" secondItem="3F3-Gq-PIT" secondAttribute="top" constant="2.5" id="z7P-6h-zcd"/>
+                                                <constraint firstItem="Ryz-Tm-vsC" firstAttribute="top" secondItem="3F3-Gq-PIT" secondAttribute="top" constant="2.5" relation="greaterThanOrEqual" id="z7P-6h-zcd"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                         <connections>
@@ -2509,25 +2677,28 @@
                         <rect key="frame" x="0.0" y="0.0" width="580" height="640"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="59" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="Syd-vI-ot6">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="Syd-vI-ot6">
                                 <rect key="frame" x="0.0" y="56" width="580" height="584"/>
                                 <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="width" priority="600" constant="600" id="5u7-4R-Tc4"/>
                                 </constraints>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Media" rowHeight="59" id="PTW-kS-6H4" userLabel="Media Cell" customClass="MediaTableViewCell" customModule="Ready" customModuleProvider="target">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Media" id="PTW-kS-6H4" userLabel="Media Cell" customClass="MediaTableViewCell" customModule="Ready" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="55.5" width="580" height="59"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="PTW-kS-6H4" id="mGv-DK-bXL">
                                             <rect key="frame" x="0.0" y="0.0" width="580" height="59"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xux-4i-p0o">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" horizontalCompressionResistancePriority="740" id="Xux-4i-p0o">
                                                     <rect key="frame" x="16" y="19" width="42" height="21"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                                 <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MN6-3c-Oli" customClass="MediaView" customModule="Ready" customModuleProvider="target">
                                                     <rect key="frame" x="435" y="10" width="89" height="39"/>
@@ -2539,6 +2710,8 @@
                                                 <constraint firstItem="MN6-3c-Oli" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Xux-4i-p0o" secondAttribute="trailing" constant="8" id="di5-jE-TGk"/>
                                                 <constraint firstItem="Xux-4i-p0o" firstAttribute="leading" secondItem="mGv-DK-bXL" secondAttribute="leadingMargin" id="nZW-TZ-RiJ"/>
                                                 <constraint firstItem="MN6-3c-Oli" firstAttribute="centerY" secondItem="mGv-DK-bXL" secondAttribute="centerY" id="ypW-to-ZRF"/>
+                                                <constraint firstItem="Xux-4i-p0o" firstAttribute="top" relation="greaterThanOrEqual" secondItem="mGv-DK-bXL" secondAttribute="top" constant="9.75" id="tSz-11-011"/>
+                                                <constraint firstItem="MN6-3c-Oli" firstAttribute="top" relation="greaterThanOrEqual" secondItem="mGv-DK-bXL" secondAttribute="top" constant="9.75" id="tSz-10-010"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                         <connections>
@@ -2548,6 +2721,9 @@
                                     </tableViewCell>
                                 </prototypes>
                                 <sections/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                </userDefinedRuntimeAttributes>
                                 <connections>
                                     <outlet property="dataSource" destination="T7j-gJ-LEq" id="83C-Bq-rbM"/>
                                     <outlet property="delegate" destination="T7j-gJ-LEq" id="uqG-ih-sS3"/>
@@ -2598,12 +2774,15 @@
                                             <rect key="frame" x="0.0" y="0.0" width="553.5" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="General" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="dS3-9M-oXD">
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="General" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="dS3-9M-oXD">
                                                     <rect key="frame" x="16" y="0.0" width="529.5" height="43.5"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -2660,12 +2839,15 @@
                                             <rect key="frame" x="0.0" y="0.0" width="600" height="51.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="General" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="J9l-PM-1fS">
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="General" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="J9l-PM-1fS">
                                                     <rect key="frame" x="16" y="0.0" width="568" height="51.5"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -2711,11 +2893,14 @@
                                     <constraint firstAttribute="height" constant="78" id="fAP-ph-vVa"/>
                                 </constraints>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Drive Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9Ou-Mp-N96">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Drive Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" numberOfLines="0" id="9Ou-Mp-N96">
                                 <rect key="frame" x="108" y="49.5" width="92" height="21"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                </userDefinedRuntimeAttributes>
                             </label>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="zP6-tE-bqf">
                                 <rect key="frame" x="0.0" y="107" width="375" height="573"/>
@@ -2728,12 +2913,15 @@
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="i6M-Lw-1bd">
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" numberOfLines="0" id="i6M-Lw-1bd">
                                                     <rect key="frame" x="16" y="0.0" width="343" height="43.5"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="followsTextSize" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>

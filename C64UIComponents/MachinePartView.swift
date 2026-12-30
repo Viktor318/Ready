@@ -59,7 +59,7 @@ import UIKit
     
     @IBInspectable public var boldLabel: Bool = false {
         didSet {
-            labelView.font = UIFont.systemFont(ofSize: 14, weight: boldLabel ? .semibold : .regular)
+            labelView.font = MachinePartView.labelFont(weight: boldLabel ? .semibold : .regular)
         }
     }
     @IBInspectable public var cornerRadius: CGFloat = 8
@@ -68,6 +68,21 @@ import UIKit
     @IBInspectable public var insideColor: UIColor = UIColor.white
     @IBInspectable public var margin: CGFloat = 8
     @IBInspectable public var lowerMargin: CGFloat = 7
+    
+    // The views have a fixed width, so there is a limit to how large the text can get.
+    private static func labelFont(weight: UIFont.Weight = .regular) -> UIFont {
+        return UIFont.systemFont(ofSize: 14, weight: weight).scaledForTextSize(maximum: 18)
+    }
+    private static var sublabelFont: UIFont {
+        return UIFont.systemFont(ofSize: 12).scaledForTextSize(maximum: 15)
+    }
+    
+    // How much taller the view has to be than at the default text size.
+    public static var additionalHeight: CGFloat {
+        let label = labelFont().lineHeight - UIFont.systemFont(ofSize: 14).lineHeight
+        let sublabel = sublabelFont.lineHeight - UIFont.systemFont(ofSize: 12).lineHeight
+        return max(0, (label + sublabel).rounded(.up))
+    }
     
     private var imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 0, height: 0))
     private var labelView = UILabel(frame: CGRect(x: 0, y: 0, width: 0, height: 0))
@@ -91,12 +106,14 @@ import UIKit
         labelView.translatesAutoresizingMaskIntoConstraints = false
         labelView.textAlignment = .center
         labelView.adjustsFontSizeToFitWidth = true
-        labelView.minimumScaleFactor = 0.71
         sublabelView.translatesAutoresizingMaskIntoConstraints = false
         sublabelView.textAlignment = .center
         
-        labelView.font = UIFont.systemFont(ofSize: 14)
-        sublabelView.font = UIFont.systemFont(ofSize: 12)
+        labelView.font = MachinePartView.labelFont()
+        labelView.minimumScaleFactor = min(0.71, 14 * 0.71 / labelView.font.pointSize)
+        sublabelView.font = MachinePartView.sublabelFont
+        sublabelView.adjustsFontSizeToFitWidth = true
+        sublabelView.minimumScaleFactor = min(1, 12 / sublabelView.font.pointSize)
 
         addSubview(imageView)
         addSubview(labelView)

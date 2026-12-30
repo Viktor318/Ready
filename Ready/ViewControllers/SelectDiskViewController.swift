@@ -49,12 +49,22 @@ class SelectDiskViewController: UIViewController {
     
     var changeCallback: ((_: DiskImage?) -> ())?
     
-    private var rowHeight: CGFloat = 55 // TODO: don't hardcode row height
+    // TODO: don't hardcode row height
+    private var rowHeight: CGFloat {
+        let text = UIFont.systemFont(ofSize: 17).scaledForTextSize.lineHeight + 5 + UIFont.systemFont(ofSize: 11).scaledForTextSize.lineHeight
+        return 55 + max(0, text - 39)
+    }
+    
+    // How much further down the list starts than at the default text size.
+    private var additionalHeaderHeight: CGFloat {
+        let line = UIFont.systemFont(ofSize: 17).scaledForTextSize.lineHeight
+        return max(0, line - UIFont.systemFont(ofSize: 17).lineHeight) + max(0, 3 * line + 8 + 2 - (78 + 8))
+    }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        let height = rowHeight * CGFloat(diskImages.count) + tableView.frame.minY
+        let height = rowHeight * CGFloat(diskImages.count) + tableView.frame.minY + additionalHeaderHeight
         
         preferredContentSize = CGSize(width: 430.0, height: min(height, 600.0))
 

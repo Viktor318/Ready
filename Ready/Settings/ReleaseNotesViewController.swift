@@ -30,6 +30,7 @@
  */
 
 import UIKit
+import C64UIComponents
 
 class ReleaseNotesViewController: UIViewController {
     struct Release {
@@ -104,9 +105,9 @@ class ReleaseNotesViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
 
-        let headingBoldAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 17, weight: .bold)]
-        let headingAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 17)]
-        let bodyAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 15)]
+        let headingBoldAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 17, weight: .bold).scaledForTextSize]
+        let headingAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 17).scaledForTextSize]
+        let bodyAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 15).scaledForTextSize]
         
         let text = NSMutableAttributedString()
         

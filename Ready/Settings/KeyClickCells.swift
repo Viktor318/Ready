@@ -30,6 +30,7 @@
  */
 
 import UIKit
+import C64UIComponents
 
 class SliderTableViewCell: UITableViewCell {
     static let identifier = "Slider"
@@ -50,8 +51,10 @@ class SliderTableViewCell: UITableViewCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         
         selectionStyle = .none
-        titleLabel.font = UIFont.systemFont(ofSize: 17)
-        valueLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 15, weight: .regular)
+        titleLabel.setScaledFont(UIFont.systemFont(ofSize: 17))
+        titleLabel.numberOfLines = 0
+        let valueFont = UIFont.monospacedDigitSystemFont(ofSize: 15, weight: .regular).scaledForTextSize
+        valueLabel.font = valueFont
         valueLabel.textColor = UIColor.secondaryLabel
         valueLabel.textAlignment = .right
         slider.tintColor = nil
@@ -64,13 +67,20 @@ class SliderTableViewCell: UITableViewCell {
         stackView.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(stackView)
         titleLabel.setContentHuggingPriority(.required, for: .horizontal)
-        titleLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+        // Higher than the slider, which always keeps its minimum width, though.
+        titleLabel.setContentCompressionResistancePriority(.defaultHigh + 1, for: .horizontal)
+        let minimumHeight = contentView.heightAnchor.constraint(greaterThanOrEqualToConstant: 43.5)
+        minimumHeight.priority = .required - 1
+        let valueWidth = ("100%" as NSString).size(withAttributes: [.font: valueFont]).width
         NSLayoutConstraint.activate([
             stackView.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
             stackView.trailingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.trailingAnchor),
             stackView.topAnchor.constraint(equalTo: contentView.topAnchor),
             stackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
-            valueLabel.widthAnchor.constraint(equalToConstant: 48)
+            minimumHeight,
+            titleLabel.topAnchor.constraint(greaterThanOrEqualTo: contentView.topAnchor, constant: 8),
+            slider.widthAnchor.constraint(greaterThanOrEqualToConstant: 120),
+            valueLabel.widthAnchor.constraint(equalToConstant: max(48, valueWidth.rounded(.up) + 4))
         ])
     }
     
@@ -118,7 +128,14 @@ class ChoiceTableViewCell: UITableViewCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         
         selectionStyle = .none
-        titleLabel.font = UIFont.systemFont(ofSize: 17)
+        titleLabel.setScaledFont(UIFont.systemFont(ofSize: 17))
+        titleLabel.numberOfLines = 0
+        // Keep the system's look at the default text size.
+        let choiceFont = UIFont.systemFont(ofSize: 13).scaledForTextSize(maximum: 20)
+        if choiceFont.pointSize != 13 {
+            control.setTitleTextAttributes([.font: choiceFont], for: .normal)
+            control.setTitleTextAttributes([.font: UIFont.systemFont(ofSize: 13, weight: .medium).scaledForTextSize(maximum: 20)], for: .selected)
+        }
         control.addTarget(self, action: #selector(controlChanged), for: .valueChanged)
         
         for view in [titleLabel, control] {
@@ -126,7 +143,14 @@ class ChoiceTableViewCell: UITableViewCell {
             contentView.addSubview(view)
             view.centerYAnchor.constraint(equalTo: contentView.centerYAnchor).isActive = true
         }
+        // Wrap the title instead of cutting off the choices.
+        control.setContentCompressionResistancePriority(.defaultHigh + 1, for: .horizontal)
+        let minimumHeight = contentView.heightAnchor.constraint(greaterThanOrEqualToConstant: 43.5)
+        minimumHeight.priority = .required - 1
         NSLayoutConstraint.activate([
+            minimumHeight,
+            titleLabel.topAnchor.constraint(greaterThanOrEqualTo: contentView.topAnchor, constant: 8),
+            control.topAnchor.constraint(greaterThanOrEqualTo: contentView.topAnchor, constant: 4),
             titleLabel.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
             control.trailingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.trailingAnchor),
             control.leadingAnchor.constraint(greaterThanOrEqualTo: titleLabel.trailingAnchor, constant: 12)

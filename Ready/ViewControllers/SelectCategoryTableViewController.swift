@@ -31,6 +31,7 @@
 
 import UIKit
 import CoreData
+import C64UIComponents
 
 class SelectCategoryTableViewController: UITableViewController {
     typealias SelectionCallback = (_ category: CategoryEntity?) -> Void
@@ -157,7 +158,7 @@ class SelectCategoryTableViewController: UITableViewController {
             textField.placeholder = NSLocalizedString("Category", comment: "")
             textField.autocapitalizationType = .words
             textField.autocorrectionType = .default
-            textField.font = UIFont.systemFont(ofSize: 17)
+            textField.font = UIFont.systemFont(ofSize: 17).scaledForTextSize
         })
         guard let textField = alertController.textFields?[0] else { return }
         alertController.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))

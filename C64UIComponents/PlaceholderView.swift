@@ -78,6 +78,7 @@ import UIKit
         isOpaque = false
         label.translatesAutoresizingMaskIntoConstraints = false
         label.textAlignment = .center
+        label.followsTextSize = true
         addSubview(label)
         NSLayoutConstraint.activate([
             NSLayoutConstraint(item: label, attribute: .centerX, relatedBy: .equal, toItem: self, attribute: .centerX, multiplier: 1, constant: 0),

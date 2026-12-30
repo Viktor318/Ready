@@ -102,7 +102,8 @@ public protocol MediaViewDropDelegate: AnyObject {
 
 
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.font = UIFont.systemFont(ofSize: 17)
+        titleLabel.setScaledFont(UIFont.systemFont(ofSize: 17))
+        titleLabel.numberOfLines = 2
 
         subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
 
@@ -162,10 +163,12 @@ public protocol MediaViewDropDelegate: AnyObject {
     
     private func updateSubtitleFont() {
         if (subtitleIsPETASCII) {
-            subtitleLabel.font = UIFont(name: "CBM", size: 12)
+            // Pixels of the font only stay sharp in multiples of 4 points.
+            subtitleLabel.adjustsFontForContentSizeCategory = false
+            subtitleLabel.font = UIFont(name: "CBM", size: (CGFloat(12).scaledForTextSize / 4).rounded(.down) * 4)
         }
         else {
-            subtitleLabel.font = UIFont.systemFont(ofSize: 11)
+            subtitleLabel.setScaledFont(UIFont.systemFont(ofSize: 11))
         }
 
     }

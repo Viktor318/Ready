@@ -90,6 +90,21 @@ class GameCollectionViewController: UIViewController, UICollectionViewDataSource
             backgroundView.text = NSLocalizedString("No recently deleted games.", comment: "")
         }
         collectionView.backgroundView = backgroundView
+        
+        updateItemSize()
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (controller: GameCollectionViewController, _: UITraitCollection) in
+            controller.updateItemSize()
+        }
+    }
+    
+    // Make room for the name in two lines and the detail below the picture.
+    private func updateItemSize() {
+        guard let layout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout else { return }
+        let name = UIFont.systemFont(ofSize: 17, weight: .medium).scaledForTextSize.lineHeight
+        let detail = UIFont.systemFont(ofSize: 15).scaledForTextSize.lineHeight
+        let header = UIFont.boldSystemFont(ofSize: 24).scaledForTextSize.lineHeight
+        layout.itemSize = CGSize(width: 320, height: max(320, (200 + 8 + 2 * name + 8 + detail + 16).rounded(.up)))
+        layout.headerReferenceSize = CGSize(width: 50, height: max(50, (header + 20).rounded(.up)))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -151,7 +166,7 @@ class GameCollectionViewController: UIViewController, UICollectionViewDataSource
             textField.placeholder = NSLocalizedString("Name", comment: "")
             textField.autocapitalizationType = .words
             textField.autocorrectionType = .default
-            textField.font = UIFont.systemFont(ofSize: 17)
+            textField.font = UIFont.systemFont(ofSize: 17).scaledForTextSize
         })
         guard let textField = alertController.textFields?[0] else { return }
         alertController.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))

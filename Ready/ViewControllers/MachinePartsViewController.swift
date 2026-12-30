@@ -88,6 +88,13 @@ class MachinePartsViewController: UIViewController, SeguePreparer {
             PartInfo(view: cartridge2View, key: .expansionPort2, iconWidth: narrow, editableWhenRunning: false)
             // TODO: screen
         ]
+        
+        // The other views are aligned to these.
+        for view in driveViews + controlPortViews {
+            for constraint in view.constraints where constraint.firstAttribute == .height && constraint.firstItem === view && constraint.secondItem == nil {
+                constraint.constant += MachinePartView.additionalHeight
+            }
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {

@@ -44,7 +44,7 @@ public class MediaTableHeaderView: UITableViewHeaderFooterView {
     
     private func setupView() {
         textLabel?.translatesAutoresizingMaskIntoConstraints = false
-        textLabel?.font = UIFont.systemFont(ofSize: 17, weight: .semibold)
+        textLabel?.setScaledFont(UIFont.systemFont(ofSize: 17, weight: .semibold))
         textLabel?.textColor = UIColor.black
     }
     

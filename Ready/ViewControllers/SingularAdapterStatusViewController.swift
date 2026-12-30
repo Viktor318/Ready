@@ -59,7 +59,10 @@ class SingularAdapterStatusViewController: UIViewController {
     
     var changeCallback: ((_: MachineConfigOld.SingularAdapterMode) -> ())?
     
-    private var rowHeight = CGFloat(44) // TODO: don't hardcode
+    // TODO: don't hardcode
+    private var rowHeight: CGFloat {
+        return max(44, UIFont.systemFont(ofSize: 17).scaledForTextSize.lineHeight + 22)
+    }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)

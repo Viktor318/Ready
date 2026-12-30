@@ -1528,6 +1528,7 @@
 		4BEBC6C821FE3880009DED63 /* TapeDocument.png in Resources */ = {isa = PBXBuildFile; fileRef = 4BEBC6C721FE3880009DED63 /* TapeDocument.png */; };
 		4BEBC6CB22008720009DED63 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEBC6CA22008720009DED63 /* Category.swift */; };
 		4BEBC6CD22008B9A009DED63 /* PlaceholderButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEBC6CC22008B99009DED63 /* PlaceholderButton.swift */; };
+		56318E0A2F7A100000C64001 /* TextSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56318E0A2F7A100000C64002 /* TextSize.swift */; };
 		4BEBC6CF22009281009DED63 /* SelectCategoryTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEBC6CE22009281009DED63 /* SelectCategoryTableViewController.swift */; };
 		4BEBC6D12200A6C3009DED63 /* SwitchTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEBC6D02200A6C3009DED63 /* SwitchTableViewCell.swift */; };
 		4BEBC6D822036035009DED63 /* FullScreenImageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEBC6D622035FFB009DED63 /* FullScreenImageViewController.swift */; };
@@ -5561,6 +5562,7 @@
 		4BEBC6C9220085F2009DED63 /* C64-4.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "C64-4.xcdatamodel"; sourceTree = "<group>"; };
 		4BEBC6CA22008720009DED63 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
 		4BEBC6CC22008B99009DED63 /* PlaceholderButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlaceholderButton.swift; sourceTree = "<group>"; };
+		56318E0A2F7A100000C64002 /* TextSize.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TextSize.swift; sourceTree = "<group>"; };
 		4BEBC6CE22009281009DED63 /* SelectCategoryTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectCategoryTableViewController.swift; sourceTree = "<group>"; };
 		4BEBC6D02200A6C3009DED63 /* SwitchTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchTableViewCell.swift; sourceTree = "<group>"; };
 		4BEBC6D22200A74A009DED63 /* C64-5.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "C64-5.xcdatamodel"; sourceTree = "<group>"; };
@@ -10027,6 +10029,7 @@
 				4B1638C02243BF810056A275 /* StatusView.swift */,
 				4B0E62CA22098C6800C3681A /* TapeCounterView.swift */,
 				4B0E62CC220997F000C3681A /* TapeStatusView.swift */,
+				56318E0A2F7A100000C64002 /* TextSize.swift */,
 			);
 			path = C64UIComponents;
 			sourceTree = "<group>";
@@ -14755,6 +14758,7 @@
 				4B841CFD21F8CE78009CAF4B /* ShareableImageView.swift in Sources */,
 				4B2B9BB2224E7ABC002948B7 /* MediaTableHeaderView.swift in Sources */,
 				4BEBC6CD22008B9A009DED63 /* PlaceholderButton.swift in Sources */,
+				56318E0A2F7A100000C64001 /* TextSize.swift in Sources */,
 				4BA0AE7D22957B1600E54C96 /* PillButton.swift in Sources */,
 				4B1638C12243BF820056A275 /* StatusView.swift in Sources */,
 				4BACE33B2218582000FC3403 /* MouseGestureRecognizer.swift in Sources */,

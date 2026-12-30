@@ -52,10 +52,10 @@ class GeneralSettingsViewController: UIViewController {
         var rows: [Row]
     }
     
-    private let keyClickSection = 2
+    private let keyClickSection = 3
 
     var sections: [Section] {
-        return [pictureSection, generalSection, Section(title: "Key Click", footer: "Only for the on-screen keyboard. The later ZX Spectrums and the Atari click by themselves, so they have no extra sound unless you turn it on. The ZX81 and the ZX Spectrum with rubber keys are always silent.", rows: Defaults.standard.keyClick ? keyClickRows : [keyClickRows[0]])]
+        return [pictureSection, joystickSection, generalSection, Section(title: "Key Click", footer: "Only for the on-screen keyboard. The later ZX Spectrums and the Atari click by themselves, so they have no extra sound unless you turn it on. The ZX81 and the ZX Spectrum with rubber keys are always silent.", rows: Defaults.standard.keyClick ? keyClickRows : [keyClickRows[0]])]
     }
     
     private let keyClickRows = [
@@ -72,6 +72,12 @@ class GeneralSettingsViewController: UIViewController {
             Row(name: "Sharp Pixels", reuseIdentifier: .Switch, defaultsKey: .SharpPixels),
             Row(name: "Video Scaling", reuseIdentifier: .Enum, defaultsKey: .VideoFilter),
             Row(name: "Keyboard Size in Landscape", reuseIdentifier: .Enum, defaultsKey: .KeyboardSize)
+        ])
+    
+    private let joystickSection =
+        Section(title: "On-Screen Joystick", footer: nil, rows: [
+            Row(name: "Size", reuseIdentifier: .Slider, defaultsKey: .JoystickSize),
+            Row(name: "Strength", reuseIdentifier: .Slider, defaultsKey: .JoystickStrength)
         ])
     
     private let generalSection =
@@ -154,12 +160,30 @@ extension GeneralSettingsViewController: UITableViewDelegate, UITableViewDataSou
             
         case .Slider:
             let cell = tableView.dequeueReusableCell(withIdentifier: SliderTableViewCell.identifier) as? SliderTableViewCell ?? SliderTableViewCell(style: .default, reuseIdentifier: SliderTableViewCell.identifier)
-            cell.configure(title: name, value: Defaults.standard.keyClickVolume)
-            cell.changeHandler = { value in
-                Defaults.standard.keyClickVolume = value
-            }
-            cell.finishedHandler = {
-                KeyClick.shared.sample()
+            // The cells are reused, so each case sets both handlers.
+            switch row.defaultsKey {
+            case .JoystickSize?:
+                cell.configure(title: name, value: Defaults.standard.joystickSize, range: 50 ... 150)
+                cell.changeHandler = { value in
+                    Defaults.standard.joystickSize = value
+                }
+                cell.finishedHandler = nil
+                
+            case .JoystickStrength?:
+                cell.configure(title: name, value: Defaults.standard.joystickStrength, range: 10 ... 100)
+                cell.changeHandler = { value in
+                    Defaults.standard.joystickStrength = value
+                }
+                cell.finishedHandler = nil
+                
+            default:
+                cell.configure(title: name, value: Defaults.standard.keyClickVolume, range: 5 ... 100, image: UIImage(systemName: "speaker.fill"))
+                cell.changeHandler = { value in
+                    Defaults.standard.keyClickVolume = value
+                }
+                cell.finishedHandler = {
+                    KeyClick.shared.sample()
+                }
             }
             return cell
             

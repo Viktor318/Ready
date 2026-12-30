@@ -54,9 +54,6 @@ class SliderTableViewCell: UITableViewCell {
         valueLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 15, weight: .regular)
         valueLabel.textColor = UIColor.secondaryLabel
         valueLabel.textAlignment = .right
-        slider.minimumValue = 5
-        slider.maximumValue = 100
-        slider.minimumValueImage = UIImage(systemName: "speaker.fill")
         slider.tintColor = nil
         slider.addTarget(self, action: #selector(sliderMoved), for: .valueChanged)
         slider.addTarget(self, action: #selector(sliderReleased), for: [.touchUpInside, .touchUpOutside, .touchCancel])
@@ -81,9 +78,12 @@ class SliderTableViewCell: UITableViewCell {
         fatalError("not used from a storyboard")
     }
     
-    func configure(title: String, value: Int) {
+    func configure(title: String, value: Int, range: ClosedRange<Int>, image: UIImage? = nil) {
         titleLabel.text = title
         slider.accessibilityLabel = title
+        slider.minimumValue = Float(range.lowerBound)
+        slider.maximumValue = Float(range.upperBound)
+        slider.minimumValueImage = image
         slider.value = Float(value)
         show(value)
     }

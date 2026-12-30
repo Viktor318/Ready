@@ -472,6 +472,8 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         if controllerView.showsJoystick != showsJoystick {
             controllerView.showsJoystick = showsJoystick
         }
+        controllerView.joystickView.size = CGFloat(Defaults.standard.joystickSize) / 100
+        controllerView.joystickView.strength = CGFloat(Defaults.standard.joystickStrength) / 100
         
         let isOn = showsJoystick && controllerView.currentMode == .joystick
         joystickButton.configuration?.baseForegroundColor = isOn ? .systemBackground : nil

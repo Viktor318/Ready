@@ -71,6 +71,8 @@ public class Defaults {
         case EnableJiffyDos
         case GroupGames
         case GroupFavorites
+        case JoystickSize
+        case JoystickStrength
         case KeyClick
         case KeyClickOnClickingMachines
         case KeyClickRelease
@@ -242,6 +244,18 @@ public class Defaults {
     public var sharpPixels: Bool {
         get { return boolValue(for: .SharpPixels) }
         set { set(value: newValue, for: .SharpPixels) }
+    }
+    
+    // of the joystick on the picture, in percent
+    public var joystickSize: Int {
+        get { return intValue(for: .JoystickSize) ?? 100 }
+        set { set(value: newValue, for: .JoystickSize) }
+    }
+    
+    // how well it can be seen on the picture, in percent
+    public var joystickStrength: Int {
+        get { return intValue(for: .JoystickStrength) ?? 50 }
+        set { set(value: newValue, for: .JoystickStrength) }
     }
     
     // show the joystick on the picture; without it, the picture can't be used as one

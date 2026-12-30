@@ -91,6 +91,9 @@
 "Medium" = "Közepes";
 "Large" = "Nagy";
 "Keyboard Size" = "Billentyűzet mérete";
+"On-Screen Joystick" = "Joystick a képernyőn";
+"Size" = "Mérete";
+"Strength" = "Erőssége";
 "With sharp pixels every pixel has the same size, so the letters are even; the picture may be a little smaller than the space for it." = "Éles képpontokkal minden képpont egyforma méretű, ezért a betűk egyenletesek. A kép ilyenkor kicsit kisebb lehet a rendelkezésre álló helynél.";
 "Emulate Drive Sounds" = "A lemezmeghajtó hangja";
 "Enable JiffyDOS" = "JiffyDOS használata";

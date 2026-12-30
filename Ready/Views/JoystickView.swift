@@ -50,6 +50,26 @@ public class JoystickView: UIView {
         }
     }
     
+    // 1: the normal size. It gets smaller where there is no room for it.
+    public var size: CGFloat = 1 {
+        didSet {
+            if size != oldValue {
+                setNeedsLayout()
+                setNeedsDisplay()
+            }
+        }
+    }
+    
+    // From 0 to 1: how well it can be seen while it isn't touched
+    public var strength: CGFloat = 0.5 {
+        didSet {
+            if strength != oldValue {
+                knob.alpha = knobAlpha
+                setNeedsDisplay()
+            }
+        }
+    }
+    
     // Relative to the radius of the stick
     private let knobRadius: CGFloat = 0.38
     private let knobTravel: CGFloat = 0.4
@@ -60,7 +80,12 @@ public class JoystickView: UIView {
     private let fireReach: CGFloat = 1
     
     private let red = UIColor(red: 0.89, green: 0.29, blue: 0.29, alpha: 1)
-    private let line = UIColor(white: 1, alpha: 0.45)
+    private var line: UIColor {
+        return UIColor(white: 1, alpha: 0.15 + 0.6 * strength)
+    }
+    private var knobAlpha: CGFloat {
+        return stickTouch == nil ? 0.2 + 0.8 * strength : 0.95
+    }
     
     private let knob = UIView()
     private var buttons = JoystickButtons()
@@ -88,14 +113,14 @@ public class JoystickView: UIView {
         knob.backgroundColor = red
         knob.layer.borderColor = UIColor(white: 1, alpha: 0.7).cgColor
         knob.layer.borderWidth = 2
-        knob.alpha = 0.6
+        knob.alpha = knobAlpha
         addSubview(knob)
     }
     
     // MARK: - Layout
     
     private var radius: CGFloat {
-        return max(0, min(110, (bounds.height - safeAreaInsets.bottom) / 2 - 8, bounds.width / 5))
+        return max(0, min(110 * size, (bounds.height - safeAreaInsets.bottom) / 2 - 8, bounds.width / 5))
     }
     
     // The two are at the same height, above the home indicator.
@@ -109,9 +134,9 @@ public class JoystickView: UIView {
     
     public override func layoutSubviews() {
         super.layoutSubviews()
-        let size = 2 * radius * knobRadius
-        knob.bounds = CGRect(x: 0, y: 0, width: size, height: size)
-        knob.layer.cornerRadius = size / 2
+        let diameter = 2 * radius * knobRadius
+        knob.bounds = CGRect(x: 0, y: 0, width: diameter, height: diameter)
+        knob.layer.cornerRadius = diameter / 2
         knob.center = knobPosition
     }
     
@@ -135,7 +160,7 @@ public class JoystickView: UIView {
         guard radius > 0 else { return }
         
         let circle = UIBezierPath(arcCenter: stick, radius: radius, startAngle: 0, endAngle: 2 * .pi, clockwise: true)
-        UIColor(white: 0.5, alpha: 0.25).setFill()
+        UIColor(white: 0.5, alpha: 0.05 + 0.4 * strength).setFill()
         circle.fill()
         circle.lineWidth = 2
         line.setStroke()
@@ -156,7 +181,7 @@ public class JoystickView: UIView {
         }
         
         let button = UIBezierPath(arcCenter: fire, radius: radius * fireRadius, startAngle: 0, endAngle: 2 * .pi, clockwise: true)
-        red.withAlphaComponent(buttons.fire ? 0.95 : 0.45).setFill()
+        red.withAlphaComponent(buttons.fire ? 0.95 : 0.1 + 0.7 * strength).setFill()
         button.fill()
         button.lineWidth = 2
         line.setStroke()
@@ -248,16 +273,16 @@ public class JoystickView: UIView {
         if stickTouch != nil {
             knob.layer.removeAllAnimations()
             knob.center = position
-            knob.alpha = 0.95
+            knob.alpha = knobAlpha
         }
         else if knob.center != position {
             UIView.animate(withDuration: 0.12, delay: 0, options: [.curveEaseOut, .beginFromCurrentState, .allowUserInteraction]) {
                 self.knob.center = position
-                self.knob.alpha = 0.6
+                self.knob.alpha = self.knobAlpha
             }
         }
         else {
-            knob.alpha = 0.6
+            knob.alpha = knobAlpha
         }
     }
 }

@@ -1,9 +1,53 @@
 # Ready for the iPad, built on Codemagic.
 # Start it there by hand: there is no trigger, so a push alone uses no minutes.
-# The result is NOT signed; it has to be signed when it is installed.
 #
 # It holds many emulator cores, so the build takes long.
 workflows:
+  # Signed, and uploaded for TestFlight. Codemagic needs for it: the API key
+  # of App Store Connect with the name "Codemagic", a distribution certificate
+  # and the App Store profile of hu.viktor318.ready.
+  ready-testflight:
+    name: Ready TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: hu.viktor318.ready
+      # App Store Connect takes nothing older than 26; see
+      # UIDesignRequiresCompatibility in Ready/Info.plist before going to 27
+      xcode: "26.6"
+    scripts:
+      - name: Identifier of this fork, and a build number for each upload
+        script: |
+          set -e
+          # The identifier and the team in the project are those of the
+          # original author; they stay there, so that merging remains easy
+          sed -i '' \
+            -e 's/PRODUCT_BUNDLE_IDENTIFIER = at.spiderlab.c64;/PRODUCT_BUNDLE_IDENTIFIER = hu.viktor318.ready;/' \
+            -e 's/DEVELOPMENT_TEAM = F27CVJNWXK;/DEVELOPMENT_TEAM = "";/' \
+            -e "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $PROJECT_BUILD_NUMBER;/" \
+            Ready.xcodeproj/project.pbxproj
+          grep -c 'hu.viktor318.ready;' Ready.xcodeproj/project.pbxproj
+      - name: Signing
+        script: |
+          xcode-project use-profiles --project Ready.xcodeproj \
+            --custom-export-options='{"testFlightInternalTestingOnly": true}'
+      - name: Application
+        script: |
+          xcode-project build-ipa --project Ready.xcodeproj --scheme Ready \
+            --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO GCC_WARN_INHIBIT_ALL_WARNINGS=YES SWIFT_SUPPRESS_WARNINGS=YES"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      # Only for the internal testers, without a review by Apple
+      app_store_connect:
+        auth: integration
+
+  # NOT signed; it has to be signed when it is installed (Sideloadly).
   ready:
     name: Ready
     instance_type: mac_mini_m2

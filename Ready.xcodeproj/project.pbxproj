@@ -1438,6 +1438,7 @@
 		4B9DBB66223143540032B280 /* TouchInputDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9DBB65223143540032B280 /* TouchInputDevice.swift */; };
 		4B9DBB702232DE6E0032B280 /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9DBB6F2232DE6E0032B280 /* AboutViewController.swift */; };
 		4B9DBB78223904B00032B280 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4B9DBB77223904B00032B280 /* Assets.xcassets */; };
+		5A00CC2026C64A0000F00F01 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A00CC2026C64A0000F00F02 /* PrivacyInfo.xcprivacy */; };
 		4B9E576F24C5898700CEE0D6 /* ViceC128.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 4B49575D24C46A2C0074A053 /* ViceC128.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		4B9E577124C6CE2600CEE0D6 /* ViceVariant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9E577024C6CE2600CEE0D6 /* ViceVariant.swift */; };
 		4B9E577224C6CE2600CEE0D6 /* ViceVariant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9E577024C6CE2600CEE0D6 /* ViceVariant.swift */; };
@@ -5284,6 +5285,7 @@
 		4B9DBB712233C9AB0032B280 /* CasstteDrive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasstteDrive.swift; sourceTree = "<group>"; };
 		4B9DBB732233CAA00032B280 /* UserPortModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPortModule.swift; sourceTree = "<group>"; };
 		4B9DBB77223904B00032B280 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5A00CC2026C64A0000F00F02 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4B9E577024C6CE2600CEE0D6 /* ViceVariant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViceVariant.swift; sourceTree = "<group>"; };
 		4B9E577524C6CE7600CEE0D6 /* KeyboardMatrix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardMatrix.swift; sourceTree = "<group>"; };
 		4B9E577D24C74E8100CEE0D6 /* Icon-C128-83.5.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-C128-83.5.png"; sourceTree = "<group>"; };
@@ -6418,6 +6420,7 @@
 			isa = PBXGroup;
 			children = (
 				4B9DBB77223904B00032B280 /* Assets.xcassets */,
+				5A00CC2026C64A0000F00F02 /* PrivacyInfo.xcprivacy */,
 				4B3F975221D7ACC700C272C4 /* LaunchScreen.storyboard */,
 				4B3F974A21D7ACC700C272C4 /* Main.storyboard */,
 				5A00CC1026C64A0000F00008 /* Localizable.strings */,
@@ -13035,6 +13038,7 @@
 				4BF2110824D157AE00CD233F /* Icon-Amiga-60.png in Resources */,
 				4BEA24AF24D2B2C000903BAC /* Icon-ST-83.5.png in Resources */,
 				4B79795021DBDBB70047FBE6 /* LaunchScreen.storyboard in Resources */,
+				5A00CC2026C64A0000F00F01 /* PrivacyInfo.xcprivacy in Resources */,
 				4BCF7CCA24BDA7B900172C24 /* x16-emulator in Resources */,
 				5A00CC1026C64A0000F00005 /* keyclick in Resources */,
 				5A00CC1026C64A0000F00007 /* Localizable.strings in Resources */,

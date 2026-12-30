@@ -43,9 +43,25 @@ class VirtualControlsView: UIView {
     var currentMode = Controller.InputType.none {
         didSet {
             view(for: oldValue)?.isHidden = true
-            view(for: currentMode)?.isHidden = false
+            updateCurrentView()
+            modeChangeHandler?(currentMode)
         }
     }
+    
+    // Called when another type of controller is plugged in, or none any more.
+    var modeChangeHandler: ((Controller.InputType) -> Void)?
+    
+    // The joystick can be switched off. The others can't be seen, they don't cover the picture.
+    var showsJoystick = false {
+        didSet {
+            updateCurrentView()
+        }
+    }
+    
+    private func updateCurrentView() {
+        view(for: currentMode)?.isHidden = currentMode == .joystick && !showsJoystick
+    }
+    
     var joystickView = JoystickView(frame: CGRect(x: 0, y: 0, width: 0, height: 0))
     var mouseView = MouseView(frame: CGRect(x: 0, y: 0, width: 0, height: 0))
     var lightPenView = LightPenView(frame: CGRect(x: 0, y: 0, width: 0, height: 0))

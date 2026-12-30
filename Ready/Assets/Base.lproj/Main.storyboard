@@ -1370,13 +1370,7 @@
                                     </segue>
                                 </connections>
                             </barButtonItem>
-                            <barButtonItem title="Controller Mapping" image="Joystick" id="SHF-tN-oxH">
-                                <connections>
-                                    <segue destination="6LH-mK-XUd" kind="popoverPresentation" identifier="inputMapping" popoverAnchorBarButtonItem="SHF-tN-oxH" id="ozk-co-8Un">
-                                        <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
-                                    </segue>
-                                </connections>
-                            </barButtonItem>
+                            <barButtonItem title="Controller Mapping" image="Joystick" id="SHF-tN-oxH"/>
                             <barButtonItem title="Machine" id="nfW-UG-VhB">
                                 <connections>
                                     <segue destination="q6U-Nv-gLD" kind="presentation" identifier="machineParts" modalPresentationStyle="formSheet" id="L40-fc-b91"/>
@@ -1411,6 +1405,7 @@
                         <outlet property="fullscreenTopConstraint" destination="FEs-z5-jt3" id="avB-tp-DTh"/>
                         <outlet property="imageView" destination="byJ-GM-hsG" id="fP4-BQ-76h"/>
                         <outlet property="imageView2" destination="wlF-pc-PE0" id="v5C-Pl-LDa"/>
+                        <outlet property="joystickButtonItem" destination="SHF-tN-oxH" id="jBi-9r-4Kt"/>
                         <outlet property="keyboardButton" destination="I1v-3d-HdN" id="Kgb-ze-sWz"/>
                         <outlet property="keyboardView" destination="1D6-gZ-gDq" id="jd6-j2-bG8"/>
                         <outlet property="mouseJoystickButton" destination="nfW-UG-VhB" id="HJC-6N-xUr"/>
@@ -1422,6 +1417,9 @@
                         <outlet property="stackView" destination="KOL-qw-sBT" id="vbF-BT-NU0"/>
                         <outlet property="statusBarView" destination="ufs-jw-ysx" id="7Ye-Pd-lag"/>
                         <outlet property="tapeStatus" destination="TFG-4c-Gy0" id="X2q-u0-exY"/>
+                        <segue destination="6LH-mK-XUd" kind="popoverPresentation" identifier="inputMapping" popoverAnchorBarButtonItem="SHF-tN-oxH" id="ozk-co-8Un">
+                            <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
+                        </segue>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

@@ -78,6 +78,7 @@ public class Defaults {
         case KeyClickVolume
         case KeyboardSize
         case SharpPixels
+        case ShowJoystick
         case ShowUncategorized
         case SpectrumAccellerateTape
         case SortCriterium
@@ -241,6 +242,12 @@ public class Defaults {
     public var sharpPixels: Bool {
         get { return boolValue(for: .SharpPixels) }
         set { set(value: newValue, for: .SharpPixels) }
+    }
+    
+    // show the joystick on the picture; without it, the picture can't be used as one
+    public var showJoystick: Bool {
+        get { return boolValue(for: .ShowJoystick) }
+        set { set(value: newValue, for: .ShowJoystick) }
     }
     
     public var showUncategorized: Bool {

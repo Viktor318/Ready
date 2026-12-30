@@ -817,7 +817,6 @@
 		4B68FB682497533000A76E57 /* ProgramFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B841D0421FCB96B009CAF4B /* ProgramFile.swift */; };
 		4B68FB69249753CB00A76E57 /* InputDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9DBB5D22292B8E0032B280 /* InputDevice.swift */; };
 		4B68FB6A24975D0100A76E57 /* JoystickView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD5B379222019CE000C77B8 /* JoystickView.swift */; };
-		4B68FB6B24975D1F00A76E57 /* JoystickGestureRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD5B373221FF363000C77B8 /* JoystickGestureRecognizer.swift */; };
 		4B68FB6D24975EE400A76E57 /* DummyMachinePart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9DBB6B2232555F0032B280 /* DummyMachinePart.swift */; };
 		4B68FB6E24975EFD00A76E57 /* Ide64Cartridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3182C822820095006D86AC /* Ide64Cartridge.swift */; };
 		4B68FB6F24975FA900A76E57 /* Defaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB22EB321EB46970075E694 /* Defaults.swift */; };
@@ -5549,7 +5548,6 @@
 		4BCF834624BDAECE00172C24 /* SDL_dataqueue.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDL_dataqueue.h; sourceTree = "<group>"; };
 		4BCF84A324BDAF5600172C24 /* libx16-sdl.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libx16-sdl.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		4BD164F0229C4B4900B25212 /* C64.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = C64.entitlements; sourceTree = "<group>"; };
-		4BD5B373221FF363000C77B8 /* JoystickGestureRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoystickGestureRecognizer.swift; sourceTree = "<group>"; };
 		4BD5B3752220184E000C77B8 /* VirtualControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualControlsView.swift; sourceTree = "<group>"; };
 		4BD5B379222019CE000C77B8 /* JoystickView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoystickView.swift; sourceTree = "<group>"; };
 		4BD5B37B2221C425000C77B8 /* MachinePartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachinePartView.swift; sourceTree = "<group>"; };
@@ -6458,7 +6456,6 @@
 				5A00CC1026C64A0000F00014 /* KeyboardSize.swift */,
 				5A00CC1026C64A0000F00002 /* KeyClick.swift */,
 				4BD5B379222019CE000C77B8 /* JoystickView.swift */,
-				4BD5B373221FF363000C77B8 /* JoystickGestureRecognizer.swift */,
 				4BC5BBD821DE245D00D44A10 /* KeyboardView.swift */,
 				4B9DBB5F222A8B9A0032B280 /* MachinePartTableViewCell.swift */,
 				4BB22ECE21F1DD910075E694 /* MediaTableViewCell.swift */,
@@ -13202,7 +13199,6 @@
 				4BF57EFF2261CEC600909B2B /* InputMappingTableViewController.swift in Sources */,
 				4B7609EA21F240180058FBCD /* C64FileType.swift in Sources */,
 				4BEBC6DA2205A237009DED63 /* DebugLog.swift in Sources */,
-				4B68FB6B24975D1F00A76E57 /* JoystickGestureRecognizer.swift in Sources */,
 				4B3182D4228455E2006D86AC /* SingularAdapterStatusViewController.swift in Sources */,
 				4B68FB6A24975D0100A76E57 /* JoystickView.swift in Sources */,
 				4B697C6F21E36B350091BFCC /* FullScreenViewController.swift in Sources */,

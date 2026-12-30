@@ -86,6 +86,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     @IBOutlet weak var imageView: ScreenImageView!
     @IBOutlet weak var imageView2: ScreenImageView!
     @IBOutlet weak var keyboardView: KeyboardView!
+    @IBOutlet weak var joystickButtonItem: UIBarButtonItem!
     @IBOutlet weak var keyboardButton: UIBarButtonItem!
     @IBOutlet weak var freezeButton: UIBarButtonItem!
     @IBOutlet weak var displayScreensButton: UIBarButtonItem!
@@ -142,8 +143,13 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     override func viewDidLoad() {
         driveStatus = [ drive8Status, drive9Status, drive10Status, drive11Status ]
         controllerView.topOffset = controllerViewTopConstraint.constant
+        addJoystickButton()
         addFullScreenButtons()
         addSettingsButton()
+        controllerView.modeChangeHandler = { [weak self] _ in
+            self?.updateJoystick()
+        }
+        updateJoystick()
         
         for (index, view) in [imageView, imageView2].enumerated() {
             view?.viewSizeHandler = { [weak self] size in
@@ -155,6 +161,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         updateKeyboardSize()
+        updateKeyboardSizeMenu()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -315,7 +322,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         }
         if computer.keyboard == nil {
             navigationItem.rightBarButtonItems?.removeAll(where: { $0 == keyboardButton })
-            fullScreenButtons?.arrangedSubviews.first?.isHidden = true
+            fullScreenKeyboardButton.isHidden = true
         }
         if machine.vice?.screens.count == 1 {
             navigationItem.rightBarButtonItems?.removeAll(where: { $0 == displayScreensButton })
@@ -383,6 +390,96 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             self.keyboardView.isHidden = !self.keyboardView.isHidden
             self.updateBottomViews()
             self.stackView.layoutIfNeeded()
+        }
+    }
+    
+    // In portrait there is only one size, so there is no menu.
+    private func updateKeyboardSizeMenu() {
+        let hasMenu = view.bounds.width > view.bounds.height && keyboardView.keyboard != nil
+        guard hasMenu != (fullScreenKeyboardButton.menu != nil) else { return }
+        
+        let menu = hasMenu ? keyboardSizeMenu() : nil
+        // A tap still shows or hides the keyboard, the menu opens when the button is held.
+        keyboardButton?.menu = menu
+        fullScreenKeyboardButton.menu = menu
+    }
+    
+    private func keyboardSizeMenu() -> UIMenu {
+        // made anew each time it opens, for the check mark
+        let sizes = UIDeferredMenuElement.uncached { [weak self] completion in
+            completion(KeyboardSize.allCases.map({ size in
+                UIAction(title: NSLocalizedString(size.description, comment: ""), image: size.icon, state: size == KeyboardSize.current ? .on : .off) { _ in
+                    self?.showKeyboard(size: size)
+                }
+            }))
+        }
+        return UIMenu(title: NSLocalizedString("Keyboard Size", comment: ""), children: [sizes])
+    }
+    
+    private func showKeyboard(size: KeyboardSize) {
+        UIView.animate(withDuration: 0.3) {
+            KeyboardSize.current = size
+            if self.keyboardView.isHidden {
+                self.keyboardView.isHidden = false
+            }
+            self.updateBottomViews()
+            self.stackView.layoutIfNeeded()
+        }
+    }
+    
+    // MARK: - Joystick
+    
+    private let joystickButton = UIButton(type: .system)
+    private let fullScreenJoystickButton = UIButton(type: .system)
+    
+    // A bar button item can't tell a tap from a long press, a button in it can.
+    private func addJoystickButton() {
+        for button in [joystickButton, fullScreenJoystickButton] {
+            var configuration = UIButton.Configuration.plain()
+            configuration.image = UIImage(named: "Joystick")?.withRenderingMode(.alwaysTemplate)
+            configuration.contentInsets = .zero
+            configuration.background.cornerRadius = button === joystickButton ? 8 : 22
+            button.configuration = configuration
+            button.translatesAutoresizingMaskIntoConstraints = false
+            button.accessibilityLabel = NSLocalizedString("Joystick", comment: "")
+            button.addTarget(self, action: #selector(toggleJoystick(_:)), for: .touchUpInside)
+            button.addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(joystickButtonHeld(_:))))
+            NSLayoutConstraint.activate([
+                button.widthAnchor.constraint(equalToConstant: 44),
+                button.heightAnchor.constraint(equalToConstant: button === joystickButton ? 36 : 44)
+            ])
+        }
+        joystickButtonItem.customView = joystickButton
+    }
+    
+    @objc func toggleJoystick(_ sender: UIButton) {
+        // The touch screen isn't connected as a joystick, but maybe as a mouse, or a game controller took the only port.
+        guard controllerView.currentMode == .joystick else {
+            performSegue(withIdentifier: SegueType.inputMapping.rawValue, sender: sender)
+            return
+        }
+        Defaults.standard.showJoystick = !Defaults.standard.showJoystick
+        updateJoystick()
+    }
+    
+    @objc func joystickButtonHeld(_ sender: UILongPressGestureRecognizer) {
+        guard sender.state == .began, presentedViewController == nil else { return }
+        performSegue(withIdentifier: SegueType.inputMapping.rawValue, sender: sender.view)
+    }
+    
+    private func updateJoystick() {
+        let showsJoystick = Defaults.standard.showJoystick
+        if controllerView.showsJoystick != showsJoystick {
+            controllerView.showsJoystick = showsJoystick
+        }
+        
+        let isOn = showsJoystick && controllerView.currentMode == .joystick
+        joystickButton.configuration?.baseForegroundColor = isOn ? .systemBackground : nil
+        joystickButton.configuration?.background.backgroundColor = isOn ? .tintColor : .clear
+        fullScreenJoystickButton.configuration?.baseForegroundColor = isOn ? UIColor(white: 0.16, alpha: 1) : .white
+        fullScreenJoystickButton.configuration?.background.backgroundColor = isOn ? .white : .clear
+        for button in [joystickButton, fullScreenJoystickButton] {
+            button.accessibilityTraits = isOn ? [.button, .selected] : .button
         }
     }
     
@@ -474,6 +571,11 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             guard let navigationController = segue.destination as? UINavigationController,
                 let destination = navigationController.topViewController as? InputMappingTableViewController else { return }
             destination.inputMapping = machine.inputMapping
+            if let button = sender as? UIView, let popover = navigationController.popoverPresentationController {
+                popover.barButtonItem = nil
+                popover.sourceView = button
+                popover.sourceRect = button.bounds
+            }
 
         case .machineParts:
             guard let navigationController = segue.destination as? UINavigationController, let destination = navigationController.topViewController as? MachinePartsViewController else { return }
@@ -540,6 +642,7 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
     override var togglesBarOnTap: Bool { return false }
     
     private var fullScreenButtons: UIStackView?
+    private lazy var fullScreenKeyboardButton = fullScreenButton(imageName: "keyboard", label: NSLocalizedString("Keyboard", comment: ""), action: #selector(toggleKeyboard(_:)))
     
     private func addFullScreenButtons() {
         let button = UIBarButtonItem(image: UIImage(systemName: "arrow.up.left.and.arrow.down.right"), style: .plain, target: self, action: #selector(enterFullScreen(_:)))
@@ -548,7 +651,8 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
         navigationItem.rightBarButtonItems?.insert(button, at: 0)
 
         let buttons = UIStackView(arrangedSubviews: [
-            fullScreenButton(imageName: "keyboard", label: NSLocalizedString("Keyboard", comment: ""), action: #selector(toggleKeyboard(_:))),
+            fullScreenJoystickButton,
+            fullScreenKeyboardButton,
             fullScreenButton(imageName: "arrow.down.right.and.arrow.up.left", label: NSLocalizedString("Leave Full Screen", comment: ""), action: #selector(leaveFullScreen(_:)))
         ])
         buttons.spacing = 6
@@ -639,6 +743,8 @@ class EmulatorViewController: FullScreenViewController, KeyboardViewDelegate, Se
             }
             return
         }
+        
+        updateJoystick()
         
         let sharpPixels = Defaults.standard.sharpPixels
         for view in [imageView, imageView2] {

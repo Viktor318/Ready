@@ -33,24 +33,48 @@ import UIKit
 import Emulator
 
 enum KeyboardSize: String, CaseIterable, CustomStringConvertible {
-    case normal // as wide as the window
-    case medium // half way between the other two
     case small // as large as in portrait
+    case medium // half way between the other two
+    case large = "normal" // as wide as the window
     
     static var current: KeyboardSize {
-        get { return Defaults.standard.keyboardSize.flatMap({ KeyboardSize(rawValue: $0) }) ?? .normal }
+        get { return Defaults.standard.keyboardSize.flatMap({ KeyboardSize(rawValue: $0) }) ?? .medium }
         set { Defaults.standard.keyboardSize = newValue.rawValue }
     }
     
     var description: String {
         switch self {
-        case .normal:
-            return "Normal"
-        case .medium:
-            return "Medium"
         case .small:
             return "Small"
+        case .medium:
+            return "Medium"
+        case .large:
+            return "Large"
         }
+    }
+    
+    // A screen with a keyboard of this size at the bottom, for the menu of the keyboard button.
+    var icon: UIImage {
+        let size = CGSize(width: 28, height: 22)
+        let width: CGFloat
+        switch self {
+        case .small:
+            width = 14
+        case .medium:
+            width = 18
+        case .large:
+            width = 22
+        }
+        
+        return UIGraphicsImageRenderer(size: size).image { _ in
+            let screen = UIBezierPath(roundedRect: CGRect(origin: .zero, size: size).insetBy(dx: 1, dy: 1), cornerRadius: 3)
+            screen.lineWidth = 1.5
+            UIColor.black.setStroke()
+            screen.stroke()
+            let height = width * 0.42
+            UIColor.black.setFill()
+            UIBezierPath(roundedRect: CGRect(x: (size.width - width) / 2, y: size.height - 3 - height, width: width, height: height), cornerRadius: 1).fill()
+        }.withRenderingMode(.alwaysTemplate)
     }
     
     // How much lower the keyboard may get if that gives the picture a larger whole zoom.
@@ -66,7 +90,7 @@ enum KeyboardSize: String, CaseIterable, CustomStringConvertible {
         let small = window.height / window.width
         let height: CGFloat
         switch self {
-        case .normal:
+        case .large:
             height = fullHeight
         case .medium:
             height = fullHeight * (1 + small) / 2

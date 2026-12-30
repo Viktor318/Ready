@@ -71,7 +71,8 @@ extension keyboard_key_name: Hashable { }
             return [JOYSTICK_TYPE_SINCLAIR_1, JOYSTICK_TYPE_SINCLAIR_2]
             
         default:
-            return []
+            // The others have no port of their own, an interface is plugged in.
+            return [JOYSTICK_TYPE_KEMPSTON]
         }
     }
     
@@ -267,6 +268,9 @@ extension keyboard_key_name: Hashable { }
         for (index, type) in builtinControllerPorts(for: model).enumerated() {
             args.append("--joystick-\(index + 1)-output")
             args.append("\(type.rawValue)")
+            if type == JOYSTICK_TYPE_KEMPSTON {
+                args.append("--kempston")
+            }
         }
         fuseThread?.args = args
         fuseThread?.start()

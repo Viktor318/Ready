@@ -332,6 +332,9 @@ public struct Computer: MachinePart {
         self.chargenName = chargenName
     }
     
+    // The Spectrums before the +2 have no port of their own, this is that of a Kempston interface.
+    private static let spectrumJoystickPort = Port(name: "Joystick", key: .controlPort1, connectorTypes: [.atariJoystick], supportsHotSwap: true)
+    
     public static let c64Pal = Computer(identifier: "C64 PAL",
                                  name: "Commodore 64 (PAL)",
                                  fullName: "Commodore 64",
@@ -631,7 +634,8 @@ public struct Computer: MachinePart {
                      iconName: "Sinclair ZX Spectrum",
                      viceMachineModel: .zxSpectrum16k,
                      keyboardName: "ZX Spectrum",
-                     caseColorName: "ZX Case"),
+                     caseColorName: "ZX Case",
+                     additionalPorts: [ spectrumJoystickPort ]),
             
             Computer(identifier: "ZX 48k",
                      fullName: "Sinclair ZX Spectrum",
@@ -639,7 +643,8 @@ public struct Computer: MachinePart {
                      iconName: "Sinclair ZX Spectrum",
                      viceMachineModel: .zxSpectrum48k,
                      keyboardName: "ZX Spectrum",
-                     caseColorName: "ZX Case"),
+                     caseColorName: "ZX Case",
+                     additionalPorts: [ spectrumJoystickPort ]),
 
             Computer(identifier: "ZX 48k NTSC",
                      fullName: "Sinclair ZX Spectrum",
@@ -647,7 +652,8 @@ public struct Computer: MachinePart {
                      iconName: "Sinclair ZX Spectrum",
                      viceMachineModel: .zxSpectrum48kNtsc,
                      keyboardName: "ZX Spectrum",
-                     caseColorName: "ZX Case"),
+                     caseColorName: "ZX Case",
+                     additionalPorts: [ spectrumJoystickPort ]),
             
             Computer(identifier: "ZX+",
                      fullName: "Sinclair ZX Spectrum+",
@@ -655,7 +661,8 @@ public struct Computer: MachinePart {
                      iconName: "Sinclair ZX Spectrum Plus",
                      viceMachineModel: .zxSpectrum48k,
                      keyboardName: "ZX Spectrum+",
-                     caseColorName: "ZX Plus Case"),
+                     caseColorName: "ZX Plus Case",
+                     additionalPorts: [ spectrumJoystickPort ]),
 
             Computer(identifier: "ZX 128k",
                      fullName: "Sinclair ZX Spectrum 128k",
@@ -663,7 +670,8 @@ public struct Computer: MachinePart {
                      iconName: "Sinclair ZX Spectrum 128k",
                      viceMachineModel: .zxSpectrum128k,
                      keyboardName: "ZX Spectrum+",
-                     caseColorName: "ZX Plus Case"),
+                     caseColorName: "ZX Plus Case",
+                     additionalPorts: [ spectrumJoystickPort ]),
 
             Computer(identifier: "ZX +2",
                      fullName: "Sinclair ZX Spectrum +2",

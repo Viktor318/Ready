@@ -103,7 +103,8 @@ RendererImage * _Nullable renderer_image_new(size_t width, size_t height);
 @property RendererPoint currentOffset;  /* curront offset to source image du to border hiding */
 
 /* The space for the image in pixels of the display, if it is only shown at whole zooms, otherwise 0 x 0.
-   In automatic border mode, the screen then gets the largest zoom, and the border what is left. */
+   In automatic border mode, the screen then gets the largest zoom that leaves room for at least half of the narrow
+   border, and the border gets all that is left. */
 @property RendererSize viewSize;
 @property (readonly) RendererSize fitSize; /* size of the part of the image that decides the zoom */
 

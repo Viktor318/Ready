@@ -58,10 +58,12 @@ static size_t num_animation = sizeof(border_animation) / sizeof(border_animation
 
 static int get_border_color(const RendererImage *image, const uint32_t *palette);
 
-/* Next step of the animation from the current border width to target. It is slow at both ends. */
+/* Next step of the animation from the current border width to target. It is slow at both ends, where the border is
+   narrow and where it is whole. */
 static size_t next_border_width(size_t width, size_t target, size_t border_max) {
+    size_t narrow = width < border_max / 2 ? 0 : border_max / 2;
     size_t remaining = width < target ? target - width : width - target;
-    size_t from_end = MY_MIN(width, border_max - width);
+    size_t from_end = MY_MIN(width - narrow, border_max - width);
     size_t step = border_animation[MY_MIN(MY_MIN(remaining, from_end), num_animation - 1)];
     
     if (remaining == 0) {
@@ -292,7 +294,8 @@ static void limit_borders(size_t *first, size_t *second, size_t space) {
         border_max = full_bottom_border;
     }
     
-    size_t target = !_showBorder ? 0 : _borderMode == BORDER_MODE_NARROW ? border_max / 2 : border_max;
+    // In automatic mode, the border is never narrower than BORDER_MODE_NARROW.
+    size_t target = _borderMode == BORDER_MODE_HIDE ? 0 : _showBorder && _borderMode != BORDER_MODE_NARROW ? border_max : border_max / 2;
     
     RendererSize view_size = self.viewSize;
     bool whole_zoom = view_size.width > 0 && view_size.height > 0;
@@ -310,16 +313,26 @@ static void limit_borders(size_t *first, size_t *second, size_t space) {
     
     size_t line_height = _doubleLines ? 2 : 1;
     RendererSize screen_size = _screenPosition.size;
+    RendererSize fit_size = screen_size;
     bool fit_screen = whole_zoom && _borderMode == BORDER_MODE_AUTO && screen_size.width > 0 && screen_size.height > 0;
     
     if (fit_screen) {
-        size_t zoom = MY_MIN(view_size.width / screen_size.width, view_size.height / (screen_size.height * line_height));
+        // At least half of the narrow border has to fit. All of it would cost too much zoom.
+        size_t least = border_max / 4;
         
-        left_border = zoom > 0 ? full_left_border : 0;
-        right_border = zoom > 0 ? full_right_border : 0;
-        top_border = zoom > 0 ? full_top_border : 0;
-        bottom_border = zoom > 0 ? full_bottom_border : 0;
+        left_border = visible_border(full_left_border, least, border_max);
+        right_border = visible_border(full_right_border, least, border_max);
+        top_border = visible_border(full_top_border, least, border_max);
+        bottom_border = visible_border(full_bottom_border, least, border_max);
+        fit_size.width = left_border + screen_size.width + right_border;
+        fit_size.height = top_border + screen_size.height + bottom_border;
+        
+        size_t zoom = MY_MIN(view_size.width / fit_size.width, view_size.height / (fit_size.height * line_height));
         if (zoom > 0) {
+            left_border = full_left_border;
+            right_border = full_right_border;
+            top_border = full_top_border;
+            bottom_border = full_bottom_border;
             limit_borders(&left_border, &right_border, view_size.width / zoom - screen_size.width);
             limit_borders(&top_border, &bottom_border, view_size.height / (zoom * line_height) - screen_size.height);
         }
@@ -333,7 +346,9 @@ static void limit_borders(size_t *first, size_t *second, size_t space) {
     
     BOOL needsUpdate = _changed || rect.origin.x != _currentOffset.x || rect.origin.y != _currentOffset.y || rect.size.width != _currentSize.width || rect.size.height != _currentSize.height;
     
-    RendererSize fit_size = fit_screen ? screen_size : rect.size;
+    if (!fit_screen) {
+        fit_size = rect.size;
+    }
     fit_size.height *= line_height;
     if (fit_size.width != _fitSize.width || fit_size.height != _fitSize.height) {
         _fitSize = fit_size;
